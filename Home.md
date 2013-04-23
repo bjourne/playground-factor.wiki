@@ -1,4 +1,4 @@
-[internal link plz](/Gmane)
+[internal link plz](./Gmane)
 
 
 Welcome to the playground-factor wiki!
