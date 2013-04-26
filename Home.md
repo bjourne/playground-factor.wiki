@@ -1,5 +1,3 @@
-[internal link plz](wiki/Parsing-gmane-with-factor)
+[Parsing gmane with factor](wiki/Parsing-gmane-with-factor)
 
 
-Welcome to the playground-factor wiki!
-Gmane
