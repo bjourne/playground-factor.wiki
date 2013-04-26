@@ -32,3 +32,20 @@ IN: scratchpad
 It is possible that factor throws an error at this point complaining about missing `sqlite3_open`. On Windows, fix the problem by downloading the SQLite dll file for your architecture from [here](http://downloads.factorcode.org/dlls/) or [here](http://downloads.factorcode.org/dlls/64/) and put it in the same directory that factor.exe exists in. On Linux you probably needs to install SQLite's development package, like this:
 
     $ sudo apt-get install libsqlite3-dev
+
+## Defining the Data
+Next, you want to define the columns for the table in the SQLite database that will store the scraped mails from Gmane. Add to `gmane/db/db.factor`:
+
+```factor
+TUPLE: mail id mid group date sender subject body ;
+
+mail "mail" {
+    { "id" "id" +db-assigned-id+ }
+    { "mid" "mid" INTEGER }
+    { "group" "group_" TEXT }
+    { "date" "date" DATETIME }
+    { "sender" "sender" TEXT }
+    { "subject" "subject" TEXT }
+    { "body" "body" TEXT }
+} define-persistent
+```
