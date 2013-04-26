@@ -2,6 +2,12 @@ This is an introductory tutorial to the Factor programming language. It starts o
 
 ## Why Factor?
 
+Factor is a very interesting language. Kind of like a functional mix between Haskell, Lisp and Python. Thanks to its concatenative and postfix nature, it requires much less code to express algorithms than any mainstream language. 
+
+Postfix also means it lends itself very well to interactive experimentation. You can develop your code as a single line on the listener, then when you're done just copy-paste it into your vocabulary and give it a name. 
+
+See also [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.se/2012/02/why-concatenative-programming-matters.html)
+
 ## Finished program
 You can check out the finished program by cloning the repository below:
 
