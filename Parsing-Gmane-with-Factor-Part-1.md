@@ -6,5 +6,14 @@ In this part, we'll write a vocabulary (that's Factor lingo for module) to inter
 
 ## Making sure SQLite works
 
+Create a new vocabulary with the path `gmane/db/db.factor` with the following contents:
+
+    USING:
+        db db.sqlite
+        kernel ;
+    IN: gmane.db
+
+    : with-mydb ( quot -- )
+        "gmane.db" <sqlite-db> swap with-db ; inline
 
 
