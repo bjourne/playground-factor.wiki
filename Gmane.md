@@ -1,1 +1,1 @@
-Some text!
+# Parsing gmane with factor
