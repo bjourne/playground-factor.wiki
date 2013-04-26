@@ -8,7 +8,16 @@ Postfix also means it lends itself very well to interactive experimentation. You
 
 See also [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.se/2012/02/why-concatenative-programming-matters.html)
 
-## Finished program
+## About the Program
+The program we will build is a simple scraper that scrapes the [Gmane mailing list archive](http://gmane.org/) and stores the mails in a [SQLite](http://www.sqlite.org/) database. A presumptive user can then read the scraped emails from within Factor's listener.
+
+Gmane already has a pretty good web interface, so the code isn't very useful, but it demonstrates some important concepts with which one could writer a scraper for any site:
+
+* How to scrape html pages
+* How to query a database
+* How to do text formatting
+
+## Finished Result
 You can check out the finished program by cloning the repository below:
 
     git clone https://github.com/bjourne/playground-factor
