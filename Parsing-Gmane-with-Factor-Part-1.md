@@ -16,5 +16,5 @@ IN: gmane.db
 
 : with-mydb ( quot -- )
     "gmane.db" <sqlite-db> swap with-db ; inline
-````
+```
 
