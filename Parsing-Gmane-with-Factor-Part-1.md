@@ -42,9 +42,6 @@ USING:
     kernel ;
 IN: gmane.db
 
-: with-mydb ( quot -- )
-    "gmane.db" <sqlite-db> swap with-db ; inline
-
 TUPLE: mail id mid group date sender subject body ;
 
 mail "mail" {
@@ -56,6 +53,9 @@ mail "mail" {
     { "subject" "subject" TEXT }
     { "body" "body" TEXT }
 } define-persistent
+
+: with-mydb ( quot -- )
+    "gmane.db" <sqlite-db> swap with-db ; inline
 ```
 
-A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the message id of the mail set by gmane and `group` which is the name of the newsgroup the mail was sent to such as "comp.lang.factor.general."
+A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the message id of the mail set by gmane and `group` which is the name of the newsgroup the mail was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020.
