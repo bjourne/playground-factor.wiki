@@ -34,9 +34,17 @@ It is possible that factor throws an error at this point complaining about missi
     $ sudo apt-get install libsqlite3-dev
 
 ## Defining the Data
-Next, you want to define the columns for the table in the SQLite database that will store the scraped mails from Gmane. Add to `gmane/db/db.factor`:
+Next, you want to define the columns for the table in the SQLite database that will store the scraped mails from Gmane. Edit `gmane/db/db.factor` so that it looks like:
 
 ```factor
+USING:
+    db db.sqlite db.tuples db.types 
+    kernel ;
+IN: gmane.db
+
+: with-mydb ( quot -- )
+    "gma.db" <sqlite-db> swap with-db ; inline
+
 TUPLE: mail id mid group date sender subject body ;
 
 mail "mail" {
@@ -49,3 +57,5 @@ mail "mail" {
     { "body" "body" TEXT }
 } define-persistent
 ```
+
+A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the message id of the mail set by gmane and `group` which is the name of the newsgroup the mail was sent to such as "comp.lang.factor.general."
