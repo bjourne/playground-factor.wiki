@@ -1,1 +1,0 @@
-# Parsing gmane with factor
