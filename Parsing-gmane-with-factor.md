@@ -40,5 +40,5 @@ Factor will ask you what read word you want to use, choose the one in the `gmane
 
 ## Subsections
 
-* [Part 1: Creating the Database](wiki/Parsing-gmane-with-factor-Part1)
+* [Part 1: Creating the Database](Parsing-gmane-with-factor-Part1)
 
