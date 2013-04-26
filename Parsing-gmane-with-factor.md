@@ -39,3 +39,6 @@ If everything works, you should get a table showing mails sent to Factor's maili
 Factor will ask you what read word you want to use, choose the one in the `gmane.console` vocabulary. You should see the same mail that gmane has archived on this url [http://article.gmane.org/gmane.comp.lang.factor.general/6010](http://article.gmane.org/gmane.comp.lang.factor.general/6010).
 
 ## Subsections
+
+* [Part 1: Creating the Database](wiki/Parsing-gmane-with-factor-Part1)
+
