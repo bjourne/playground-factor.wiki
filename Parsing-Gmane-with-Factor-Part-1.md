@@ -43,7 +43,7 @@ USING:
 IN: gmane.db
 
 : with-mydb ( quot -- )
-    "gma.db" <sqlite-db> swap with-db ; inline
+    "gmane.db" <sqlite-db> swap with-db ; inline
 
 TUPLE: mail id mid group date sender subject body ;
 
