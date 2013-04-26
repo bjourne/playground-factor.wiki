@@ -28,6 +28,7 @@ IN: scratchpad [ ] with-mydb
 IN: scratchpad    
 ```
 
+### Missing `sqlite3_open`
 It is possible that factor throws an error at this point complaining about missing `sqlite3_open`. On Windows, fix the problem by downloading the SQLite dll file for your architecture from [here](http://downloads.factorcode.org/dlls/) or [here](http://downloads.factorcode.org/dlls/64/) and put it in the same directory that factor.exe exists in. On Linux you probably needs to install SQLite's development package, like this:
 
     $ sudo apt-get install libsqlite3-dev
