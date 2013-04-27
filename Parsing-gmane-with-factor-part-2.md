@@ -12,7 +12,20 @@ Note how we haven't declared a single variable anywhere, and yet, this piece of 
     ø >> random-mail >> mail
     mail >> insert-mail >> ø
 
-Here, ø means empty. `random-mail` is the start of the pipeline and generates one mail which `insert-mail` consumes and returns empty or ø.
+Here, ø means empty. `random-mail` is the start of the pipeline and generates one mail which `insert-mail` consumes and returns empty or ø. The scraper function we are going to build will take something that identifies a gmane mail (an int _and_ a string) and produce one mail tuple:
+
+    n str >> scrape-mail >> mail
+
+Then just insert this pipe into the old:
+
+```factor
+1234 "something here" scrape-mail insert-mail
+```
+So, the task of scraping gmane can be restated as merely transforming an int and a string to a mail tuple.
+
+
+
+
 
 
 
