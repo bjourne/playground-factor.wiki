@@ -82,3 +82,14 @@ Next, we'll add some functions to create random data to store in the database. J
 ```
 
 Try compile with `C-k`, and Factor will alert you about lots of missing vocabularies. So add `math`, `math.ranges`, `random`, `sequences`, `strings` and `calendar` to the files `USING:` statement. Then Factor should happily compile it.
+
+Now you can insert some garbage data and then read it back in the listener:
+
+```factor
+IN: scratchpad [ mail create-table ] with-mydb
+... each time you run the line below, a new mail gets inserted 
+IN: scratchpad [ random-mail insert-tuple ] with-mydb
+IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
+```
+
+Yay! The database works!
