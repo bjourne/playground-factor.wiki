@@ -91,5 +91,15 @@ IN: scratchpad [ mail create-table ] with-mydb
 IN: scratchpad [ random-mail insert-tuple ] with-mydb
 IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
 ```
+Yay! The database works! As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
 
-Yay! The database works! Now you can continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper.
+```factor
+: insert-mail ( mail -- )
+    '[ _ insert-tuple ] with-mydb ;
+```
+To compile it, you need to add the `fry` module to enable [fried quotations](http://docs.factorcode.org/content/article-fry.html). The code to insert mails in the listener can now be written as:
+
+```factor
+IN: scratchpad random-mail insert-mail
+```
+Now you can continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper.
