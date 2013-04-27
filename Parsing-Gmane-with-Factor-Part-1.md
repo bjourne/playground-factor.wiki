@@ -92,4 +92,4 @@ IN: scratchpad [ random-mail insert-tuple ] with-mydb
 IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
 ```
 
-Yay! The database works!
+Yay! The database works! Now you can continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper.
