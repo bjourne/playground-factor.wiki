@@ -61,3 +61,22 @@ mail "mail" {
 ```
 
 A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the message id of the mail set by gmane and `group` which is the name of the newsgroup the mail was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020.
+
+## Generating Garbage Mails
+Next, we'll add some functions to create random data to store in the database. Just so that we have some data to play with before continuing on to building the scraper. Add the three functions below to the bottom of `db.factor`:
+
+```factor
+: ascii-lower ( -- seq )
+    CHAR: a CHAR: z [a,b] ;
+
+: random-ascii ( n -- str )
+    [ ascii-lower random ] replicate >string ;
+
+: random-mail ( -- mail )
+    f
+    5000 random
+    10 random-ascii
+    now 1000 random 500 - days time+ 
+    { 15 30 80 } [ random-ascii ] map first3
+    mail boa ;
+```
