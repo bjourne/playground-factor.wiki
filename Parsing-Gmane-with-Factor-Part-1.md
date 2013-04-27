@@ -4,6 +4,8 @@ _Much of the information for this section comes from the [Factor/DB](http://conc
 
 In this part, we'll write a vocabulary (that's Factor lingo for module) to interact with a simple SQLite database. We'll also define a mapping between the database table and Factor's tuple objects.
 
+Here I'd like to mention that while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not how it was developed. :) I tried various approaches, changed the schema several times and ran into many dead ends while experimenting. Software development always is messy like that.
+
 ## Making sure SQLite works
 
 Create a new vocabulary with the path `gmane/db/db.factor` with the following contents:
