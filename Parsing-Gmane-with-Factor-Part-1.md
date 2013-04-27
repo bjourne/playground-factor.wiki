@@ -80,3 +80,5 @@ Next, we'll add some functions to create random data to store in the database. J
     { 15 30 80 } [ random-ascii ] map first3
     mail boa ;
 ```
+
+Try compile with `C-k`, and Factor will alert you about lots of missing vocabularies. So add `math`, `math.ranges`, `random`, `sequences`, `strings` and `calendar` to the files `USING:` statement. Then Factor should happily compile it.
