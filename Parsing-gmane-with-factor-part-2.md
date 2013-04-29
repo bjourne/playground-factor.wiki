@@ -25,6 +25,17 @@ So, the task of scraping gmane can be restated as merely transforming an int and
 
 ## Some Utility Functions
 
+Create an empty vocabulary skeleton located in `gmane/scraper/scraper.factor`:
+
+```factor
+USING: ;
+IN: gmane.scraper
+```
+
+All vocabularies are strictly required to have the same directory path as its vocabulary name. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
+
+
+
 
 
 
