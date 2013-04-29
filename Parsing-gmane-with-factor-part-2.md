@@ -23,6 +23,8 @@ Then just insert this pipe into the old:
 ```
 So, the task of scraping gmane can be restated as merely transforming an int and a string to a mail tuple.
 
+## Some Utility Functions
+
 
 
 
