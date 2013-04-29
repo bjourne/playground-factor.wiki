@@ -67,6 +67,33 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
 }
 ```
 
+### Replacing html entities
+
+Some people send html encoded mails and they use html entities like &nbsp; and &amp;. The function `replace-entities` below replaces them with their character equivalents.
+
+```factor
+: multi-replace ( seq pairs -- seq )
+    swap [ first2 replace ] reduce ;
+
+: multi-remove ( seq subseqs -- seq )
+    [ { } 2array ] map multi-replace ;
+
+: fixed-entities ( -- alist )
+    entities >alist { "nbsp" 32 } suffix ;
+
+: replace-entities ( html-str -- str )
+    fixed-entities [
+        first2 [ "&%s;" sprintf ] [ 1string ] bi* 2array 
+    ] map multi-replace >string ;
+```
+Test it in the listener:
+```factor
+IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
+```
+
+
+
+
 
 
 
