@@ -34,6 +34,19 @@ IN: gmane.scraper
 
 All vocabularies are strictly required to have the same directory path as its vocabulary name. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
 
+From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you when you compile.
+
+```factor
+: mail-url ( n str -- str )
+    swap "http://article.gmane.org/gmane.%s/%d" sprintf ;
+```
+
+This trivial function creates urls from mail specifications. 
+```factor
+IN: scratchpad 33 "comp.lang.factor.general" mail-url
+"http://article.gmane.org/gmane.comp.lang.factor.general/33"
+```
+
 
 
 
