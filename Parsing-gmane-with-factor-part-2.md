@@ -36,19 +36,36 @@ All vocabularies are strictly required to have the same directory path as its vo
 
 From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you when you compile.
 
+### Generating URL:s
 ```factor
 : mail-url ( n str -- str )
     swap "http://article.gmane.org/gmane.%s/%d" sprintf ;
 ```
 
 This trivial function creates urls from mail specifications. 
+
 ```factor
 IN: scratchpad 33 "comp.lang.factor.general" mail-url
 "http://article.gmane.org/gmane.comp.lang.factor.general/33"
 ```
 
+Why is the function declared as `n str` instead of `str n`? If it was the latter, then the `swap` stack shuffling word wouldn't be needed. The reason is that `str` is the "dominant" parameter and keeping it last makes it easy to use in quotations:
 
-
+```factor
+IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
+{
+    "http://article.gmane.org/gmane.comp.lang.factor.general/1"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/2"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/3"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/4"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/5"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/6"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/7"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/8"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/9"
+    "http://article.gmane.org/gmane.comp.lang.factor.general/10"
+}
+```
 
 
 
