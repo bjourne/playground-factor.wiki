@@ -91,7 +91,7 @@ IN: scratchpad [ mail create-table ] with-mydb
 IN: scratchpad [ random-mail insert-tuple ] with-mydb
 IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
 ```
-Yay! The database works! As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
+Factor always tells you when it can't find a word and helpfully suggests which vocabulary to import. Yay! The database works! As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
 
 ```factor
 : insert-mail ( mail -- )
