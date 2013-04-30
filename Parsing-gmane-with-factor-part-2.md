@@ -91,6 +91,11 @@ Test it in the listener:
 IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
 ```
 
+#### Word `replace` missing
+
+    No word named “replace” found in current vocabulary search path
+
+You have an old version of factor.
 
 
 
