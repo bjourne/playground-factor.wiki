@@ -95,7 +95,7 @@ IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
 
     No word named “replace” found in current vocabulary search path
 
-You have an old version of factor.
+You have an old version of factor. Easiest way to fix it is just to upgrade your Factor installation.
 
 
 
