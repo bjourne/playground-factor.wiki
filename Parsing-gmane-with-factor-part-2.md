@@ -89,6 +89,7 @@ Some people send html encoded mails and they use html entities like &nbsp; and &
 Test it in the listener:
 ```factor
 IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
+"<test&test>"
 ```
 
 #### Word `replace` missing
@@ -96,6 +97,18 @@ IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
     No word named “replace” found in current vocabulary search path
 
 You have an old version of factor. Easiest way to fix it is just to upgrade your Factor installation.
+
+## Downloading and Parsing Mails
+
+Scraping html is done with the `scrape-html` word in the `html.parser` library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) containing the parsed html:
+
+```factor
+IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scrape-html
+
+--- Data stack:
+T{ response f "1.1" 200 "OK" H{ ~array~ ~array~ ~array~ ~array~...
+V{ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~...
+```
 
 
 
