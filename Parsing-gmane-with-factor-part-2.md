@@ -109,7 +109,22 @@ IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scra
 T{ response f "1.1" 200 "OK" H{ ~array~ ~array~ ~array~ ~array~...
 V{ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~...
 ```
-
+We can then further process the vector to extract the required bits of information such as the mail subject and body text. But before we do that, let's introduce another utility function:
+```factor
+: tag-vector>string ( vector -- string )
+    [ dup name>> "br" = [ text >>name "\n" >>text ] when ] map
+    [ text>> ] map concat
+    replace-entities
+    R/ \n\n+/ "\n\n" re-replace
+    [ blank? ] trim ;
+```
+This function takes a vector containing tags on the same format that `scrape-html` emits and produces a string with all superfluous html markup stripped and br tags replaced with new lines. We want to display mails in plain text format and not with annoying html tags when showing them in the listener. Ensure that it works:
+```factor
+IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scrape-html nip tag-vector>string print
+...lots of text here...
+IN: scratchpad
+```
+Note that the function doesn't strip everything that it probably should -- both contents of script tags and html comments are considered "plain text" which is clearly wrong. But we won't concern ourselves too much with those flaws at the moment because we will only use the function to find the body text of html mails. Scraping html is always a messy affair, so good enough is the name of the game here.
 
 
 
