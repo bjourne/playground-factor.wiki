@@ -150,6 +150,12 @@ Using this information, we can construct an algorithm to get all the content wit
     ] find-between-all
     multi-remove tag-vector>string ;
 ```
+Again, check that the function does what it's supposed to:
+```factor
+IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip parse-mail-body print
+... mail text here ...
+IN: scratchpad
+```
 
 
 
