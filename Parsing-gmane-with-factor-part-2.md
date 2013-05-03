@@ -180,6 +180,19 @@ IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip "From" p
 Remember the mail tuple we defined in part 1? We now have all the pieces of data we need to generate complete mail tuples.
 
 ### Putting Mail Tuples Together
+Here is the function that builds upon the previously defined helpers to emit mail tuples:
+```factor
+: parse-mail ( n str -- mail )    
+    f -rot 2dup
+    mail-url scrape-html nip
+    {
+        ! Parse date
+        [ "Date" parse-mail-header ymdhms>timestamp ]
+        [ "From" parse-mail-header ]
+        [ "Subject" parse-mail-header ]
+        [ parse-mail-body ]
+    } cleave mail boa ;
+```
 
 
 
