@@ -128,18 +128,28 @@ Note that the function doesn't strip everything that it probably should -- both 
 
 ### Parsing the Mail Body
 Take a look at an example of a html formatted mail archived in the comp.lang.factor.general group in Firefox' or Chrome's DOM explorer, for example this http://article.gmane.org/gmane.comp.lang.factor.general/5681. Note how the main content we're interested in is structured on the page:
-
-    <td class="bodytd">
-      <div class="headers">
-        <div class="face">...</div>
-        ...
-      </div>
-      ... mail body is here! ...
-      <script type="text/javascript">
-        document.domain = 'gmane.org';
-        document.title = 'radical';
-      </script>
-    </div>
+```html
+<td class="bodytd">
+  <div class="headers">
+    <div class="face">...</div>
+    ...
+  </div>
+  ... mail body is here! ...
+  <script type="text/javascript">
+    document.domain = 'gmane.org';
+    document.title = 'radical';
+  </script>
+</div>
+```
+Using this information, we can construct an algorithm to get all the content within the `bodytd` class, then "subtract" the `headers` class and the `script` tag and what we're left with is the mail body which we will convert to plain text. 
+```factor
+: parse-mail-body ( html -- text )
+    "bodytd" find-by-class-between dup
+    [
+        [ name>> "script" = ] [ "headers" html-class? ] bi or
+    ] find-between-all
+    multi-remove tag-vector>string ;
+```
 
 
 
