@@ -185,14 +185,16 @@ Here is the function that builds upon the previously defined helpers to emit mai
 : parse-mail ( n str -- mail )    
     f -rot 2dup
     mail-url scrape-html nip
-    {
-        ! Parse date
+    {        
         [ "Date" parse-mail-header ymdhms>timestamp ]
         [ "From" parse-mail-header ]
         [ "Subject" parse-mail-header ]
         [ parse-mail-body ]
     } cleave mail boa ;
 ```
+Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls `boa` to build the tuple. 
+
+In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
 
 
 
