@@ -157,7 +157,29 @@ IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip parse-ma
 IN: scratchpad
 ```
 
+### Parsing the Mail Headers
+In addition to the mail body, we want to extract the date when the mail was sent, the mails subject and who sent it. By looking at the source of some pages on gmane, we can conclude that the relevant information is contained in lines like these:
+    
+    From: ....\n
+    Date: ....\n
+    Subject: ....\n
 
+It's dirt simple to parse that using regular expressions:
+
+```factor
+: parse-mail-header ( html header -- text )
+    [ tag-vector>string ] dip
+    ": " append dup "[^\n]+" append <regexp> swapd first-match
+    swap "" replace ;
+```
+As always, try it out in the listener to see how it works:
+```factor
+IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip "From" parse-mail-header .
+"L N <leonardnemoi@...>"
+```
+Remember the mail tuple we defined in part 1? We now have all the pieces of data we need to generate complete mail tuples.
+
+### Putting Mail Tuples Together
 
 
 
