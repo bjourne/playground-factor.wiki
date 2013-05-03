@@ -141,7 +141,7 @@ Take a look at an example of a html formatted mail archived in the comp.lang.fac
   </script>
 </div>
 ```
-Using this information, we can construct an algorithm to get all the content within the `bodytd` class, then "subtract" the `headers` class and the `script` tag and what we're left with is the mail body which we will convert to plain text. 
+Using this information, we can construct an algorithm to get all the content within the `bodytd` class, then "subtract" the `headers` class and the `script` tag and what we're left with is the mail body which we convert to plain text. 
 ```factor
 : parse-mail-body ( html -- text )
     "bodytd" find-by-class-between dup
