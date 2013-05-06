@@ -1,1 +1,1 @@
-Part 3 of the Parsing Gmane with Factor tutorial.
+Part 3 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial.
