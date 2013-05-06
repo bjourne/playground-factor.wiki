@@ -10,4 +10,5 @@ IN: scratchpad
 ```
 It's the default way Factor displays a list of tuples and it isn't very user friendly. Since it is a list of mails, a nice way to display it would be to show it as a table like an e-mail client would do.
 
-## Rendering Sequences of Tuples
+## Pretty-printing Sequences of Tuples
+A common dilemma in software engineering is asking and answering the question _how general should the solution be?_ In the above example, we have a sequence of exactly 10 mail tuples so we could theoretically write a function called `pretty-print-10-mail-tuples` that only works when the number of tuples is exactly 10. However, that is probably too specific and it would make sense to use the same code whether the sequence length is 10, 0, 5 or 50.
