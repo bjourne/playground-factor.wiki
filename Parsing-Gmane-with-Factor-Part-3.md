@@ -41,7 +41,7 @@ IN: scratchpad 10 [ random-mail ] replicate mail-format print-table
 But first, we need to create some utility functions.
 
 ### Dynamic printf
-It so happens that Factor's support for printf-style formatted output is fairly weak. Almost surely will it be corrected in the future and it is one of those flaws you just have to get used to live with when using a young language. For now just create a vocabulary called `gmane.formatting` with the following contents:
+It so happens that Factor's support for printf-style formatted output is fairly weak. Almost surely will it be corrected in the future and it is one of those flaws you just have to get used to live with when using a young language. For now, just create a vocabulary called `gmane.formatting` with the following contents:
 
 ```factor
 USING:
@@ -71,6 +71,9 @@ IN: gmane.formatting
 
 : vsprintf ( seq format -- str )
     [ vprintf ] with-string-writer ;
+
+: vsprintf1 ( elt format -- str )
+    [ 1array ] dip vsprintf ;
 ```
 This tutorial is to short to explain how this pretty dense code works. It also reaches into undocumented internal parts of Factor (the `formatting.private` import) which is to be avoided but sometimes is necessary. However, you can experiment with it in the listener to get a feel for how it works:
 ```factor
