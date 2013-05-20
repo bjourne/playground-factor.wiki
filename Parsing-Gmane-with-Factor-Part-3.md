@@ -84,3 +84,18 @@ IN: scratchpad "subject" "%20s\n" printf
 ```
 Note how `vsprintf` allows you to construct format strings on the fly which normally would be impossible with `printf`.
 
+### Table Printing
+The [prettyprint](http://docs.factorcode.org/content/vocab-prettyprint.html) vocabulary contains a handy word called `simple-table.` It accepts a 2-dimensional array of objects and prints a table.
+```factor
+IN: scratchpad { { "foo" "bar" } { "a" "b" } { 33 f } } simple-table.
+foo bar
+a   b
+33  f
+```
+However, it doesn't handle truncation and right alignment of cell values so we have to fixup those small details before simply sending our data to `simple-table.`. 
+
+The task can be split up in three logical parts:
+
+1. Formatting the table header.
+2. Formatting each table row.
+3. Aggregating the output from step 1 and 2 and emitting it to `simple-table.`. 
