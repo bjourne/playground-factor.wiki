@@ -16,6 +16,9 @@ A common dilemma in software engineering is asking and answering the question _h
 But we can go one step further and write code to handle both sequences of any length and tuples of any type, not just mail tuples! Likely, that involves writing more code but code that can be reused in a wide number of situations. Thinking further in that direction here is how we could declaratively describe how the mail tuple table should look:
 
 ```factor
+: db-assigned-id>string ( number/f -- str )
+    [ number>string ] [ "f" ] if* ;
+
 : mail-format ( -- alist )
     {
         { "id" 7 t db-assigned-id>string }
@@ -27,12 +30,12 @@ But we can go one step further and write code to handle both sequences of any le
     } ;
 ```
 
-This data structure is a Factor sequence containing six sequences of length four and represents a table with six columns. The first column is the "id" column which should be exactly 7 characters wide and right-aligned. The next column is "mid", also right aligned. "group" has width 20 and is left-aligned (that is what the f means). The last item of each sequence of four is a word that will be used to convert the data in the tuple slot to a string.
+This data structure is a Factor sequence containing six sequences of length four and represents a table with six columns. The first item in the contained sequences is the name of the tuple slot from which we will retrieve the value with the help of the mirrors introspection vocabulary. The second item is an integer specifying how wide the column should be. If the data doesn't fit in the allocated space, it will be truncated and if it is too short, padded. The last item is a word that converts the slot value to a string. Note that the `id` slot is most often a numeric value, but can also be `f` so we create our own word `db-assigned-id>string` to handle its conversion.
 
 Next, we need to actually write the function that will take a proper sequence of tuples and the format above to produce a good looking table:
 
 ```factor
-IN: scratchpad 10 [ random-mail ] replicate mail-format pretty-table
+IN: scratchpad 10 [ random-mail ] replicate mail-format print-table
 ... show expected output here
 ```
 But first, we need to create some utility functions.
@@ -77,5 +80,4 @@ IN: scratchpad "subject" "%20s\n" printf
              subject
 ```
 Note how `vsprintf` allows you to construct format strings on the fly which normally would be impossible with `printf`.
-
 
