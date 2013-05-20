@@ -16,6 +16,7 @@ A common dilemma in software engineering is asking and answering the question _h
 But we can go one step further and write code to handle both sequences of any length and tuples of any type, not just mail tuples! Likely, that involves writing more code but code that can be reused in a wide number of situations. Thinking further in that direction here is how we could declaratively describe how the mail tuple table should look:
 
 ```factor
+: mail-format ( -- alist )
     {
         { "id" 7 t db-assigned-id>string }
         { "mid" 5 t number>string }
@@ -23,7 +24,50 @@ But we can go one step further and write code to handle both sequences of any le
         { "date" 8 f timestamp>ymd }
         { "sender" 20 f >string }
         { "subject" 30 f >string }
-    } 
+    } ;
 ```
 
-This data structure is a Factor sequence containing six sequences of length four and represents a table with six columns. The first column is the "id" coumn which should be exactly 7 characters wide and right-aligned. The next column is "mid", also right aligned. "group" has width 20 and is left-aligned (that is what the f means). The last item of each sequence of four is a word that will be used to convert the data in the tuple slot to a string.
+This data structure is a Factor sequence containing six sequences of length four and represents a table with six columns. The first column is the "id" column which should be exactly 7 characters wide and right-aligned. The next column is "mid", also right aligned. "group" has width 20 and is left-aligned (that is what the f means). The last item of each sequence of four is a word that will be used to convert the data in the tuple slot to a string.
+
+Next, we need to actually write the function that will take a proper sequence of tuples and the format above to produce a good looking table:
+
+```factor
+IN: scratchpad 10 [ random-mail ] replicate mail-format pretty-table
+... show expected output here
+```
+But first, we need to create some utility functions.
+
+### Dynamic printf
+It so happens that Factor's support for printf-style formatted output is fairly weak. Almost surely will it be corrected in the future and it is one of those flaws you just have to get used to live with when using a young language. For now just create a vocabulary called `gmane.formatting` with the following contents:
+
+```factor
+USING:
+    calendar.format
+    combinators
+    formatting
+    kernel
+    formatting.private
+    fry
+    io io.streams.string
+    math.parser
+    sequences
+    strings
+    ;
+IN: gmane.formatting
+
+: printf>write-quot ( quot -- quot' )
+    {
+        { [ dup string? ] [ '[ _ ] ] }
+        { [ dup [ "%" ] = ] [ '[ _ first ] ] }
+        [ '[ unclip @ ] ]
+    } cond [ write ] append ;
+
+: vprintf ( seq format -- )
+    parse-printf reverse [ first printf>write-quot ] map
+    compose-all call( x -- x ) drop ;
+
+: vsprintf ( seq format -- str )
+    [ vprintf ] with-string-writer ;
+```
+
+
