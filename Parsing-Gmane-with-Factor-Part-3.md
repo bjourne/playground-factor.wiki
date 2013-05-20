@@ -69,5 +69,13 @@ IN: gmane.formatting
 : vsprintf ( seq format -- str )
     [ vprintf ] with-string-writer ;
 ```
+This tutorial is to short to explain how this pretty dense code works. It also reaches into undocumented internal parts of Factor (the `formatting.private` import) which is to be avoided but sometimes is necessary. However, you can experiment with it in the listener to get a feel for how it works:
+```factor
+IN: scratchpad "subject" { t 20 } first2 [ "" "-" ? ] dip 2array "%%%s%ds\n" vsprintf printf
+             subject
+IN: scratchpad "subject" "%20s\n" printf
+             subject
+```
+Note how `vsprintf` allows you to construct format strings on the fly which normally would be impossible with `printf`.
 
 
