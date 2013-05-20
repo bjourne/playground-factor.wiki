@@ -19,14 +19,14 @@ But we can go one step further and write code to handle both sequences of any le
 : db-assigned-id>string ( number/f -- str )
     [ number>string ] [ "f" ] if* ;
 
-: mail-format ( -- alist )
+: mail-format ( -- seq )
     {
-        { "id" 7 t db-assigned-id>string }
-        { "mid" 5 t number>string }
-        { "group" 20 f >string }
-        { "date" 8 f timestamp>ymd }
-        { "sender" 20 f >string }
-        { "subject" 30 f >string }
+        { "id" t 7 db-assigned-id>string }
+        { "mid" t 5 number>string }
+        { "group" f 20 >string }
+        { "date" f 4 timestamp>ymd }
+        { "sender" f 20 >string }
+        { "subject" f 30 >string }
     } ;
 ```
 
