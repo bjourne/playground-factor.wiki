@@ -131,3 +131,6 @@ IN: scratchpad t 10 table-cell-format .
 "%10s"
 IN: scratchpad { t 10 number>string 75 } first4 table-cell .
 "        75"
+```
+Note the call to `map` in `table-row` and the [fried quotation](http://docs.factorcode.org/content/article-fry.html) that preceedes it. Fried quotations is how you implement anonymous functions with some bound parameters in Factor. In other languages they they are called _closures_. The fried quotation here consumes the `row` parameter and uses it to create a regular quotation. Since that parameter is consumed, what map will iterate over is the `format` sequence. 
+
