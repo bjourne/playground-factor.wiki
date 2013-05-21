@@ -101,7 +101,7 @@ The task can be split up in three logical parts:
 3. Aggregating the output from step 1 and 2 and emitting it to `simple-table.`. 
 
 Each of these steps is only a few lines of code when we build it upon the dynamic printf word we created earlier. 
-
+#### The Table Header
 ```factor
 : table-header ( format -- header-cells )
     [ first3 nip "%%-%ds" vsprintf1 vsprintf1 ] map ;
@@ -112,6 +112,7 @@ IN: scratchpad clear mail-format table-header "|" join print
 id     |mid  |group               |date|sender              |subject
 ```
 Next, we'll tackle the data rows of the table. 
+#### The Table Rows
 ```factor
 : table-cell-format ( right-align width -- str )
     [ "" "-" ? ] dip 2array "%%%s%ds" vsprintf ;
