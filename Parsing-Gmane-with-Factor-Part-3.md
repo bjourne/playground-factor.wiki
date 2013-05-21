@@ -111,5 +111,22 @@ The output from this function is a sequence of strings which are the table heade
 IN: scratchpad clear mail-format table-header "|" join print
 id     |mid  |group               |date|sender              |subject
 ```
+Next, we'll tackle the data rows of the table. 
+```factor
+: table-cell-format ( right-align width -- str )
+    [ "" "-" ? ] dip 2array "%%%s%ds" vsprintf ;
 
+: table-cell ( right-align width word value -- str )
+    swap execute( x -- x ) over short head -rot table-cell-format vsprintf1 ;
 
+: table-row ( format row -- row-cells )
+    <mirror> '[ unclip _ at suffix first4 table-cell ] map ;
+```
+This code is significantly harder to understand. But, as always, experimenting with it in the listener should clear things up.
+```factor
+IN: scratchpad mail-format random-mail table-row "|" join print
+      f| 2466|uybecybpgq          |2013|uwifstroyqiexky     |aeheotnpsumasyttehbklzetzoxzzx
+IN: scratchpad t 10 table-cell-format .
+"%10s"
+IN: scratchpad { t 10 number>string 75 } first4 table-cell .
+"        75"
