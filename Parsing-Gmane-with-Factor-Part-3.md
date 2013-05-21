@@ -156,3 +156,27 @@ IN: scratchpad mail-format random-mail <mirror> '[ unclip _ at suffix first4 tab
 }
 ```
 Both lines are equivalent, but the latter version allows us to easily pass any mail tuple as a parameter.
+
+#### Putting It Together
+
+We just call `table-header` once to make a table header and then call `table-row` on each mail tuple in our sequence.
+```factor
+: print-table ( seq format -- )
+    [ '[ _ swap table-row ] map ] [ table-header ] bi prefix simple-table. ;
+```
+Perhaps the quotations sent to `bi` is in the wrong order. After all, the table header should come _before_ the table rows. But it all works out thanks to `prefix` its second argument (the last one on the stack) to its first (the next last one on the stack). Then we let `simple-table.` print out the result for us.
+```factor
+IN: scratchpad clear 10 [ random-mail ] replicate mail-format print-table
+id      mid   group                date sender               subject                       
+      f  4057 kvtxnpyqik           2013 ouybpihdztjcvug      gxsqmiifjrdhodyvdnxnsekhzwcpjs
+      f  1720 hwsdifocfb           2013 gmtmffskyiofzwa      bddwczpqzbwoujxvqqkqzvoolekxes
+      f  4644 pplsqkflll           2012 jlndeolfhjktkks      kloinuqblpuseprtfjyhvftwnkqxsl
+      f  2252 cbjbepfqes           2013 xjaljwzcnpjfchs      njvwaaatnkyztaddsbonwbdwhkhgek
+      f  4189 uxvoefnrhb           2013 ocbjtolivaeitub      fcxccrqajcbipiqffxyiamjcfrlqix
+      f   639 lgascyuxij           2012 jofshtqqpxgamba      wnwtjnwpgzzedvuetjjnhkkqzebbcx
+      f  1214 hzcesktucw           2012 hcqomnhbvelcuyb      gyqkzmeyorbbuhlgwnlpyeoynzviyg
+      f  2194 yvmibchwpk           2013 gptrzethazwohig      hbjfujnkdnlrrqkgakmxitnbliqtkg
+      f   545 yqjgobgorn           2013 dsqgabphculhplk      zzsymwywpxocbnwrrrlargybfdogyz
+      f  4845 pvffdfuptm           2012 xdfkkhtedrzwtgm      mhviqaklvgofwpwhrheudeslvjiebv
+```
+Yay!
