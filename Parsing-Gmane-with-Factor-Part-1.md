@@ -1,4 +1,4 @@
-Part 1 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial.
+_Part 1 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
 _Much of the information for this section comes from the [Factor/DB](http://concatenative.org/wiki/view/Factor/DB) page on the Concatenative Wiki which you probably ought to read before this._
 
