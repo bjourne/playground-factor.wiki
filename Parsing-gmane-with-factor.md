@@ -54,4 +54,5 @@ See [Missing sqlite3_open](Parsing-Gmane-with-Factor-Part-1#missing-sqlite3_open
 
 * [Part 1: Creating the Database](Parsing-Gmane-with-Factor-Part-1)
 * [Part 2: Writing a Scraper](Parsing-Gmane-with-Factor-Part-2)
-* [Part 2: Formatting Output](Parsing-Gmane-with-Factor-Part-3)
+* [Part 3: Formatting Output](Parsing-Gmane-with-Factor-Part-3)
+* [Part 4: Creating a Command Interface](Parsing-Gmane-with-Factor-Part-4)
