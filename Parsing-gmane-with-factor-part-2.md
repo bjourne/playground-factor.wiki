@@ -177,7 +177,7 @@ As always, try it out in the listener to see how it works:
 IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip "From" parse-mail-header .
 "L N <leonardnemoi@...>"
 ```
-Remember the mail tuple we defined in part 1? We now have all the pieces of data we need to generate complete mail tuples.
+Remember the mail tuple we defined in part 1? If we use `parse-mail-header` to get the mid, group, date, sender and subject field and `parse-mail-body` to get the body then we have enough pieces to generate complete mail tuples. 
 
 ### Making Mail Tuples
 Here is the function that builds upon the previously defined helpers to emit mail tuples:
