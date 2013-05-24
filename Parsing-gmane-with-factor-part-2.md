@@ -195,16 +195,16 @@ Here is a first bad version of a word to parse mail tuples using the helpers pre
         [ parse-mail-body ]
     } cleave mail boa ;
 ```
-Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls `boa` to build the tuple. 
+Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls [`boa`](http://docs.factorcode.org/content/word-boa,kernel.html) to build the tuple. 
 
 Why is this function bad? Although it works superbly when the parameters references an existing mail, there is no error checking in case they don't:
 
 ```factor
-IN: scratchpad 25 "comp.lang.factor.general" parse-mail ! this works
+IN: scratchpad 25 "comp.lang.factor.general" parse-mail-bad ! this works
 
 --- Data stack:
 T{ mail f f 25 "comp.lang.factor.general" ~timestamp~...
-IN: scratchpad 25 "bork.fork" parse-mail 
+IN: scratchpad 25 "bork.fork" parse-mail-bad
 Bad store to specialized slot
 value f
 class string
@@ -215,6 +215,5 @@ Ouch!
 
 
 In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
-
 
 
