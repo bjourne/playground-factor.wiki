@@ -100,7 +100,7 @@ You have an old version of factor. Easiest way to fix it is just to upgrade your
 
 ## Downloading and Parsing Mails
 
-Scraping html is done with the [`scrape-html`](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html) word in the `html.parser` library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) containing the parsed html:
+Scraping html is done with the [`scrape-html`](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html) word in the [`html.parser.analyzer`](http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) with the parsed html:
 
 ```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scrape-html
@@ -195,7 +195,6 @@ Here is the function that builds upon the previously defined helpers to emit mai
 Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls `boa` to build the tuple. 
 
 In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
-
 
 
 
