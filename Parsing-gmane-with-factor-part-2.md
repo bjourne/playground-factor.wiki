@@ -180,9 +180,12 @@ IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip "From" p
 Remember the mail tuple we defined in part 1? If we use `parse-mail-header` to get the mid, group, date, sender and subject field and `parse-mail-body` to get the body then we have enough pieces to generate complete mail tuples. 
 
 ### Making Mail Tuples
-Here is the function that builds upon the previously defined helpers to emit mail tuples:
+
+Here is a first bad version of a word to parse mail tuples using the helpers previously defined:
+
+
 ```factor
-: parse-mail ( n str -- mail )    
+: parse-mail-bad ( n str -- mail )    
     f -rot 2dup
     mail-url scrape-html nip
     {        
@@ -194,8 +197,24 @@ Here is the function that builds upon the previously defined helpers to emit mai
 ```
 Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls `boa` to build the tuple. 
 
-In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
+Why is this function bad? Although it works superbly when the parameters references an existing mail, there is no error checking in case they don't:
 
+```factor
+IN: scratchpad 25 "comp.lang.factor.general" parse-mail ! this works
+
+--- Data stack:
+T{ mail f f 25 "comp.lang.factor.general" ~timestamp~...
+IN: scratchpad 25 "bork.fork" parse-mail 
+Bad store to specialized slot
+value f
+class string
+
+Type :help for debugging help.
+```
+Ouch!
+
+
+In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
 
 
 
