@@ -83,7 +83,7 @@ Next, we'll add some functions to create random data to store in the database. J
     mail boa ;
 ```
 
-Try compile with `C-k`, and Factor will alert you about lots of missing vocabularies. So add `math`, `math.ranges`, `random`, `sequences`, `strings` and `calendar` to the files `USING:` statement. Then Factor should happily compile it.
+Try compile with `C-k`, and Factor will alert you about lots of missing vocabularies. So add `math`, `math.ranges`, `random`, `sequences`, `strings` and `calendar` to the vocabulary's `USING:` statement. Then Factor should happily compile it.
 
 Now you can insert some garbage data and then read it back in the listener:
 
@@ -93,7 +93,7 @@ IN: scratchpad [ mail create-table ] with-mydb
 IN: scratchpad [ random-mail insert-tuple ] with-mydb
 IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
 ```
-Factor always tells you when it can't find a word and helpfully suggests which vocabulary to import. Yay! The database works! As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
+Factor always tells you when it can't find a word and helpfully suggests which vocabulary to import. Probably, there is a whole bunch of them you need to import to get the above lines running. As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
 
 ```factor
 : insert-mail ( mail -- )
