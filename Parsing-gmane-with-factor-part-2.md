@@ -69,7 +69,7 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
 
 ### Replacing html entities
 
-The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother storing and rendering annoying html and will instead convert it to plain text. One particular irritation is html entities like &amp;nbsp; and &amp;amp; that should be replaced with their character equivalents which is what the functions below does:
+The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that should be replaced with their character equivalents which is what the words below does:
 
 ```factor
 : multi-replace ( seq pairs -- seq )
