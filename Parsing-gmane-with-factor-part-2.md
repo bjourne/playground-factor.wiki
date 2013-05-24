@@ -100,7 +100,7 @@ You have an old version of factor. Easiest way to fix it is just to upgrade your
 
 ## Downloading and Parsing Mails
 
-Scraping html is done with the `scrape-html` word in the `html.parser` library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) containing the parsed html:
+Scraping html is done with the `[scrape-html](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html)` word in the `html.parser` library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) containing the parsed html:
 
 ```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scrape-html
