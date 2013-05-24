@@ -228,6 +228,4 @@ Ouch! This is not good and we definitely need to handle that error. The only que
     ] if ;
 ```
 
-
-In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
-
+In the [next part](Parsing-Gmane-with-Factor-Part-3) of the tutorial, we will write some text formatting words to make easy and tasteful display of tabular data.
