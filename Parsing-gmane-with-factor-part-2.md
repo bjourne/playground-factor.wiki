@@ -34,7 +34,7 @@ IN: gmane.scraper
 
 All vocabularies are strictly required to have the same directory path as its vocabulary name. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
 
-From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you when you compile.
+From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will usually tell you when you compile. You can also search for it in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html).
 
 ### Generating URL:s
 ```factor
