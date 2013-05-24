@@ -2,9 +2,9 @@ _Part 1 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
 _Much of the information for this section comes from the [Factor/DB](http://concatenative.org/wiki/view/Factor/DB) page on the Concatenative Wiki which you probably ought to read before this._
 
-In this part, we'll write a vocabulary (that's Factor lingo for module) to interact with a simple SQLite database. We'll also define a mapping between the database table and Factor's tuple objects.
+In this part, we'll write a vocabulary (that's Factor lingo for module) to interact with a simple [SQLite](http://www.sqlite.org/) database. We'll also define a mapping between the database table and Factor's tuple objects.
 
-Here I'd like to mention that while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not how it was developed. :) I tried various approaches, changed the schema several times and ran into many dead ends while experimenting. Software development always is messy like that.
+Here I'd like to mention that while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not at all how it was developed. :) I tried various approaches, changed the schema several times, had to go back and forth and ran into many dead ends while figuring out how to best write the code. All that is omitted from this text because otherwise it would be far too long. But it is worth keeping in mind when you develop your own code that it doesn't have to be perfect the first time.
 
 ## Making sure SQLite works
 
