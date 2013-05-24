@@ -211,7 +211,22 @@ class string
 
 Type :help for debugging help.
 ```
-Ouch! This is not good and we definitely need to handle that error. The only question is what the most efficient way to do it is. Take a look at the page the scraper accesses when we type a command like above: http://article.gmane.org/gmane.bork.fork/25. 
+Ouch! This is not good and we definitely need to handle that error. The only question is what the most efficient way to do it is. Take a look at the page the scraper accesses when we type a command like above: http://article.gmane.org/gmane.bork.fork/25. Unfortunately, gmane doesn't set the response code to 404 like it absolutely should so we have to use another method to detect missing mails. What we can do instead is check if the parsed pages tag vector only consists of one element and return false in that case. It is not as clean as looking at the response code would have been, but it gets the job done.
+
+```factor
+: parse-mail ( n str -- mail/f )
+    2dup mail-url scrape-html nip dup length 1 =
+    [ 3drop f ]
+    [
+        [ f -rot ] dip
+        {
+            [ "Date" parse-mail-header ymdhms>timestamp ]
+            [ "From" parse-mail-header ]
+            [ "Subject" parse-mail-header ]
+            [ parse-mail-body ]
+        } cleave mail boa
+    ] if ;
+```
 
 
 In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
