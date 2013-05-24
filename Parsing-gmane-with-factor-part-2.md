@@ -69,7 +69,7 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
 
 ### Replacing html entities
 
-Some people send html encoded mails and they use html entities like &nbsp; and &amp;. The function `replace-entities` below replaces them with their character equivalents.
+Some people send html encoded mails and they use html entities like &amp;nbsp; and &amp;amp;. The function `replace-entities` below replaces them with their character equivalents.
 
 ```factor
 : multi-replace ( seq pairs -- seq )
