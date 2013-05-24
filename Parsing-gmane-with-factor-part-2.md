@@ -69,7 +69,7 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
 
 ### Replacing html entities
 
-Some people send html encoded mails and they use html entities like &amp;nbsp; and &amp;amp;. The function `replace-entities` below replaces them with their character equivalents.
+The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother storing and rendering annoying html and will instead convert it to plain text. One particular irritation is html entities like &amp;nbsp; and &amp;amp; that should be replaced with their character equivalents which is what the functions below does:
 
 ```factor
 : multi-replace ( seq pairs -- seq )
@@ -195,7 +195,6 @@ Here is the function that builds upon the previously defined helpers to emit mai
 Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls `boa` to build the tuple. 
 
 In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
-
 
 
 
