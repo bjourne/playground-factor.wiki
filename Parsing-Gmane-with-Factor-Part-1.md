@@ -31,9 +31,11 @@ IN: scratchpad
 ```
 
 ### Missing `sqlite3_open`
-It is possible that factor throws an error at this point complaining about missing `sqlite3_open`. On Windows, fix the problem by downloading the SQLite dll file for your architecture from [here](http://downloads.factorcode.org/dlls/) or [here](http://downloads.factorcode.org/dlls/64/) and put it in the same directory that factor.exe exists in. On Linux you probably needs to install SQLite's development package, like this:
+It is possible that factor throws an error at this point complaining about missing `sqlite3_open`. On Windows, fix the problem by downloading the SQLite dll file for your architecture from [here](http://downloads.factorcode.org/dlls/) or [here](http://downloads.factorcode.org/dlls/64/) and put it in the same directory that factor.exe lives in. On Linux you probably needs to install SQLite's development package, like this:
 
     $ sudo apt-get install libsqlite3-dev
+
+Modify the command to something appropriate for your distro if it isn't an apt based one.
 
 ## Defining the Data
 Next, you want to define the columns for the table in the SQLite database that will store the scraped mails from Gmane. Edit `gmane/db/db.factor` so that it looks like:
@@ -60,7 +62,7 @@ mail "mail" {
     "gmane.db" <sqlite-db> swap with-db ; inline
 ```
 
-A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the message id of the mail set by gmane and `group` which is the name of the newsgroup the mail was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020.
+A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the message id of the mail set by gmane and `group` which is the name of the newsgroup the mail was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020. According to gmane the newsgroup is "gmane.comp.lang.factor.general," but since all newsgroup gmane knows about starts with the "gmane." prefix it becomes redundant and can be omitted.
 
 ## Generating Garbage Mails
 Next, we'll add some functions to create random data to store in the database. Just so that we have some data to play with before continuing on to building the scraper. Add the three functions below to the bottom of `db.factor`:
