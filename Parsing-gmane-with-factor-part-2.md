@@ -211,9 +211,8 @@ class string
 
 Type :help for debugging help.
 ```
-Ouch!
+Ouch! This is not good and we definitely need to handle that error. The only question is what the most efficient way to do it is. Take a look at the page the scraper accesses when we type a command like above: http://article.gmane.org/gmane.bork.fork/25. 
 
 
 In the next part of the tutorial, we will create a fairly trivial interface to make it easy for a list reader to use our library.
-
 
