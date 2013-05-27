@@ -65,3 +65,13 @@ Both these problems are solved with these three functions:
     mail-format table-header print-row
     [ next-mids reverse ] keep '[ _ import-one ] each ;
 ```
+Here we are making good use of the table printing functions that was introduced in [part 3](Parsing-Gmane-with-Factor-Part-3). It looks something like this in the interpreter:
+```factor
+IN: scratchpad 4 "comp.lang.factor.general" import-many 
+id     mid   group           date       sender          subject                                           
+  2100  1426 comp.lang.facto 2008-05-06 Phil Dawes <phi Re: Bug in CSV parser                             
+  2101  1425 comp.lang.facto 2008-05-06 Stefan Scholl < Re: Bug in CSV parser                             
+  2102  1424 comp.lang.facto 2008-05-06 Phil Dawes <phi Re: Bug in CSV parser                             
+  2103  1423 comp.lang.facto 2008-05-05 Slava Pestov <s Bug in CSV parser                                 
+```
+Each time a mail is imported a new table row is written so that the user can see that "something happens" and not get the impression that the program has crashed.
