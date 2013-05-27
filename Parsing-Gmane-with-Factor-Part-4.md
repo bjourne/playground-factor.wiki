@@ -80,3 +80,42 @@ Each time a mail is imported a new table row is written so that the user can see
 The last thing we will do is to add two state variables to our program. One which is the newsgroup the user has selected and the other the number of mails to import per batch. That way the user does not have to specify the group name and message count each time the import word is called.
 
 Factor has a vocabulary called [namespaces](http://docs.factorcode.org/content/vocab-namespaces.html) which is exactly the right tool for a job like this. It allows you to maintain a hash of mutable variables, one per vocabulary, and can be manipulated using the [`get`](http://docs.factorcode.org/content/word-get%2Cnamespaces.html) and [`set`](http://docs.factorcode.org/content/word-set%2Cnamespaces.html) words.
+
+Below is the `import` word that wraps `import-many` and uses the variables `pagesize` and `group`:
+
+```factor
+SYMBOL: pagesize
+SYMBOL: group
+
+: get-pagesize ( -- n )
+    pagesize get [ 25 pagesize set get-pagesize ] unless* ;
+
+: set-pagesize ( n -- )
+    dup 1 100 between?
+    [ dup pagesize set "Page size set to %d." sprintf ]
+    [ "%d not in range 1-100." sprintf ]
+    if print ;
+
+: set-group ( group -- )
+    group set recent ;
+
+: import ( -- )
+    get-pagesize group get import-many ;
+```
+The accessor functions `get-pagsize` and `set-pagesize` wraps the `pagesize` variable so that if it has not been set by the user, the default 25 will be returned. `set-pagesize` also limits the range of allowed values from 1 to 100. The upper bound is entirely arbitrary and its only use is to limit how fast the user can scrape gmane.
+
+So. Now you can write:
+```factor
+IN: scratchpad 23 set-pagesize
+IN: scratchpad "comp.lang.factor.general" set-group
+IN: scratchpad import
+```
+And it will be equivalent to:
+```factor
+IN: scratchpad 23 "comp.lang.factor.general" import-many 
+```
+For now, just ignore the undefined `recent` word. We will get to that real soon.
+
+
+
+
