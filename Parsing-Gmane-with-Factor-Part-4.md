@@ -74,4 +74,9 @@ id     mid   group           date       sender          subject
   2102  1424 comp.lang.facto 2008-05-06 Phil Dawes <phi Re: Bug in CSV parser                             
   2103  1423 comp.lang.facto 2008-05-05 Slava Pestov <s Bug in CSV parser                                 
 ```
-Each time a mail is imported a new table row is written so that the user can see that "something happens" and not get the impression that the program has crashed.
+Each time a mail is imported a new table row is written so that the user can see that "something happens" and not get the impression that the program has crashed. You may also want to test using a non-existent newsgroup name as argument. The word should display errors to let the user know the newsgroup can't be parsed.
+
+### Improving User Friendliness
+The last thing we will do is to add two state variables to our program. One which is the newsgroup the user has selected and the other the number of mails to import per batch. That way the user does not have to specify the group name and message count each time the import word is called.
+
+Factor has a vocabulary called [namespaces](http://docs.factorcode.org/content/vocab-namespaces.html) which is exactly the right tool for a job like this. It allows you to maintain a hash of mutable variables, one per vocabulary, and can be manipulated using the [`get`](http://docs.factorcode.org/content/word-get%2Cnamespaces.html) and [`set`](http://docs.factorcode.org/content/word-set%2Cnamespaces.html) words.
