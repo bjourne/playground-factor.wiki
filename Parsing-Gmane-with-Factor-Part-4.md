@@ -196,6 +196,6 @@ http://p.sf.net/sfu/Xq1LFB
 ```
 
 ## Final Words
-Now the program is complete. Hope you had fun! There are about a million ways to improve it and features that could be added. 
+Now the program is complete. Hope you had fun! There are about a million ways to improve it and features that could be added. But this tutorial is long enough as it is. I'd like to address full text searching though and maybe add a threaded newsgroup reading view. Color coding would be nice too and an interesting challenge because it works so differently on different platforms. Newsgroup statistics is another fun feature to add, like average number of mails per day, top posters, longest treads etc.
 
 
