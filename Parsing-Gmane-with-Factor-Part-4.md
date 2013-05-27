@@ -32,4 +32,10 @@ IN: scratchpad 10 "comp.lang.factor.general" [ next-mids ] keep '[ _ parse-mail 
 --- Data stack:
 { 2072 2073 2074 2075 2076 2077 2078 2079 2080 2081 }
 ```
-Repeated invocations will import the next ten mails in group always avoiding already imported ones.
+Repeated invocations will import the next ten mails in group avoiding already imported ones.
+
+#### Alternative Implementations
+`next-mids` is not efficient when the number of mails in a newsgroup is large. Say we already have imported 100k mails (mid 1 - 100000) in the newsgroup "foo.bar.boo," then `next-mids` needs to perform 100k + n expensive calls to `mail-exists?` to get the next n mids to import. The algorithm performs according to O(n) on the number of existing mails. 
+
+There are many possible ways to solve this problem. One is to check the largest mid in a newsgroup and then take the n following to import. But that approach will fail if there is any gaps in range like if all mails in the range 1-1000 was imported but mails 20-40 was missing. A second idea is to write an advanced SQL expression to retrieve the next mids. That approach's problem is that SQLite doesn't support it. A third one is to use one select query to fetch all mids in a newsgroup in memory and figure out the next n ones from that. That approach would still be O(n), but checking if something is present in a memory structure is orders of magnitude than checking it in a database.
+
