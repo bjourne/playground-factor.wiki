@@ -40,3 +40,20 @@ Repeated invocations will import the next ten mails in group avoiding already im
 There are many possible ways to solve this problem. One is to check the largest mid in a newsgroup and then take the n following to import. But that approach will fail if there is any gaps in range like if all mails in the range 1-1000 was imported but mails 20-40 was missing. A second idea is to write an advanced SQL expression to retrieve the next mids. That approach's problem is that SQLite doesn't support it. A third one is to use one select query to fetch all mids in a newsgroup in memory and figure out the next n ones from that. That approach would still be O(n), but checking if something is present in a memory structure is orders of magnitude than checking it in a database.
 
 I'll leave implementing a more efficient version of `next-mids` up as an exercise for the reader. :) But keep in mind that, even if the huge number of database queries is a drag on performance, the biggest penalty will come from sending the http requests to Gmane.
+
+### Progress Updates and Error Reporting
+Both these problems are solved with these three functions:
+```factor
+: print-row ( seq -- )
+    1array simple-table. flush ;
+
+: import-one ( mid group -- )
+    2dup parse-mail
+    [ dup insert-mail >>id mail-format swap table-row print-row 2drop ]
+    [ "Mail %d:%s does not exist!\n" printf flush ]
+    if* ;
+
+: import-many ( n group -- )
+    mail-format table-header print-row
+    [ next-mids reverse ] keep '[ _ import-one ] each ;
+```
