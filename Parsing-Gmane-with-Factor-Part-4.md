@@ -125,7 +125,10 @@ Here is the definition for recent:
       "date desc" >>order get-pagesize >>limit select-tuples
   ] with-mydb mail-format print-table ;
 ```
-It is pretty straightforward I think. The fry quotation roughly maps to the sql query `select * from mail where _group = {0} order by date desc limit {1}`. Then `print-table` takes care of pretty printing the tuple sequence.
+It is pretty straightforward I think. The fry quotation roughly maps to the sql query 
+    select * from mail where _group = {0} order by date desc limit {1}
+
+Then `print-table` takes care of pretty printing the tuple sequence.
 ```factor
 : read ( id -- )
     '[ T{ mail } _ >>id select-tuple ] with-mydb
@@ -143,7 +146,54 @@ It is pretty straightforward I think. The fry quotation roughly maps to the sql 
     [ "No such mail :-(" ]
     if* print ;
 ```
+`object-table.` is the interesting word here. It formats a table of key-values where the value part is aligned to the same column. Together, these two words can be used like this:
 
+```factor
+IN: scratchpad 5 set-pagesize
+Page size set to 5.
+IN: "comp.lang.factor.general" set-group
+id     mid   group           date       sender          subject                                           
+IN: scratchpad import
+... output omitted for brevity ...
+IN: scratchpad recent
+id     mid   group           date       sender          subject                                           
+  3154  2506 comp.lang.facto 2009-01-12 Jose A. Ortega  Re: Pull request: fuel vocabulary refactoring     
+  3155  2505 comp.lang.facto 2009-01-12 Slava Pestov <s Bug with fuel insert use feature                  
+  3156  2504 comp.lang.facto 2009-01-12 Slava Pestov <s Re: Pull request: fuel vocabulary refactoring     
+  3157  2503 comp.lang.facto 2009-01-12 Jose A. Ortega  Pull request: fuel vocabulary refactoring         
+  3158  2502 comp.lang.facto 2009-01-11 Jose A. Ortega  Re: FUEL listener issue                           
+IN: scratchpad 3155 read
+ID      3155
+Group   comp.lang.factor.general
+Mid     2505
+Date    2009-01-12 00:39:19
+Sender  Slava Pestov <slava@...>
+Subject Bug with fuel insert use feature
+From: Slava Pestov <slava@...>
+Jose,
+
+I noticed today that sometimes the last character in a buffer is not
+transmitted to Factor. I'm working on a FUEL screencast, and I had an
+app like so,
+
+IN: ui-demo
+
+: ui-demo ... ;
+
+MAIN: ui-demo
+
+And when I did C-cC-eu, a word named 'ui-dem' was deferred in the
+ui-demo vocabulary, presumably because FUEL invoked the restart for
+that.
+
+Slava
+
+------------------------------------------------------------------------------
+Check out the new SourceForge.net Marketplace.
+It is the best place to buy or sell services for
+just about anything Open Source.
+http://p.sf.net/sfu/Xq1LFB
+```
 
 
 
