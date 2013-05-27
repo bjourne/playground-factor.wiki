@@ -4,6 +4,14 @@ When coding the other vocabularies, the goal has mostly been to write robust, su
 
 This part of the application will likely not be very reusable in other projects due to these different constraints. That is ok, because an application that is usable is much better than just having a bunch of reusable code.
 
+Create a vocabulary `gmane.console` on the path `gmane/console/console.factor`:
+
+```factor
+USING:
+    fill in here ;
+IN: gmane.console
+```
+
 ## User Friendly Scraping Interface
 
 Let's start on the listener and import some mails from the Factor mailing list into our database:
