@@ -109,4 +109,11 @@ IN: scratchpad random-mail insert-mail
 --- Data stack:
 1
 ```
+Finally, we add a simple utility function to check if a given mail exists in the database 
+```factor
+: mail-exists? ( mid group -- mail/f )
+    '[ T{ mail } _ >>mid _ >>group select-tuple ] with-mydb ;
+```
+
+
 Continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper.
