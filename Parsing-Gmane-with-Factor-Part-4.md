@@ -116,6 +116,34 @@ IN: scratchpad 23 "comp.lang.factor.general" import-many
 ```
 For now, just ignore the undefined `recent` word. We will get to that real soon.
 
+## Words For Reading The Mails
+Here is the definition for recent:
+```factor
+: recent ( -- )
+  '[
+      <query> T{ mail } group get >>group >>tuple
+      "date desc" >>order get-pagesize >>limit select-tuples
+  ] with-mydb mail-format print-table ;
+```
+It is pretty straightforward I think. The fry quotation roughly maps to the sql query `select * from mail where _group = {0} order by date desc limit {1}`. Then `print-table` takes care of pretty printing the tuple sequence.
+```factor
+: read ( id -- )
+    '[ T{ mail } _ >>id select-tuple ] with-mydb
+    [
+        dup
+        { { "ID" [ id>> ] }
+          { "Group" [ group>> ] }
+          { "Mid" [ mid>> ] }
+          { "Date" [ date>> timestamp>ymdhms ] }
+          { "Sender" [ sender>> ] }
+          { "Subject" [ subject>> ] }
+        } object-table.
+        body>>
+    ]
+    [ "No such mail :-(" ]
+    if* print ;
+```
+
 
 
 
