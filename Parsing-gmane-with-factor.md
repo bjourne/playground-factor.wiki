@@ -1,4 +1,4 @@
-This is an introductory tutorial to the [Factor](http://factorcode.org/) programming language. It starts of where [Your first program](http://docs.factorcode.org/content/article-first-program.html) ends and shows you how to build a larger multi-vocabulary application in Factor. The tutorial is divided into parts where each part guides you through creating one of the vocabularies.
+This is an introductory tutorial to the [Factor](http://factorcode.org/) programming language. It starts of where [_Your first program_](http://docs.factorcode.org/content/article-first-program.html) ends and teaches you how to build a larger multi-vocabulary application in Factor. The tutorial is divided into four main parts where each part guides you through creating one of the vocabularies.
 
 ## Why Factor?
 Factor is a very interesting language. Kind of like a functional mix between Haskell, Lisp and Python. Thanks to its concatenative and postfix nature, it requires much less code to express algorithms than any mainstream language. 
