@@ -1,7 +1,11 @@
 This is an introductory tutorial to the [Factor](http://factorcode.org/) programming language. It starts of where [_Your first program_](http://docs.factorcode.org/content/article-first-program.html) ends and teaches you how to build a larger multi-vocabulary application in Factor. The tutorial is divided into four main parts where each part guides you through creating one of the vocabularies.
 
 ## Why Factor?
-Factor is a very interesting language. Kind of like a functional mix between Haskell, Lisp and Python. Thanks to its concatenative and postfix nature, it requires much less code to express algorithms than any mainstream language. 
+Because learning a new language that is foreign to most mainstream languages is heaps of fun! Factor's syntax is not similar to Java, C#, Python, Haskell Erlang, Lisp or any popular language. Perhaps one could describe it as lisp-like without the annoying parentheses. It's semantics is strongly, dynamically typed and functional like Haskell but skipping the variable names.
+
+Factor is stack-based like Forth, but that's is where the similarities ends. Factor is functional (although not purely functional) and high-level, Forth is low-level and imperative. It's most important feature is being concatenative like J and APL. 
+
+Thanks to its concatenative and postfix nature, it requires amazingly short code to express algorithms that would be much longer in other languages. 
 
 Postfix also means it lends itself very well to interactive experimentation. You can develop your code as a single line on the listener, then when you're done just copy-paste it into your vocabulary and give it a name. 
 
