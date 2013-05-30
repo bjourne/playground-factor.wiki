@@ -1,4 +1,4 @@
-This is an introductory tutorial to the [Factor](http://factorcode.org/) programming language. It starts of where [_Your first program_](http://docs.factorcode.org/content/article-first-program.html) ends and teaches you how to build a larger multi-vocabulary application in Factor. The tutorial is divided into four main parts where each part guides you through creating one of the vocabularies.
+This is an introductory tutorial to the [Factor](http://factorcode.org/) programming language. It starts of where [_Your first program_](http://docs.factorcode.org/content/article-first-program.html) ends and teaches you how to build a larger multi-vocabulary application in Factor. The tutorial is divided into four main parts where each part guides you through creating one of the vocabularies that the program consists of. 
 
 ## Why Factor?
 Because learning a new language that is foreign to most mainstream languages is heaps of fun! Factor's syntax is not similar to Java, C#, Python, Haskell Erlang, Lisp or any popular language. Perhaps one could describe it as lisp-like without the annoying parentheses. It's semantics is strongly, dynamically typed and functional like Haskell but skipping the variable names.
@@ -21,7 +21,7 @@ Stable version of Factor is at 0.96 so there is not even a 1.0 release yet. Ther
 ## About the Program
 The program we will build is a simple scraper that scrapes the [Gmane mailing list archive](http://gmane.org/) and stores the mails in a [SQLite](http://www.sqlite.org/) database. A presumptive user can then read the scraped emails from within Factor's listener.
 
-Gmane already has a pretty good web interface, so the code isn't very useful, but it demonstrates some important concepts with which one could writer a scraper for any site:
+Gmane already has a great web interface, so the program isn't very practical, but it demonstrates some important concepts with which one could writer a scraper for any site other site:
 
 * How to scrape html pages
 * How to query a database
