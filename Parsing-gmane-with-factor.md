@@ -21,7 +21,7 @@ Stable version of Factor is at 0.96 so there is not even a 1.0 release yet. Ther
 ## About the Program
 The program we will build is a simple scraper that scrapes the [Gmane mailing list archive](http://gmane.org/) and stores the mails in a [SQLite](http://www.sqlite.org/) database. A presumptive user can then read the scraped emails from within Factor's listener.
 
-Gmane already has a great web interface, so the program isn't very practical, but it demonstrates some important concepts with which one could writer a scraper for any site other site:
+Gmane already has a great web interface, so the program isn't very practical, but it demonstrates some important concepts with which one could writer a scraper for any other site:
 
 * How to scrape html pages
 * How to query a database
