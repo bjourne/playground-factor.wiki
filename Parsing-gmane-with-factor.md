@@ -3,7 +3,7 @@ This is an introductory tutorial to the [Factor](http://factorcode.org/) program
 ## Why Factor?
 Because learning a new language that is foreign to most mainstream languages is heaps of fun! Factor's syntax is not similar to Java, C#, Python, Haskell Erlang, Lisp or any popular language. Perhaps one could describe it as lisp-like without the annoying parentheses. It's semantics is strongly, dynamically typed and functional like Haskell but skipping the variable names.
 
-Factor is stack-based like Forth, but that's is where the similarities ends. Factor is functional (although not purely functional) and high-level, Forth is low-level and imperative. It's most important feature is being concatenative like J and APL. 
+Factor is stack-based like Forth, but that's is where the similarities ends. Factor is functional (although not purely functional) and high-level, Forth is low-level and imperative. It's most important feature is being concatenative like [J](http://www.jsoftware.com/) and APL. 
 
 Thanks to its concatenative and postfix nature, it requires amazingly short code to express algorithms that would be much longer in other languages. 
 
