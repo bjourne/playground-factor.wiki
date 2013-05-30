@@ -27,7 +27,9 @@ IN: scratchpad 10 iota [ sq ] map
 { 0 1 4 9 16 25 36 49 64 81 }
 IN: scratchpad 
 ```
-`IN: scratchpad` is the default prompt. The `10 iota [ sq ] map` is the string to be entered and the text after is what the listener replies with.
+`IN: scratchpad` is the default prompt. The `10 iota [ sq ] map` is the string to be entered and the text after is what the listener replies with. All other code examples are meant to be placed inside a vocabulary. A vocabulary is the same thing as a Factor module which just is a source file with the .factor extension. I consider the terms vocabulary and module synonyms and will use them interchangeably, though "module" may be more familiar to programmers coming from other languages. 
+
+It is the same with _word_ and _function_.  
 
 ## About the Program
 The program we will build is a simple scraper that scrapes the [Gmane mailing list archive](http://gmane.org/) and stores the mails in a [SQLite](http://www.sqlite.org/) database. A presumptive user can then read the scraped emails from within Factor's listener.
