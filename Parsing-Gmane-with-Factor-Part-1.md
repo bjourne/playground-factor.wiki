@@ -8,6 +8,8 @@ Here I'd like to mention that, while this tutorial presents the construction of 
 
 I also recommend you to actually _type the code_. Computers these days all come with handy copy-paste functionality which you could use to write the code -- or just clone this repository and be done with it, then you don't have to write anything! But it is my firm belief that the act of typing code is extremely important to learning programming languages. It has something to do with committing the idioms of the language to the muscle memory of the hands, and being able to appreciate succinctly expressed algorithms because they requires less effort to type.  
 
+Enough with the chatting, let's get started!
+
 ## Making sure SQLite works
 
 Create a new vocabulary with the path `gmane/db/db.factor` with the following contents:
@@ -22,7 +24,7 @@ IN: gmane.db
     "gmane.db" <sqlite-db> swap with-db ; inline
 ```
 
-If you are using emacs and [FUEL](http://concatenative.org/wiki/view/Emacs%20Integration), you can compile the vocabulary by first typing `C-c C-z` to run factor and then `C-c C-k` to compile. You should get a message in the mini-buffer that indicates whether the compilation succeded or not.
+If you are using emacs and [FUEL](http://concatenative.org/wiki/view/Emacs%20Integration), you can compile the vocabulary by first typing `C-c C-z` to run factor and then `C-c C-k` to compile the buffer. You should get a message in the mini-buffer that indicates whether the compilation succeeded or not.
 
 After you've ensured that it compiles switch to the listener with `C-c C-z` and type:
 
