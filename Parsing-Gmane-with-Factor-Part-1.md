@@ -35,14 +35,14 @@ IN: scratchpad
 ```
 
 ### Missing `sqlite3_open`
-It is possible that factor throws an error at this point complaining about missing `sqlite3_open`. On Windows, fix the problem by downloading the SQLite dll file for your architecture from [here](http://downloads.factorcode.org/dlls/) or [here](http://downloads.factorcode.org/dlls/64/) and put it in the same directory that factor.exe lives in. On Linux you probably needs to install SQLite's development package, like this:
+It is possible that factor throws an error at this point complaining about missing `sqlite3_open`. On Windows, fix the problem by downloading the SQLite dll file for your architecture from [here](http://downloads.factorcode.org/dlls/) or [here](http://downloads.factorcode.org/dlls/64/) and put it in the same directory that factor.exe lives in. On Linux, you likely needs to install SQLite's development package, like this:
 
     $ sudo apt-get install libsqlite3-dev
 
 Modify the command to something appropriate for your distro if it isn't an apt based one.
 
 ## Defining the Data
-Next, you want to define the columns for the table in the SQLite database that will store the scraped mails from Gmane. Edit `gmane/db/db.factor` so that it looks like:
+Next, you want to define the columns for the table in the SQLite database that will store the scraped mails from Gmane. Edit `gmane/db/db.factor` so that it has the following contents:
 
 ```factor
 USING:
