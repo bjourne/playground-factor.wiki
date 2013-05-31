@@ -14,7 +14,11 @@ Note how we haven't declared a single variable anywhere, and yet, this piece of 
     ø >> random-mail >> mail
     mail >> insert-mail >> ø
 
-Here, ø means empty. `random-mail` is the start of the pipeline and generates one mail which `insert-mail` consumes and returns nothing or ø. The scraper function we are going to build will take something that identifies a gmane mail (an int _and_ a string) and produce one mail tuple:
+Here, ø means empty. `random-mail` is the start of the pipeline and generates one mail which `insert-mail` consumes and returns nothing or ø. The scraper function we are going to build will take something that identifies a gmane mail and produce one mail tuple:
+
+    mail-key >> scrape-mail >> mail
+
+What is mail-key? It is the pieces of data we need to uniquely identify a message sent to a newsgroup on Gmane. I'm choosing the define it as the combination of the `mid` (an integer) and `group` (a string) of the mail. So the above can be restated as:
 
     n str >> scrape-mail >> mail
 
@@ -23,7 +27,7 @@ Then just insert this pipe into the old:
 ```factor
 1234 "something here" scrape-mail insert-mail
 ```
-So, the task of scraping gmane can be restated as merely transforming an int and a string to a mail tuple.
+So, the task of scraping gmane can be restated as merely transforming a mail key, an int and a string, to a mail tuple.
 
 ## Some Utility Functions
 
