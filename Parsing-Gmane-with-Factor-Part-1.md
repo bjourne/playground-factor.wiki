@@ -26,7 +26,7 @@ IN: gmane.db
 
 If you are using emacs and [FUEL](http://concatenative.org/wiki/view/Emacs%20Integration), you can compile the vocabulary by first typing `C-c C-z` to run factor and then `C-c C-k` to compile the buffer. You should get a message in the mini-buffer that indicates whether the compilation succeeded or not.
 
-After you've ensured that it compiles switch to the listener with `C-c C-z` and type:
+After you've ensured that it compiles switch to the listener by pressing `C-c C-z` and type:
 
 ```factor
 IN: scratchpad USE: gmane.db
