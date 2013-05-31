@@ -54,7 +54,7 @@ IN: scratchpad 33 "comp.lang.factor.general" mail-url
 "http://article.gmane.org/gmane.comp.lang.factor.general/33"
 ```
 
-Why is the function declared as `n str` instead of `str n`? If it was the latter, then the `swap` stack shuffling word wouldn't be needed. The reason is that `str` is the "dominant" parameter and keeping it last makes it easy to use in quotations:
+Why is the function declared as `n str` instead of `str n`? If it was the latter, then the [`swap`](http://docs.factorcode.org/content/word-swap,kernel.html) stack shuffling word wouldn't be needed. The reason is that `str` is the "dominant" parameter and keeping it last makes it easy to use in quotations:
 
 ```factor
 IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
@@ -71,10 +71,11 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
     "http://article.gmane.org/gmane.comp.lang.factor.general/10"
 }
 ```
+Usually, when you are unsure what order to give the parameters to a word, put the dominating parameter, or the one that changes the last, last because that will make it easier to call the word. It's a good rule of thumb but there are many, many exceptions to it. 
 
 ### Replacing html entities
 
-The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that should be replaced with their character equivalents which is what the words below does:
+The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that should be replaced with their character equivalents which is what the words below does:
 
 ```factor
 : multi-replace ( seq pairs -- seq )
