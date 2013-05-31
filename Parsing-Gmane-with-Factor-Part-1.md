@@ -87,7 +87,7 @@ Now that we have the database table in place, lets write some functions to creat
     mail boa ;
 ```
 
-Try compile with `C-k`. Factor will alert you about a few missing vocabularies. So add `math`, `math.ranges`, `random`, `sequences`, `strings` and `calendar` to the vocabulary's `USING:` statement. Then Factor should happily compile it.
+Try compile with `C-k`. Factor will alert you about a few missing vocabularies. So add [`math`](http://docs.factorcode.org/content/vocab-math.html), [`math.ranges`](http://docs.factorcode.org/content/vocab-math.ranges.html), [`random`](http://docs.factorcode.org/content/vocab-random.html), [`sequences`](http://docs.factorcode.org/content/vocab-sequences.html), [`strings`](http://docs.factorcode.org/content/vocab-strings.html) and [`calendar`](http://docs.factorcode.org/content/vocab-calendar.html) to the vocabulary's `USING:` statement. Then Factor should happily compile it.
 
 Now you can insert some garbage data and then read it back in the listener:
 
