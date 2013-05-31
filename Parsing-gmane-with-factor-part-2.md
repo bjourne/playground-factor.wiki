@@ -3,16 +3,18 @@ _Part 2 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 The scraper we will build in this part will scrape urls such as [http://article.gmane.org/gmane.comp.lang.factor.general/6020](http://article.gmane.org/gmane.comp.lang.factor.general/6020) and return mail tuples that we defined in [part 1](Parsing-Gmane-with-Factor-Part-1).
 
 ## About pipelines
-But first, a small recap. The last thing we wrote in part 1 was the `insert-mail` function so that we could write:
+But first, a small recap. One of the words we wrote in part 1 was the `insert-mail` word so that we could write:
+
 ```factor
 IN: scratchpad random-mail insert-mail
 ```
-Note how we haven't declared a single variable anywhere, and yet, this piece of code is perfectly readable! _Generate a random mail, then insert it._ The reason is that Factor makes it incredibly easy to create data pipelines. Each part of a Factor program can be seen as a pipe through which data flows:
+
+Note how we haven't declared a single variable anywhere, and yet, this piece of code is perfectly readable! _Generate a random mail, then insert it._ The reason is that Factor makes it incredibly easy to combine words and create data pipelines. Each part of a Factor program can be seen as a pipe through which data flows:
 
     ø >> random-mail >> mail
     mail >> insert-mail >> ø
 
-Here, ø means empty. `random-mail` is the start of the pipeline and generates one mail which `insert-mail` consumes and returns empty or ø. The scraper function we are going to build will take something that identifies a gmane mail (an int _and_ a string) and produce one mail tuple:
+Here, ø means empty. `random-mail` is the start of the pipeline and generates one mail which `insert-mail` consumes and returns nothing or ø. The scraper function we are going to build will take something that identifies a gmane mail (an int _and_ a string) and produce one mail tuple:
 
     n str >> scrape-mail >> mail
 
@@ -34,7 +36,7 @@ IN: gmane.scraper
 
 All vocabularies are strictly required to have the same directory path as its vocabulary name. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
 
-From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will usually tell you when you compile. You can also search for it in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html).
+From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you about it when you compile. You can also search for it in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html).
 
 ### Generating URL:s
 ```factor
