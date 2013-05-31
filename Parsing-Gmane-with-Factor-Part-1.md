@@ -89,35 +89,43 @@ Now that we have the database table in place, lets write some functions to creat
 
 Try compile with `C-k`. Factor will alert you about a few missing vocabularies. So add [`math`](http://docs.factorcode.org/content/vocab-math.html), [`math.ranges`](http://docs.factorcode.org/content/vocab-math.ranges.html), [`random`](http://docs.factorcode.org/content/vocab-random.html), [`sequences`](http://docs.factorcode.org/content/vocab-sequences.html), [`strings`](http://docs.factorcode.org/content/vocab-strings.html) and [`calendar`](http://docs.factorcode.org/content/vocab-calendar.html) to the vocabulary's `USING:` statement. Then Factor should happily compile it.
 
-Now you can insert some garbage data and then read it back in the listener:
+Let's try this code out in the listener and insert some mails:
 
 ```factor
+IN: scratchpad USE: gmane.db
+IN: scratchpad USE: db.tuples
 IN: scratchpad [ mail create-table ] with-mydb
-... each time you run the line below, a new mail gets inserted 
+! Each time you run the line below, a new mail gets inserted 
 IN: scratchpad [ random-mail insert-tuple ] with-mydb
+! List contents of the table
 IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
 ```
-Factor always tells you when it can't find a word and helpfully suggests which vocabulary to import. Probably, there is a whole bunch of them you need to import to get the above lines running. As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
+If you have forget any of the required USE statements, Factor will tell you which word it can not find and helpfully suggest vocabularies to import. In fact, Factor's missing vocabulary hints are so good that I won't bother with explicitly listing which imports you need. It's really easy to figure out by compiling the code.
+
+As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
 
 ```factor
 : insert-mail ( mail -- id )
     '[ _ insert-tuple last-insert-id ] with-mydb ;
 ```
-To compile it, you need to add the `fry` module to enable [fried quotations](http://docs.factorcode.org/content/article-fry.html). What happens here is that the fried quotation binds the mail instance and creates a new quotation that inserts the mail tuple and then returns the database generated if of the inserted row. Right now, we have no use of the database id but it will become useful to us later on. That whole quotation is then shipped to `with-mydb` which can be seen as a context manager in which code that operates on a database can be run.
+To compile it, you need to add the `fry` module to enable [fried quotations](http://docs.factorcode.org/content/article-fry.html). 
 
-The code to insert mails in the listener can now be written as:
+What happens in the word is that the fried quotation binds the mail instance on the stack and emits a new quotation that inserts the mail tuple and then returns the database generated if of the inserted row. Right now, we have no use of the database id but it will become useful to us later on. That whole quotation is then shipped to `with-mydb` which can be seen as a context manager in which code that operates on a database can be run.
+
+The code to insert mails in the listener can then be written as:
 
 ```factor
 IN: scratchpad random-mail insert-mail
 
 --- Data stack:
-1
+27
 ```
+
 Finally, we add a simple utility function to check if a given mail exists in the database 
+
 ```factor
 : mail-exists? ( mid group -- mail/f )
     '[ T{ mail } _ >>mid _ >>group select-tuple ] with-mydb ;
 ```
-
 
 Continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper.
