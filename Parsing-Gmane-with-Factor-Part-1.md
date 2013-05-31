@@ -2,9 +2,11 @@ _Part 1 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
 _Much of the information for this section comes from the [Factor/DB](http://concatenative.org/wiki/view/Factor/DB) page on the Concatenative Wiki which you should read before this._
 
-In this part, we'll write a vocabulary (that's Factor lingo for module) to interact with a simple [SQLite](http://www.sqlite.org/) database. We'll also define a mapping between the database table and Factor's [tuple](http://docs.factorcode.org/content/article-tuples.html) objects.
+In this part, we'll write a _vocabulary_ (that's Factor lingo for module) to interact with a simple [SQLite](http://www.sqlite.org/) database. We'll also define a mapping between the database table and Factor's [tuple](http://docs.factorcode.org/content/article-tuples.html) objects.
 
-Here I'd like to mention that while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not at all how it was developed. :) I tried various approaches, changed the schema several times, had to go back and forth and ran into many dead ends while figuring out how to best write the code. All that is omitted from this text because otherwise it would be far too long. But it is worth keeping in mind when you develop your own code that it doesn't have to be perfect the first time.
+Here I'd like to mention that, while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not at all how it was developed. :) I tried various approaches, changed the schema several times, had to go back and forth and ran into many dead ends while figuring out how to best write the code. All that is omitted from this text because otherwise it would be far too long. But it is worth keeping in mind when you develop your own code that it doesn't have to be perfect the first time. 
+
+I also recommend you to actually _type the code_. Computers these days all come with handy copy-paste functionality which you could use to write the code -- or just clone this repository and be done with it, then you don't have to write anything! But it is my firm belief that the act of typing code is extremely important to learning programming languages. It has something to do with committing the idioms of the language to the muscle memory of the hands, and being able to appreciate succinctly expressed algorithms because they requires less effort to type.  
 
 ## Making sure SQLite works
 
