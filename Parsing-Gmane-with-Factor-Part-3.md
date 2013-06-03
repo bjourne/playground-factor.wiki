@@ -36,13 +36,13 @@ Note that the `id` slot is most often a numeric value, but can also be `f` so we
 
 Initially, the structure didn't contain the fourth element of the subsequences because I thought the [`present`](http://docs.factorcode.org/content/word-present%2Cpresent.html) word would handle stringification but I wasn't happy with the way it stringified timestamps so it became necessary to specify the word to use explicitly. 
 
-Next, we need to actually write the function that will take a proper sequence of tuples and the format above to produce a good looking table:
+Next, we need to actually write the `print-table` function that will take a proper sequence of tuples and the format above to produce a good looking table:
 
 ```factor
 IN: scratchpad 10 [ random-mail ] replicate mail-format print-table
 ... show expected output here
 ```
-But first, we need to create some utility functions.
+But first we need to create some utility functions.
 
 ### Dynamic printf
 It so happens that Factor's support for printf-style formatted output is fairly weak. Almost surely will it be corrected in the future and it is one of those flaws you just have to get used to live with when using a young language. For now, just create a vocabulary called `gmane.formatting` with the following contents:
