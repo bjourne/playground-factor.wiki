@@ -21,12 +21,12 @@ But we can go one step further and write code to handle both sequences of any le
 
 : mail-format ( -- seq )
     {
-        { "id" t 7 db-assigned-id>string }
+        { "id" t 6 db-assigned-id>string }
         { "mid" t 5 number>string }
-        { "group" f 20 >string }
-        { "date" f 4 timestamp>ymd }
-        { "sender" f 20 >string }
-        { "subject" f 30 >string }
+        { "group" f 15 >string }
+        { "date" f 10 timestamp>ymd }
+        { "sender" f 15 >string }
+        { "subject" f 50 >string }
     } ;
 ```
 
