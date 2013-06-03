@@ -34,6 +34,8 @@ This data structure is a Factor sequence containing six sequences of length four
 
 Note that the `id` slot is most often a numeric value, but can also be `f` so we create our own word `db-assigned-id>string` to handle its conversion.
 
+Initially, the structure didn't contain the fourth element of the subsequences because I thought the [`present`](http://docs.factorcode.org/content/word-present%2Cpresent.html) word would handle stringification but I wasn't happy with the way it stringified timestamps so it became necessary to specify the word to use explicitly. 
+
 Next, we need to actually write the function that will take a proper sequence of tuples and the format above to produce a good looking table:
 
 ```factor
