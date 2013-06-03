@@ -201,7 +201,7 @@ Here is a first bad version of a word to parse mail tuples using the helpers pre
         [ parse-mail-body ]
     } cleave mail boa ;
 ```
-Hopefully, this function appears at least somewhat reminiscent of the `random-mail` function we created in part 1. Just like that function, it puts all the necessary data in the correct order on the stack and calls [`boa`](http://docs.factorcode.org/content/word-boa,kernel.html) to build the tuple. 
+This function has the same signature and purpose as the `random-mail` function we created in part 1. It uses [`cleave`](http://docs.factorcode.org/content/word-cleave,combinators.html) to put the necessary data in the correct order on the stack  and calls [`boa`](http://docs.factorcode.org/content/word-boa,kernel.html) to build the tuple. Remember the pipeline analogy introduced earlier? Here, `cleave` forks the data flow into N streams, one for each quote in the sequence, and then joins their results on the stack.
 
 Why is this function bad? Although it works superbly when the parameters references an existing mail, there is no error checking in case they don't:
 
