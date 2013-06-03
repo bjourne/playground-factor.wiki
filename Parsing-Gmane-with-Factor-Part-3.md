@@ -30,7 +30,9 @@ But we can go one step further and write code to handle both sequences of any le
     } ;
 ```
 
-This data structure is a Factor sequence containing six sequences of length four and represents a table with six columns. The first item in the contained sequences is the name of the tuple slot from which we will retrieve the value with the help of the mirrors introspection vocabulary. The second item is an integer specifying how wide the column should be. If the data doesn't fit in the allocated space, it will be truncated and if it is too short, padded. The last item is a word that converts the slot value to a string. Note that the `id` slot is most often a numeric value, but can also be `f` so we create our own word `db-assigned-id>string` to handle its conversion.
+This data structure is a Factor sequence containing six sequences of length four representing a table with six columns. The first item in the subsequences is the name of the tuple slot from which we will retrieve the value with the help of the [`mirrors`](http://docs.factorcode.org/content/vocab-mirrors.html)   (the factor devs love puns) introspection vocabulary. The second item is an integer specifying how wide the column should be in character units. If the data doesn't fit in the allocated space, it will be truncated and if it is too short, padded. The last item is a word that converts the slot value to a string. 
+
+Note that the `id` slot is most often a numeric value, but can also be `f` so we create our own word `db-assigned-id>string` to handle its conversion.
 
 Next, we need to actually write the function that will take a proper sequence of tuples and the format above to produce a good looking table:
 
