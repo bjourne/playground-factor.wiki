@@ -124,13 +124,13 @@ The task can be split up in three logical parts:
 2. Formatting each table row.
 3. Aggregating the output from step 1 and 2 and emitting it to `simple-table.`. 
 
-Each of these steps is only a few lines of code when we build it upon the dynamic printf word we created earlier. 
+Each of these steps is only a few lines of code when based upon the `vsprintf` word we created earlier. 
 #### The Table Header
 ```factor
 : table-header ( format -- header-cells )
     [ first3 nip "%%-%ds" vsprintf1 vsprintf1 ] map ;
 ```
-The output from this function is a sequence of strings which are the table headers. `first3 nip` has the effect of picking the first and third item of the input sequence and putting it on the stack. You can use the [join](http://docs.factorcode.org/content/word-join,sequences.html) word to see how it will look.
+The output from this function is a sequence of strings which are the table headers. `first3 nip` has the effect of picking the first and third item of the input sequence and putting them on the stack. Use the [join](http://docs.factorcode.org/content/word-join,sequences.html) word to see what the result will be:
 ```factor
 IN: scratchpad clear mail-format table-header "|" join print
 id     |mid  |group               |date|sender              |subject
