@@ -203,4 +203,4 @@ id      mid   group                date sender               subject
       f   545 yqjgobgorn           2013 dsqgabphculhplk      zzsymwywpxocbnwrrrlargybfdogyz
       f  4845 pvffdfuptm           2012 xdfkkhtedrzwtgm      mhviqaklvgofwpwhrheudeslvjiebv
 ```
-Yay! The `gmane.formatting` vocabulary is pretty much complete at this point. Continue on to [part 4](Parsing-Gmane-with-Factor-Part-4) to see how to build the final vocabulary of the application.
+Yay! The `gmane.formatting` vocabulary is fairly complete at this point. Continue on to [part 4](Parsing-Gmane-with-Factor-Part-4) to see how to build the final vocabulary of the application.
