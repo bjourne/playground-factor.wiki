@@ -65,10 +65,11 @@ Or, if we wanted left-aligned output we could have used `"%-5s\n"`.
 IN: scratchpad 25 number>string "[%-5s]\n" printf
 [25   ]
 ```
-The builtin string formatting is very convenient for us as it means that we won't have to write any code for left- and right-aligning and padding values ourselves. However there is one big catch -- printf is implemented as a macro so format strings can not be dynamically built. I think it is a flaw in the library and will probably be corrected in a future release. But for now, it's just the price one has to pay for using a young language and because Factor is so powerful it is easy to workaround. Create a new vocabulary called `gmane.formatting` with the following contents:
+The builtin string formatting is very convenient for us as it means that we won't have to write any code for left- and right-aligning and padding values ourselves. But there is one big catch -- printf is implemented as a macro so format strings can not be dynamically built. I think it is a flaw in the library and will probably be corrected in a future release. But for now, it's just the price one has to pay for using a young language and because Factor is so powerful it is easy to workaround. Create a new vocabulary called `gmane.formatting` with the following contents:
 
 ```factor
 USING:
+    arrays
     calendar.format
     combinators
     formatting
@@ -78,8 +79,7 @@ USING:
     io io.streams.string
     math.parser
     sequences
-    strings
-    ;
+    strings ;
 IN: gmane.formatting
 
 : printf>write-quot ( quot -- quot' )
@@ -99,7 +99,7 @@ IN: gmane.formatting
 : vsprintf1 ( elt format -- str )
     [ 1array ] dip vsprintf ;
 ```
-This tutorial is to short to explain how this pretty dense code works. It also reaches into undocumented internal parts of Factor (the `formatting.private` import) which is to be avoided but sometimes is necessary. However, you can experiment with it in the listener to get a feel for how it works:
+This tutorial is to short to explain in detail how this pretty dense code works. It also reaches into undocumented internal parts of Factor (the `formatting.private` import) which is to be avoided but sometimes is necessary. The best way to understand it is to experiment in the listener to get a feel for how it works:
 ```factor
 IN: scratchpad "subject" { t 20 } first2 [ "" "-" ? ] dip 2array "%%%s%ds\n" vsprintf printf
              subject
