@@ -204,3 +204,7 @@ id      mid   group                date sender               subject
       f  4845 pvffdfuptm           2012 xdfkkhtedrzwtgm      mhviqaklvgofwpwhrheudeslvjiebv
 ```
 Yay! The `gmane.formatting` vocabulary is fairly complete at this point. Continue on to [part 4](Parsing-Gmane-with-Factor-Part-4) to see how to build the final vocabulary of the application.
+
+## Location of the `mail-format` and `db-assigned-id>string` words
+To me, those words stands out like dirt in what would otherwise have been clean and elegant vocabulary. The other words are useful for anyone wanting to format tabular data but these two are specific to this application. Where could they be placed instead? Clearly, they are needed but none of the vocabularies we have written so far seem to offer a natural home for them. I don't think there is a perfect solution to the problem so I'lll let the question go unanswered for now.
+
