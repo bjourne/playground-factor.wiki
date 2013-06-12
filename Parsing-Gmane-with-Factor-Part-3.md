@@ -130,12 +130,13 @@ Each of these steps is only a few lines of code when based upon the `vsprintf` w
 : table-header ( format -- header-cells )
     [ first3 nip "%%-%ds" vsprintf1 vsprintf1 ] map ;
 ```
-The output from this function is a sequence of strings which are the table headers. `first3 nip` has the effect of picking the first and third item of the input sequence and putting them on the stack. Use the [join](http://docs.factorcode.org/content/word-join,sequences.html) word to see what the result will be:
+The output from this function is a sequence of strings which are the table headers. `first3 nip` has the effect of picking the first and third item of the input sequence and putting them on the stack. Use the [join](http://docs.factorcode.org/content/word-join,sequences.html) word to see what the result will look like:
 ```factor
-IN: scratchpad clear mail-format table-header "|" join print
+IN: scratchpad mail-format table-header "|" join print
 id     |mid  |group               |date|sender              |subject
 ```
-Next, we'll tackle the data rows of the table. 
+Great! Let's do the data rows of the table too.
+
 #### The Table Rows
 ```factor
 : table-cell-format ( right-align width -- str )
