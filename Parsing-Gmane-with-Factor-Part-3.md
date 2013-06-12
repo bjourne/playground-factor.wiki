@@ -72,11 +72,10 @@ USING:
     arrays
     calendar.format
     combinators
-    formatting
-    kernel
-    formatting.private
+    formatting formatting.private       
     fry
     io io.streams.string
+    kernel
     math.parser
     sequences
     strings ;
