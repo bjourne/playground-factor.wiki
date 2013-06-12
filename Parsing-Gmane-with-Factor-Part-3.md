@@ -50,6 +50,25 @@ IN: scratchpad 10 [ random-mail ] replicate mail-format print-table
 But first we need to create some utility functions.
 
 ### Dynamic printf
+Factor supports printf-style string formatting which is the feature we will make good use of to format the table. Consider the second column declaration in `mail-format` above:
+
+    { "mid" t 5 number>string }
+
+`t` means that the column should be right-aligned and 5 is the number of spaces it should occupy. It can be directly translated to this format string:
+
+```factor
+IN: scratchpad 25 number>string "[%5s]\n" printf
+[   25]
+```
+Or, if we wanted left-aligned output we could have used `"%-5s\n"`. 
+```factor
+IN: scratchpad 25 number>string "[%-5s]\n" printf
+[25   ]
+```
+The builtin string formatting is very convenient for us as it means that we won't have to write any code for left- and right-aligning and padding values ourselves. 
+
+
+
 It so happens that Factor's support for printf-style formatted output is fairly weak. Almost surely will it be corrected in the future and it is one of those flaws you just have to get used to live with when using a young language. For now, just create a vocabulary called `gmane.formatting` with the following contents:
 
 ```factor
