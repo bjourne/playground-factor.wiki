@@ -158,7 +158,7 @@ IN: scratchpad { t 10 number>string 75 } first4 table-cell .
 ```
 Note the call to `map` in `table-row` and the [fried quotation](http://docs.factorcode.org/content/article-fry.html) that preceedes it. Fried quotations is how you implement anonymous functions with some bound parameters in Factor. In other languages they they are called _closures_. The fried quotation here consumes the `row` parameter and uses it to create a regular quotation. Since that parameter is consumed, what map will iterate over is the `format` sequence. 
 
-If the fry syntax feels tricky, you can manually expand it on the listener:
+If the fry syntax feels tricky, you can manually "expand" it on the listener:
 ```factor
 IN: scratchpad mail-format [ unclip random-mail <mirror> at suffix first4 table-cell ] map .
 {
@@ -179,7 +179,7 @@ IN: scratchpad mail-format random-mail <mirror> '[ unclip _ at suffix first4 tab
     "xuybiuqkvfbssawgcrnfmjkplatdyj"
 }
 ```
-Both lines are equivalent, but the latter version allows us to easily pass any mail tuple as a parameter.
+As you can see the lines are roughly similar. In the first example `random-mail <mirror>` is run once for each iteration of `map` while in the second, it is run once and then "bound" into the `_` placeholder.
 
 #### Putting It Together
 
