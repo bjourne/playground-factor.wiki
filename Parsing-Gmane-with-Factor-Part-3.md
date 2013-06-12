@@ -65,11 +65,7 @@ Or, if we wanted left-aligned output we could have used `"%-5s\n"`.
 IN: scratchpad 25 number>string "[%-5s]\n" printf
 [25   ]
 ```
-The builtin string formatting is very convenient for us as it means that we won't have to write any code for left- and right-aligning and padding values ourselves. 
-
-
-
-It so happens that Factor's support for printf-style formatted output is fairly weak. Almost surely will it be corrected in the future and it is one of those flaws you just have to get used to live with when using a young language. For now, just create a vocabulary called `gmane.formatting` with the following contents:
+The builtin string formatting is very convenient for us as it means that we won't have to write any code for left- and right-aligning and padding values ourselves. However there is one big catch -- printf is implemented as a macro so format strings can not be dynamically built. I think it is a flaw in the library and will probably be corrected in a future release. But for now, it's just the price one has to pay for using a young language and because Factor is so powerful it is easy to workaround. Create a new vocabulary called `gmane.formatting` with the following contents:
 
 ```factor
 USING:
