@@ -4,14 +4,18 @@ When coding the other vocabularies, the goal has mostly been to write robust, su
 
 This part of the application will likely not be very reusable in other projects due to these different constraints. That is ok, because an application that is usable is much better than just having a bunch of reusable code.
 
-Begin with creating an empty skeleton vocabulary `gmane.console` on the path `gmane/console/console.factor`:
+Begin with creating a skeleton vocabulary `gmane.console` on the path `gmane/console/console.factor`:
 
 ```factor
 USING:
     fill in here ;
 IN: gmane.console
+
+: init ( -- )
+    [ mail recreate-table ] with-mydb
+    "Database created." print ;
 ```
-This vocabulary will tie together all other vocabularies we've created into a neat interface.
+The `init` word just sets up the SQLite database. This vocabulary will tie together all other vocabularies we've created into a neat interface.
 
 ## User Friendly Scraping Interface
 
@@ -30,6 +34,11 @@ Let's see what we can do about the duplicates. Note that the example code above 
 ```factor
 : next-mids ( n group -- seq )
     '[ _ mail-exists? not ] [ 1 lfrom ] dip lfilter ltake list>array ;
+```
+Note to self, locals version is shorter:
+```factor
+:: next-mids ( n group -- seq )
+    n 1 lfrom [ group mail-exists? not ] lfilter ltake list>array ;
 ```
 This is a fitting problem to solve using [lazy lists](http://docs.factorcode.org/content/vocab-lists.lazy.html). The expression `1 lfrom` creates an infinite list of all natural numbers. Then the fry expression `'[ _ mail-exists? not ]` creates a filter to throw away those numbers representing imported mails and finally, we take the first n elements from the lazy list and convert it back to an array. 
 
