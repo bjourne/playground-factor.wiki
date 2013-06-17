@@ -38,8 +38,20 @@ Let's see what we can do about the duplicates. Note that the example code above 
 This algorithm creates an infinite list of natural numbers, `1 lfrom` then filters that list so that only those that doesn't exist in the group are kept. Finally `ltake` grabs `n` numbers from the front of the list and returns it.
 
 #### Lazy Lists
-There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides tuples that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would be been used or when you would have used a generator expression in Python.
+There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides tuples that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would have been used. Here is how you could have written the above in Python:
 
+```python
+def next_mids(n, group):
+    r = []
+    cnt = 1
+    while len(r) < n:
+        if not mail_exists(n, group):
+            r.append(n)
+        n += 1
+    return r
+```
+I know you can solve the problem in a functional approach in Python too, the above example is just for illustration. :)
+ 
 #### Local Variables
 The other oddness is the double-colon declaration `::`. It is actually a parsing word in the [locals](http://docs.factorcode.org/content/vocab-locals.html) vocabulary that modifies how word definitions are evaluated so that local variables can be used. What's up with that? Shouldn't Factor's concatenative nature obviate the need for named variables? 
 
