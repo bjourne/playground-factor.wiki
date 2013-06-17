@@ -31,7 +31,7 @@ Let's see what we can do about the duplicates. Note that the example code above 
 : next-mids ( n group -- seq )
     '[ _ mail-exists? not ] [ 1 lfrom ] dip lfilter ltake list>array ;
 ```
-This is a fitting problem to solve using lazy lists. The expression `1 lfrom` creates an infinite list of all natural numbers. Then the fry expression `'[ _ mail-exists? not ]` creates a filter to throw away those numbers representing imported mails and finally, we take the first n elements from the lazy list and convert it back to an array. 
+This is a fitting problem to solve using [lazy lists](http://docs.factorcode.org/content/vocab-lists.lazy.html). The expression `1 lfrom` creates an infinite list of all natural numbers. Then the fry expression `'[ _ mail-exists? not ]` creates a filter to throw away those numbers representing imported mails and finally, we take the first n elements from the lazy list and convert it back to an array. 
 
 Our initial mail import expression can be rewritten with `next-mids`:
 
@@ -198,4 +198,3 @@ http://p.sf.net/sfu/Xq1LFB
 
 ## Final Words
 Now the program is complete. Hope you had fun! There are about a million ways to improve it and features that could be added. But this tutorial is long enough as it is. I'd like to address full text searching though and maybe add a threaded newsgroup reading view. Color coding would be nice too and an interesting challenge because it works so differently on different platforms. Newsgroup statistics is another fun feature to add, like average number of mails per day, top posters, longest treads etc.
-
