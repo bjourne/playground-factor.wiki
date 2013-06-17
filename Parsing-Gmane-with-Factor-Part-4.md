@@ -55,9 +55,9 @@ def next_mids(n, group):
     r = []
     cnt = 1
     while len(r) < n:
-        if not mail_exists(n, group):
-            r.append(n)
-        n += 1
+        if not mail_exists(cnt, group):
+            r.append(cnt)
+        cnt += 1
     return r
 ```
 I know you can solve the problem in a functional approach in Python too, the above example is just for illustration. :)
