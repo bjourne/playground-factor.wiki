@@ -1,16 +1,17 @@
 _Part 4 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
-When coding the other vocabularies, the goal has mostly been to write robust, succinct and easily reusable code. But now it is time to write the words that will become the user interface, so the goal changes and we will prioritize user friendliness the most. The focus will be on providing feedback in the form of useful error messages when stuff goes wrong and intuitive to use words that will act as commands.
+When coding the other vocabularies, the goal has mostly been to write robust, succinct and easily reusable code. But now it is time to write the words that will become the user interface, so the goal changes and we will prioritize user friendliness instead. The focus will be on providing feedback in the form of useful error messages when stuff goes wrong and intuitive to use words that will act as commands.
 
 This part of the application will likely not be very reusable in other projects due to these different constraints. That is ok, because an application that is usable is much better than just having a bunch of reusable code.
 
-Create a vocabulary `gmane.console` on the path `gmane/console/console.factor`:
+Begin with creating an empty skeleton vocabulary `gmane.console` on the path `gmane/console/console.factor`:
 
 ```factor
 USING:
     fill in here ;
 IN: gmane.console
 ```
+This vocabulary will tie together all other vocabularies we've created into a neat interface.
 
 ## User Friendly Scraping Interface
 
@@ -21,7 +22,7 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" parse-mail insert-mail ] ma
 --- Data stack:
 { 1862 1863 1864 1865 1866 1867 1868 1869 1870 1871 }
 ```
-This approach works, but is flawed in a few ways. First, it is too much to type to be user friendly. Second, it does not provide any feedback - the cursor just sits there for a few seconds until the code completes. Third, it does not handle duplicates so you might get several copies of the same email inserted in the database. And fourth, there is no error handling. Each of these problems will be fixed one at a time.
+This approach works, but is flawed in a few ways. First, it is too much to type to be user friendly. Second, it does not provide any feedback -- the cursor just sits there for a few seconds until the code completes. Third, it does not handle duplicates so you might get several copies of the same email inserted in the database. And fourth, there is no error handling. We will fix each of these problems one at a time.
 
 ### Importing Without Duplicates
 Let's see what we can do about the duplicates. Note that the example code above always generates the same sequence of mids from 1 to 10 which leads to the same mails being scraped. Instead we want to express "import the next N mails not yet imported in this newsgroup." 
@@ -197,5 +198,4 @@ http://p.sf.net/sfu/Xq1LFB
 
 ## Final Words
 Now the program is complete. Hope you had fun! There are about a million ways to improve it and features that could be added. But this tutorial is long enough as it is. I'd like to address full text searching though and maybe add a threaded newsgroup reading view. Color coding would be nice too and an interesting challenge because it works so differently on different platforms. Newsgroup statistics is another fun feature to add, like average number of mails per day, top posters, longest treads etc.
-
 
