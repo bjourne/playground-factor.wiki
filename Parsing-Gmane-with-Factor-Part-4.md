@@ -37,6 +37,16 @@ Let's see what we can do about the duplicates. Note that the example code above 
 ```
 This algorithm creates an infinite list of natural numbers, `1 lfrom` then filters that list so that only those that doesn't exist in the group are kept. Finally `ltake` grabs `n` numbers from the front of the list and returns it.
 
+Our initial mail import expression can be rewritten with `next-mids`:
+
+```factor
+IN: scratchpad 10 "comp.lang.factor.general" [ next-mids ] keep '[ _ parse-mail insert-mail ] map
+
+--- Data stack:
+{ 2072 2073 2074 2075 2076 2077 2078 2079 2080 2081 }
+```
+Repeated invocations will import the next ten mails in group avoiding already imported ones.
+
 #### Lazy Lists
 There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides tuples that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would have been used. Here is how you could have written the above in Python:
 
@@ -62,17 +72,7 @@ As shown earlier, binding values "from the outside" into quotations is tricky. F
 : next-mids ( n group -- seq )
     '[ _ mail-exists? not ] 1 lfrom swap lfilter ltake list>array ;
 ```
-Calling `swap` is needed to put the arguments to `lfilter` in the right order on the stack. Admittedly, the difference between the two approaches are small and it's a tossup which version is the most readable.
-
-Our initial mail import expression can be rewritten with `next-mids`:
-
-```factor
-IN: scratchpad 10 "comp.lang.factor.general" [ next-mids ] keep '[ _ parse-mail insert-mail ] map
-
---- Data stack:
-{ 2072 2073 2074 2075 2076 2077 2078 2079 2080 2081 }
-```
-Repeated invocations will import the next ten mails in group avoiding already imported ones.
+Calling `swap` is needed to put the arguments to `lfilter` in the right order on the stack. Admittedly, the difference between the two approaches are small and it's a tossup which version is the most readable. 
 
 #### Alternative Implementations
 `next-mids` is not efficient when the number of mails in a newsgroup is large. Say we already have imported 100k mails (mid 1 - 100000) in the newsgroup "foo.bar.boo," then `next-mids` needs to perform 100k + n expensive calls to `mail-exists?` to get the next n mids to import. The algorithm performs according to O(n) on the number of existing mails. 
