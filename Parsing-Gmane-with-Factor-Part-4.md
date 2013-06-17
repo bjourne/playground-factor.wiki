@@ -29,18 +29,28 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" parse-mail insert-mail ] ma
 This approach works, but is flawed in a few ways. First, it is too much to type to be user friendly. Second, it does not provide any feedback -- the cursor just sits there for a few seconds until the code completes. Third, it does not handle duplicates so you might get several copies of the same email inserted in the database. And fourth, there is no error handling. We will fix each of these problems one at a time.
 
 ### Importing Without Duplicates
-Let's see what we can do about the duplicates. Note that the example code above always generates the same sequence of mids from 1 to 10 which leads to the same mails being scraped. Instead we want to express "import the next N mails not yet imported in this newsgroup." 
+Let's see what we can do about the duplicates. Note that the example code above always generates the same sequence of mids from 1 to 10 which leads to the same mails being scraped. Instead we want to express "import the next N mails not yet imported in this newsgroup" using the `mail-exists?` predicate introduced in part 2.
 
-```factor
-: next-mids ( n group -- seq )
-    '[ _ mail-exists? not ] [ 1 lfrom ] dip lfilter ltake list>array ;
-```
-Note to self, locals version is shorter:
 ```factor
 :: next-mids ( n group -- seq )
     n 1 lfrom [ group mail-exists? not ] lfilter ltake list>array ;
 ```
-This is a fitting problem to solve using [lazy lists](http://docs.factorcode.org/content/vocab-lists.lazy.html). The expression `1 lfrom` creates an infinite list of all natural numbers. Then the fry expression `'[ _ mail-exists? not ]` creates a filter to throw away those numbers representing imported mails and finally, we take the first n elements from the lazy list and convert it back to an array. 
+This algorithm creates an infinite list of natural numbers, `1 lfrom` then filters that list so that only those that doesn't exist in the group are kept. Finally `ltake` grabs `n` numbers from the front of the list and returns it.
+
+#### Lazy Lists
+There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides tuples that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would be been used or when you would have used a generator expression in Python.
+
+#### Local Variables
+The other oddness is the double-colon declaration `::`. It is actually a parsing word in the [locals](http://docs.factorcode.org/content/vocab-locals.html) vocabulary that modifies how word definitions are evaluated so that local variables can be used. What's up with that? Shouldn't Factor's concatenative nature obviate the need for named variables? 
+
+Well, yes, and no. You can write Factor code without ever having to write local variables, the problem is the closures. 
+
+As shown earlier, binding values "from the outside" into quotations is tricky. Fry expressions help you "put holes" in the quotations using `_` and then filling those holes with values from the stack. But sometimes even that is too much stack shuffling work so local variables become a better fit. `next-mids` implemented using a fry would be:
+```factor
+: next-mids ( n group -- seq )
+    '[ _ mail-exists? not ] 1 lfrom swap lfilter ltake list>array ;
+```
+Calling `swap` is needed to put the arguments to `lfilter` in the right order on the stack. Admittedly, the difference between the two approaches are small and it's a tossup which version is the most readable.
 
 Our initial mail import expression can be rewritten with `next-mids`:
 
