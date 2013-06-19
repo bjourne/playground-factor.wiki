@@ -20,12 +20,12 @@ Here, ø means empty. `random-mail` is the start of the pipeline and generates o
 
 What is mail-key? It is the pieces of data we need to uniquely identify a message sent to a newsgroup on Gmane. I'm choosing the define it as the combination of the `mid` (an integer) and `group` (a string) of the mail. So the above can be restated as:
 
-    n str >> scrape-mail >> mail
+    mid group >> scrape-mail >> mail
 
-Then just insert this pipe into the old:
+Then just insert this "pipe" into the old pipeline:
 
 ```factor
-1234 "something here" scrape-mail insert-mail
+1234 "newsgroup here" scrape-mail insert-mail
 ```
 So, the task of scraping gmane can be restated as merely transforming a mail key, an int and a string, to a mail tuple.
 
