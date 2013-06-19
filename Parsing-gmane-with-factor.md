@@ -12,9 +12,9 @@ Postfix also means it lends itself very well to interactive experimentation. You
 See also [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.se/2012/02/why-concatenative-programming-matters.html)
 
 ### Why Not Factor?
-It is more of an underdog than even Clojure. I don't think there even exist a O'Reilly Factor book yet. Your next professional job is unlikely to be as a Factor programmer. 
+It is more of an underdog than even Clojure. No O'Reilly Factor book exists yet and your next salaried job is very unlikely to involve Factor.
 
-Factor forces you to write code in point-free style. It is different and, initially, very difficult to do. Kind of how it is hard to correctly use functional constructs like `map` and `reduce` before you get used to them. There is a pain period which one has to go through. 
+Factor forces you to write code in point-free style. It is different and, initially, very difficult to do. Kind of how hard it was to correctly use functional constructs like `map` and `reduce` before you got used to them. Expect a pain period which one has to go through. 
 
 Stable version of Factor is at 0.96 so there is not even a 1.0 release yet. Therefore it is pretty likely that code you write today will not work in the future because breaking changes may be introduced in Factor itself or its standard library.
 
