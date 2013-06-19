@@ -80,7 +80,7 @@ Calling `swap` is needed to put the arguments to `lfilter` in the right order on
 
 There are many possible ways to solve this problem. One is to check the largest mid in a newsgroup and then take the n following to import. But that approach will fail if there is any gaps in range like if all mails in the range 1-1000 was imported but mails 20-40 was missing for some reason. A second idea is to write an advanced SQL expression to retrieve the next mids. That approach's problem is that SQLite doesn't support it. A third one is to use one select query to fetch all mids in a newsgroup in memory and figure out the next n ones from that. That approach would still be O(n), but checking if something is present in a memory structure is orders of magnitude than checking it in a database.
 
-I'll leave implementing a more efficient version of `next-mids` up as an exercise for the reader. :) But keep in mind that, even if the huge number of database queries is a drag on performance, the biggest penalty will come from sending the http requests to Gmane.
+I'll leave implementing a more efficient version of `next-mids` up as an exercise for the reader. :) But keep in mind that, even if the huge number of database queries is a drag on performance, most of the wall-clock execution time will be wasted sending and waiting on http requests sent to Gmane due to network lag.
 
 ### Progress Updates and Error Reporting
 Both these problems are solved with these three functions:
