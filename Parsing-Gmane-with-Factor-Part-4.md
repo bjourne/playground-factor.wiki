@@ -129,27 +129,30 @@ SYMBOL: group
     [ "%d not in range 1-100." sprintf ]
     if print ;
 
+: get-group ( -- group )
+    group get [ "comp.lang.factor.general" group set get-group ] unless* ;
+
 : set-group ( group -- )
-    group set recent ;
+    dup group set "Group set to %s.\n" printf ;
 
 : import ( -- )
-    get-pagesize group get import-many ;
+    get-pagesize get-group import-many ;
 ```
-_For now, just ignore the undefined `recent` word. We will get to that real soon._
-
-The accessor functions `get-pagsize` and `set-pagesize` wraps the `pagesize` variable so that if it has not been set by the user, the default 25 will be returned. `set-pagesize` also limits the range of allowed values from 1 to 100. The upper bound is entirely arbitrary and its only use is to limit how fast the user can scrape gmane. Always have a way to limit yourself when scraping -- you don't want to get ip-banned by sending millions of requests to a single site.
+The accessor functions `get-pagsize` and `set-pagesize` wraps the `pagesize` variable so that if it has not been set by the user, the default 25 will be returned. `get-group` uses the default "comp.lang.factor.general" in exactly the same way. `set-pagesize` also limits the allowed range of values to 1-100. It's an entirely arbitrary upper bound and its only purpose is to limit how fast a user can scrape gmane. Always have a way to limit yourself when scraping -- you don't want to get ip-banned by sending millions of requests to a single site.
 
 Now you can write:
 ```factor
 IN: scratchpad 23 set-pagesize
+Page size set to 23.
 IN: scratchpad "comp.lang.factor.general" set-group
+Group set to comp.lang.factor.general.
 IN: scratchpad import
-IN: scratchpad import
+...
 ```
 And it will be equivalent two of these lines:
 ```factor
 IN: scratchpad 23 "comp.lang.factor.general" import-many 
-IN: scratchpad 23 "comp.lang.factor.general" import-many 
+...
 ```
 
 ## Words For Reading The Mails
@@ -157,13 +160,13 @@ Here is the definition for `recent`:
 ```factor
 : recent ( -- )
   '[
-      <query> T{ mail } group get >>group >>tuple
+      <query> T{ mail } get-group >>group >>tuple
       "date desc" >>order get-pagesize >>limit select-tuples
   ] with-mydb mail-format print-table ;
 ```
 It is pretty straightforward I think. The fry quotation roughly maps to the sql query 
 ```sql
-select * from mail where _group = $0 order by date desc limit $1
+select * from mail where _group = $0 order by odate desc limit $1
 ```
 Where $0 is the name of the group and $1 the number of mails to show. 
 
