@@ -110,9 +110,9 @@ id     mid   group           date       sender          subject
 Each time a mail is imported a new table row is written so that the user can see that "something happens" and not get the impression that the program has hung. You may also want to test using a non-existent newsgroup name as argument. The word should display errors to let the user know the newsgroup can't be parsed.
 
 ### Improving User Friendliness
-The last thing we will do is to add two state variables to our program. One which is the newsgroup the user has selected and the other the number of mails to import per batch. That way the user does not have to specify the group name and message count each time the import word is called.
+The last thing we will do before considering the import machinery done is to add two state variables to our program. One which represents the newsgroup the user has selected and the other the number of mails to import per batch. That way the user does not have to specify the group name and message count each time the import word is called.
 
-Factor has a vocabulary called [namespaces](http://docs.factorcode.org/content/vocab-namespaces.html) which is exactly the right tool for a job like this. It allows you to maintain a hash of mutable variables, one per vocabulary, and can be manipulated using the [`get`](http://docs.factorcode.org/content/word-get%2Cnamespaces.html) and [`set`](http://docs.factorcode.org/content/word-set%2Cnamespaces.html) words.
+Factor has a vocabulary called [namespaces](http://docs.factorcode.org/content/vocab-namespaces.html) which is exactly the right tool for the job. It allows you to maintain a hash of mutable variables, one per vocabulary, and can be manipulated using the [`get`](http://docs.factorcode.org/content/word-get%2Cnamespaces.html) and [`set`](http://docs.factorcode.org/content/word-set%2Cnamespaces.html) words.
 
 Below is the `import` word that wraps `import-many` and uses the variables `pagesize` and `group`:
 
