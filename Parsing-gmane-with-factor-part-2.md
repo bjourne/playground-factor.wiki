@@ -27,7 +27,7 @@ Then just insert this "pipe" into the old pipeline:
 ```factor
 1234 "newsgroup here" scrape-mail insert-mail
 ```
-So, the task of scraping gmane can be restated as merely transforming a mail key, an int and a string, to a mail tuple.
+So, the task of scraping gmane can be restated as merely consuming a mail key, an int and a string, to produce a mail tuple.
 
 ## Some Utility Functions
 
