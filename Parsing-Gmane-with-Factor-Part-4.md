@@ -222,7 +222,7 @@ I noticed today that sometimes the last character in a buffer is not
 ```
 
 ## Final Words
-Now the program is complete. Hope you had fun! The code is only about 250 lines but should be enough to teach you how to the basics of Factor. This tutorial has just scratched the surface -- there is many more combinator vocabularies, syntax extensions, macros! and other incredibly powerful features that makes coding in Factor so fun. 
+Now the program is done. Hope you had fun! The code is only about 250 lines but should be enough to teach you how to the basics of Factor. This tutorial has just scratched the surface -- there is many more combinator vocabularies, syntax extensions, macros! and other incredibly powerful features that makes coding in Factor so fun. 
 
 To learn more about Factor, you could try and extend this demo program yourself. There is about a million interesting features one could add. Here are some ideas:
 
