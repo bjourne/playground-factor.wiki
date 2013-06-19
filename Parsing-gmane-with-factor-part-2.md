@@ -71,7 +71,7 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" mail-url ] map .
     "http://article.gmane.org/gmane.comp.lang.factor.general/10"
 }
 ```
-Usually, when you are unsure what order to give the parameters to a word, put the dominating parameter, or the one that changes the last, last because that will make it easier to call the word. It's a good rule of thumb but there are many, many exceptions. 
+Usually, when you are unsure what order to give the parameters to a word, put the dominating parameter, or the one that changes the least, last because that will make it easier to call the word. It's a good rule of thumb but there are many, many exceptions. 
 
 ### Replacing html entities
 
