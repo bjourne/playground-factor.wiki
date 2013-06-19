@@ -133,12 +133,14 @@ Take a look at an example of a html formatted mail archived in the comp.lang.fac
 ```
 Using this information, we can construct an algorithm to get all the content within the `bodytd` class, then "subtract" the `headers` class and the `script` tag and what we're left with is the mail body which we convert to plain text. 
 ```factor
+: remove-all ( seq subseqs -- seq )
+    swap [ { } replace ] reduce ;
+
 : parse-mail-body ( html -- text )
     "bodytd" find-by-class-between dup
     [
         [ name>> "script" = ] [ "headers" html-class? ] bi or
-    ] find-between-all
-    multi-remove tag-vector>string ;
+    ] find-between-all remove-all tag-vector>string ;
 ```
 Again, check that the function does what it's supposed to:
 ```factor
