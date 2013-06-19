@@ -29,7 +29,7 @@ IN: scratchpad 10 [1,b] [ "comp.lang.factor.general" parse-mail insert-mail ] ma
 This approach works, but is flawed in a few ways. First, it is too much to type to be user friendly. Second, it does not provide any feedback -- the cursor just sits there for a few seconds until the code completes. Third, it does not handle duplicates so you might get several copies of the same email inserted in the database. And fourth, there is no error handling. We will fix each of these problems one at a time.
 
 ### Importing Without Duplicates
-Let's see what we can do about the duplicates. Note that the example code above always generates the same sequence of mids from 1 to 10 which leads to the same mails being scraped. Instead we want to express "import the next N mails not yet imported in this newsgroup" using the `mail-exists?` predicate introduced in part 2.
+Let's see what we can do about the duplicates. Note that the example code above always generates the same sequence of mids from 1 to 10 which leads to the same mails being scraped. Instead we want to express "import the next N mails not yet imported in this newsgroup" using the `mail-exists?` predicate introduced in [part 2](Parsing-Gmane-with-Factor-Part-2).
 
 ```factor
 :: next-mids ( n group -- seq )
