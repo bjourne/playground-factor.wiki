@@ -83,7 +83,7 @@ There are many possible ways to solve this problem. One is to check the largest 
 I'll leave implementing a more efficient version of `next-mids` up as an exercise for the reader. :) But keep in mind that, even if the huge number of database queries is a drag on performance, most of the wall-clock execution time will be wasted sending and waiting on http requests sent to Gmane due to network lag.
 
 ### Progress Updates and Error Reporting
-Both these problems are solved with these three functions:
+With the mail import working satisfactory our next task is to polish it for the user. Here is how:
 ```factor
 : print-row ( seq -- )
     1array simple-table. flush ;
@@ -98,7 +98,7 @@ Both these problems are solved with these three functions:
     mail-format table-header print-row
     [ next-mids reverse ] keep '[ _ import-one ] each ;
 ```
-Here we are making good use of the table printing functions that was introduced in [part 3](Parsing-Gmane-with-Factor-Part-3). It looks something like this in the interpreter:
+Here we are making good use of the table printing functions that was introduced in [part 3](Parsing-Gmane-with-Factor-Part-3). Running it produces output like this:
 ```factor
 IN: scratchpad 4 "comp.lang.factor.general" import-many 
 id     mid   group           date       sender          subject                                           
@@ -107,7 +107,7 @@ id     mid   group           date       sender          subject
   2102  1424 comp.lang.facto 2008-05-06 Phil Dawes <phi Re: Bug in CSV parser                             
   2103  1423 comp.lang.facto 2008-05-05 Slava Pestov <s Bug in CSV parser                                 
 ```
-Each time a mail is imported a new table row is written so that the user can see that "something happens" and not get the impression that the program has crashed. You may also want to test using a non-existent newsgroup name as argument. The word should display errors to let the user know the newsgroup can't be parsed.
+Each time a mail is imported a new table row is written so that the user can see that "something happens" and not get the impression that the program has hung. You may also want to test using a non-existent newsgroup name as argument. The word should display errors to let the user know the newsgroup can't be parsed.
 
 ### Improving User Friendliness
 The last thing we will do is to add two state variables to our program. One which is the newsgroup the user has selected and the other the number of mails to import per batch. That way the user does not have to specify the group name and message count each time the import word is called.
