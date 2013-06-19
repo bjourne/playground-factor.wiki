@@ -102,6 +102,7 @@ We can then further process the vector to extract the required bits of informati
 ```factor
 : tag-vector>string ( vector -- string )
     [ dup name>> "br" = [ text >>name "\n" >>text ] when ] map
+    [ [ text>> ] [ name>> comment = not ] bi and ] filter
     [ text>> ] map concat
     replace-entities
     R/ \n\n+/ "\n\n" re-replace
