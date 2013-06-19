@@ -149,7 +149,7 @@ Group set to comp.lang.factor.general.
 IN: scratchpad import
 ...
 ```
-And it will be equivalent two of these lines:
+And it will be equivalent to:
 ```factor
 IN: scratchpad 23 "comp.lang.factor.general" import-many 
 ...
@@ -159,20 +159,18 @@ IN: scratchpad 23 "comp.lang.factor.general" import-many
 Here is the definition for `recent`:
 ```factor
 : recent ( -- )
-  '[
-      <query> T{ mail } get-group >>group >>tuple
-      "date desc" >>order get-pagesize >>limit select-tuples
-  ] with-mydb mail-format print-table ;
+    [
+        <query> T{ mail } get-group >>group >>tuple
+        "date desc" >>order get-pagesize >>limit select-tuples
+    ] with-mydb mail-format print-table ;
 ```
-It is pretty straightforward I think. The fry quotation roughly maps to the sql query 
+It is pretty straightforward I think. The quotation roughly maps to the sql query 
 ```sql
 select * from mail where _group = $0 order by odate desc limit $1
 ```
 Where $0 is the name of the group and $1 the number of mails to show. 
 
 `print-table` takes care of pretty printing the tuple sequence.
-
-Note that the `recent` word must be placed before the `set-group` word in `console.factor` because it depends on it, but after `get-pagesize` which `recent` depends on. Admittedly it becomes slightly convoluted. 
 
 ```factor
 : read ( id -- )
@@ -191,7 +189,9 @@ Note that the `recent` word must be placed before the `set-group` word in `conso
     [ "No such mail :-(" ]
     if* print ;
 ```
-`object-table.` is the interesting word here. It formats a table of key-values where the value part is aligned to the same column. Together, these two words can be used like this:
+`object-table.` is the interesting word here. It formats a table of key-values where the value part is aligned to the same column. 
+
+Here is an example how a user could use these "interface" words:
 
 ```factor
 IN: scratchpad 5 set-pagesize
@@ -218,26 +218,7 @@ From: Slava Pestov <slava@...>
 Jose,
 
 I noticed today that sometimes the last character in a buffer is not
-transmitted to Factor. I'm working on a FUEL screencast, and I had an
-app like so,
-
-IN: ui-demo
-
-: ui-demo ... ;
-
-MAIN: ui-demo
-
-And when I did C-cC-eu, a word named 'ui-dem' was deferred in the
-ui-demo vocabulary, presumably because FUEL invoked the restart for
-that.
-
-Slava
-
-------------------------------------------------------------------------------
-Check out the new SourceForge.net Marketplace.
-It is the best place to buy or sell services for
-just about anything Open Source.
-http://p.sf.net/sfu/Xq1LFB
+...
 ```
 
 ## Final Words
