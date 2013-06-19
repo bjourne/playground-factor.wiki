@@ -153,7 +153,7 @@ IN: scratchpad
 
     No word named “replace” found in current vocabulary search path
 
-You have an old version of factor. Easiest way to fix it is just to upgrade your Factor installation.
+You have an old version of Factor. Easiest way to fix it is just to upgrade your Factor installation.
 
 
 ### Parsing the Mail Headers
