@@ -222,4 +222,14 @@ I noticed today that sometimes the last character in a buffer is not
 ```
 
 ## Final Words
-Now the program is complete. Hope you had fun! There are about a million ways to improve it and features that could be added. But this tutorial is long enough as it is. I'd like to address full text searching though and maybe add a threaded newsgroup reading view. Color coding would be nice too and an interesting challenge because it works so differently on different platforms. Newsgroup statistics is another fun feature to add, like average number of mails per day, top posters, longest treads etc.
+Now the program is complete. Hope you had fun! The code is only about 250 lines but should be enough to teach you how to the basics of Factor. This tutorial has just scratched the surface -- there is many more combinator vocabularies, syntax extensions, macros! and other incredibly powerful features that makes coding in Factor so fun. 
+
+To learn more about Factor, you could try and extend this demo program yourself. There is about a million interesting features one could add. Here are some ideas:
+
+* Full text searching of newsgroups. Either using a word index or (slower but easier to implement) like queries.
+* Newsgroup statistics, such as top posters, average posts per day, longest threads and so on.
+* Scheduling the scraper with the systems cron so that new mails in configured newsgroups are scraped daily automatically.
+* Color coding. It would pose an interesting challenge making it portable because different systems use different methods for specifying colors.
+
+
+
