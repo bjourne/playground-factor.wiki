@@ -114,7 +114,7 @@ IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scra
 ...lots of text here...
 IN: scratchpad
 ```
-Note that the function doesn't strip everything that it probably should -- both contents of script tags and html comments are considered "plain text" which is clearly wrong. But we won't concern ourselves too much with those flaws at the moment because we will only use the function to find the body text of html mails. Scraping html is always a messy affair, so good enough is the name of the game here.
+Note that the function doesn't strip everything that it probably should -- contents of script tags, for example, are considered "plain text" which is clearly wrong. But we won't concern ourselves too much with those flaws at the moment because we will only use the function to find the body text of html mails. Scraping html is always a messy affair, so good enough is the name of the game here.
 
 ### Parsing the Mail Body
 Take a look at an example of a html formatted mail archived in the comp.lang.factor.general group in Firefox' or Chrome's DOM explorer, for example this http://article.gmane.org/gmane.comp.lang.factor.general/5681. Note how the main content we're interested in is structured on the page:
