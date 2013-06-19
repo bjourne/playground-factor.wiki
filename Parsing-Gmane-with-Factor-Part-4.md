@@ -35,9 +35,9 @@ Let's see what we can do about the duplicates. Note that the example code above 
 :: next-mids ( n group -- seq )
     n 1 lfrom [ group mail-exists? not ] lfilter ltake list>array ;
 ```
-This algorithm creates an infinite list of natural numbers, `1 lfrom` then filters that list so that only those that doesn't exist in the group are kept. Finally `ltake` grabs `n` numbers from the front of the list and returns it.
+The expression `1 lfrom` creates an infinite list of natural numbers. The list is then filtered so that only those numbers representing mids not found in the specified group are kept. Finally [`ltake`](http://docs.factorcode.org/content/word-ltake,lists.lazy.html) takes the `n` first numbers from the list, passes it to [`list>array`](http://docs.factorcode.org/content/word-list__gt__array,lists.html) that materializes the list and returns it.
 
-Our initial mail import expression can be rewritten with `next-mids`:
+Using `next-mids` we can rewrite our initial mail import expression as:
 
 ```factor
 IN: scratchpad 10 "comp.lang.factor.general" [ next-mids ] keep '[ _ parse-mail insert-mail ] map
@@ -45,7 +45,7 @@ IN: scratchpad 10 "comp.lang.factor.general" [ next-mids ] keep '[ _ parse-mail 
 --- Data stack:
 { 2072 2073 2074 2075 2076 2077 2078 2079 2080 2081 }
 ```
-Repeated invocations will import the next ten mails in group avoiding already imported ones.
+Repeated invocations will import the next ten mails in comp.lang.factor.general avoiding already imported ones.
 
 #### Lazy Lists
 There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides tuples that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would have been used. Here is how you could have written the above in Python:
