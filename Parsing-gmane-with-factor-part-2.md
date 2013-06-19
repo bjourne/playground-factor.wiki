@@ -78,31 +78,14 @@ Usually, when you are unsure what order to give the parameters to a word, put th
 The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that must be replaced with their single-character equivalents which is what the words below does:
 
 ```factor
-: multi-replace ( seq pairs -- seq )
-    swap [ first2 replace ] reduce ;
-
-: multi-remove ( seq subseqs -- seq )
-    [ { } 2array ] map multi-replace ;
-
-: fixed-entities ( -- alist )
-    entities >alist { "nbsp" 32 } suffix ;
-
 : replace-entities ( html-str -- str )
-    fixed-entities [
-        first2 [ "&%s;" sprintf ] [ 1string ] bi* 2array 
-    ] map multi-replace >string ;
+    '[ _ string>xml-chunk ] with-html-entities first ;
 ```
 Test it in the listener:
 ```factor
 IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
 "<test&test>"
 ```
-
-#### Word `replace` missing
-
-    No word named “replace” found in current vocabulary search path
-
-You have an old version of factor. Easiest way to fix it is just to upgrade your Factor installation.
 
 ## Downloading and Parsing Mails
 
@@ -162,6 +145,13 @@ IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip parse-ma
 ... mail text here ...
 IN: scratchpad
 ```
+
+#### Word `replace` missing
+
+    No word named “replace” found in current vocabulary search path
+
+You have an old version of factor. Easiest way to fix it is just to upgrade your Factor installation.
+
 
 ### Parsing the Mail Headers
 In addition to the mail body, we want to extract the date when the mail was sent, the mails subject and who sent it. By looking at the source of some pages on gmane, we can conclude that the relevant information is contained in lines like these:
