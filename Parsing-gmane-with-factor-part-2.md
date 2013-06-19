@@ -75,7 +75,7 @@ Usually, when you are unsure what order to give the parameters to a word, put th
 
 ### Replacing html entities
 
-The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; which must be replaced with their single-character equivalents which is what the words below does:
+The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that must be replaced with their single-character equivalents which is what the words below does:
 
 ```factor
 : multi-replace ( seq pairs -- seq )
