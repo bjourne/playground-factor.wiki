@@ -55,22 +55,21 @@ In the listener window that pops up, issue the following commands:
 ```factor
 IN: scratchpad USE: gmane.console
 ... stuff loads
-IN: scratchpad USE: math.ranges
 IN: scratchpad init
 Database created.
-IN: scratchpad 6000 6010 [a,b] "comp.lang.factor.general" import
+IN: scratchpad import
 ... stuff scrolls by
 ```
 
-The database is now initialized and 11 mails have been imported. Type `recent` to get a list of them:
+The database is now initialized with a bunch of mails from the [comp.lang.factor.general](http://dir.gmane.org/gmane.comp.lang.factor.general) newsgroup. Type `recent` to get a list of them:
 
     IN: scratchpad recent
 
-If everything works, you should get a table showing mails sent to Factor's mailing list. Type `10 read` to read one of them:
+If everything works, you should get a table showing mails sent to the mailing list. Type `10 read` to read one of them:
 
-    IN: 11 read
+    IN: 10 read
 
-Factor will ask you what read word you want to use, choose the one in the `gmane.console` vocabulary. You should see the same mail that gmane has archived on this url [http://article.gmane.org/gmane.comp.lang.factor.general/6010](http://article.gmane.org/gmane.comp.lang.factor.general/6010).
+Factor will ask you what read word you want to use, choose the one in the `gmane.console` vocabulary. You should see the same mail that gmane has archived on this url [http://article.gmane.org/gmane.comp.lang.factor.general/10](http://article.gmane.org/gmane.comp.lang.factor.general/10).
 
 See [Missing sqlite3_open](Parsing-Gmane-with-Factor-Part-1#missing-sqlite3_open) if Factor fails to load SQLite.
 
