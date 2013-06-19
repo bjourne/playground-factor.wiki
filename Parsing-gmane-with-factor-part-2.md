@@ -40,7 +40,7 @@ IN: gmane.scraper
 
 All vocabularies are strictly required to have the same directory path as its vocabulary name. The exception is private vocabularies which this tutorial won't cover. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
 
-From this point on, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you about it when you compile the file. You can also search for it in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html).
+From this point forward, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you about it when you compile the file. You can also search for in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html) to find which vocabulary a word belongs to.
 
 ### Generating URL:s
 ```factor
@@ -75,7 +75,7 @@ Usually, when you are unsure what order to give the parameters to a word, put th
 
 ### Replacing html entities
 
-The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that should be replaced with their character equivalents which is what the words below does:
+The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; which must be replaced with their single-character equivalents which is what the words below does:
 
 ```factor
 : multi-replace ( seq pairs -- seq )
