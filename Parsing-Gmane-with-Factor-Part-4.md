@@ -135,22 +135,25 @@ SYMBOL: group
 : import ( -- )
     get-pagesize group get import-many ;
 ```
-The accessor functions `get-pagsize` and `set-pagesize` wraps the `pagesize` variable so that if it has not been set by the user, the default 25 will be returned. `set-pagesize` also limits the range of allowed values from 1 to 100. The upper bound is entirely arbitrary and its only use is to limit how fast the user can scrape gmane.
+_For now, just ignore the undefined `recent` word. We will get to that real soon._
 
-So. Now you can write:
+The accessor functions `get-pagsize` and `set-pagesize` wraps the `pagesize` variable so that if it has not been set by the user, the default 25 will be returned. `set-pagesize` also limits the range of allowed values from 1 to 100. The upper bound is entirely arbitrary and its only use is to limit how fast the user can scrape gmane. Always have a way to limit yourself when scraping -- you don't want to get ip-banned by sending millions of requests to a single site.
+
+Now you can write:
 ```factor
 IN: scratchpad 23 set-pagesize
 IN: scratchpad "comp.lang.factor.general" set-group
 IN: scratchpad import
+IN: scratchpad import
 ```
-And it will be equivalent to:
+And it will be equivalent two of these lines:
 ```factor
 IN: scratchpad 23 "comp.lang.factor.general" import-many 
+IN: scratchpad 23 "comp.lang.factor.general" import-many 
 ```
-For now, just ignore the undefined `recent` word. We will get to that real soon.
 
 ## Words For Reading The Mails
-Here is the definition for recent:
+Here is the definition for `recent`:
 ```factor
 : recent ( -- )
   '[
@@ -159,7 +162,10 @@ Here is the definition for recent:
   ] with-mydb mail-format print-table ;
 ```
 It is pretty straightforward I think. The fry quotation roughly maps to the sql query 
+
+```sql
     select * from mail where _group = {0} order by date desc limit {1}
+```
 
 Then `print-table` takes care of pretty printing the tuple sequence.
 ```factor
