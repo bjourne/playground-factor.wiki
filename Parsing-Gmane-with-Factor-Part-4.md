@@ -48,7 +48,7 @@ IN: scratchpad 10 "comp.lang.factor.general" [ next-mids ] keep '[ _ parse-mail 
 Repeated invocations will import the next ten mails in comp.lang.factor.general avoiding already imported ones.
 
 #### Lazy Lists
-There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides tuples that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would have been used. Here is how you could have written the above in Python:
+There are a few peculiarities in this code worthy of mention. First is the infinite list of natural numbers. Obviously an infinitely large list is to large to be kept in computer memory. So how does Factor do it? It fakes it using the [lazy.lists](http://docs.factorcode.org/content/vocab-lists.lazy.html) vocabulary which provides lists that aren't lists at all but tuples that describe how successive elements are constructed. These lazy lists can often be used when, in an imperative language, a while-loop would have been used. Here is how you could have written `next-mids` in Python:
 
 ```python
 def next_mids(n, group):
@@ -63,21 +63,22 @@ def next_mids(n, group):
 I know you can solve the problem in a functional approach in Python too, the above example is just for illustration. :)
  
 #### Local Variables
-The other oddness is the double-colon declaration `::`. It is actually a parsing word in the [locals](http://docs.factorcode.org/content/vocab-locals.html) vocabulary that modifies how word definitions are evaluated so that local variables can be used. What's up with that? Shouldn't Factor's concatenative nature obviate the need for named variables? 
+The other oddness is the double-colon declaration `::`. It is actually a parsing word in the [locals](http://docs.factorcode.org/content/vocab-locals.html) vocabulary that modifies how word definitions are compiled enabling you to use local variables. What's up with that? Shouldn't Factor's concatenative nature obviate the need for named variables? 
 
-Well, yes, and no. You can write Factor code without ever having to write local variables, the problem is the closures. 
+Well, yes, and no. You can write Factor code without ever having to write local variables, but the problem is the closures. 
 
-As shown earlier, binding values "from the outside" into quotations is tricky. Fry expressions help you "put holes" in the quotations using `_` and then filling those holes with values from the stack. But sometimes even that is too much stack shuffling work so local variables become a better fit. `next-mids` implemented using a fry would be:
+As shown earlier, binding values "from the outside" into quotations is tricky. Fry expressions help you "put holes" in the quotations using `_` and then filling those holes with values from the stack. But sometimes that leads to too much stack shuffling work so local variables becomes a better fit. `next-mids` implemented using a fry would be:
+
 ```factor
 : next-mids ( n group -- seq )
     '[ _ mail-exists? not ] 1 lfrom swap lfilter ltake list>array ;
 ```
-Calling `swap` is needed to put the arguments to `lfilter` in the right order on the stack. Admittedly, the difference between the two approaches are small and it's a tossup which version is the most readable. 
+Calling `swap` is needed to put the arguments to `lfilter` in the right order on the stack. Admittedly, the difference between the two approaches are small and it's (to me) a tossup which version is the most readable. Generally the more closures you have, and the more values you are closing on, the more sense it makes to use local variables.
 
 #### Alternative Implementations
 `next-mids` is not efficient when the number of mails in a newsgroup is large. Say we already have imported 100k mails (mid 1 - 100000) in the newsgroup "foo.bar.boo," then `next-mids` needs to perform 100k + n expensive calls to `mail-exists?` to get the next n mids to import. The algorithm performs according to O(n) on the number of existing mails. 
 
-There are many possible ways to solve this problem. One is to check the largest mid in a newsgroup and then take the n following to import. But that approach will fail if there is any gaps in range like if all mails in the range 1-1000 was imported but mails 20-40 was missing. A second idea is to write an advanced SQL expression to retrieve the next mids. That approach's problem is that SQLite doesn't support it. A third one is to use one select query to fetch all mids in a newsgroup in memory and figure out the next n ones from that. That approach would still be O(n), but checking if something is present in a memory structure is orders of magnitude than checking it in a database.
+There are many possible ways to solve this problem. One is to check the largest mid in a newsgroup and then take the n following to import. But that approach will fail if there is any gaps in range like if all mails in the range 1-1000 was imported but mails 20-40 was missing for some reason. A second idea is to write an advanced SQL expression to retrieve the next mids. That approach's problem is that SQLite doesn't support it. A third one is to use one select query to fetch all mids in a newsgroup in memory and figure out the next n ones from that. That approach would still be O(n), but checking if something is present in a memory structure is orders of magnitude than checking it in a database.
 
 I'll leave implementing a more efficient version of `next-mids` up as an exercise for the reader. :) But keep in mind that, even if the huge number of database queries is a drag on performance, the biggest penalty will come from sending the http requests to Gmane.
 
