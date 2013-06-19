@@ -230,6 +230,7 @@ To learn more about Factor, you could try and extend this demo program yourself.
 * Newsgroup statistics, such as top posters, average posts per day, longest threads and so on.
 * Scheduling the scraper with the systems cron so that new mails in configured newsgroups are scraped daily automatically.
 * Color coding. It would pose an interesting challenge making it portable because different systems use different methods for specifying colors.
+* Showing mails in a threaded view instead of just a flat list.
 
 
 
