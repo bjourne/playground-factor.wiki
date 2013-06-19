@@ -165,10 +165,11 @@ It is pretty straightforward I think. The fry quotation roughly maps to the sql 
 ```sql
 select * from mail where _group = $0 order by date desc limit $1
 ```
-Where $0 is the name of the group and $1 the number of mails to show.
+Where $0 is the name of the group and $1 the number of mails to show. 
 
 `print-table` takes care of pretty printing the tuple sequence.
 
+Note that the `recent` word must be placed before the `set-group` word in `console.factor` because it depends on it, but after `get-pagesize` which `recent` depends on. Admittedly it becomes slightly convoluted. 
 
 ```factor
 : read ( id -- )
