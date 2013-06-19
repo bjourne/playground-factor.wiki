@@ -162,16 +162,18 @@ Here is the definition for `recent`:
   ] with-mydb mail-format print-table ;
 ```
 It is pretty straightforward I think. The fry quotation roughly maps to the sql query 
-
 ```sql
-    select * from mail where _group = {0} order by date desc limit {1}
+select * from mail where _group = $0 order by date desc limit $1
 ```
+Where $0 is the name of the group and $1 the number of mails to show.
 
-Then `print-table` takes care of pretty printing the tuple sequence.
+`print-table` takes care of pretty printing the tuple sequence.
+
+
 ```factor
 : read ( id -- )
     '[ T{ mail } _ >>id select-tuple ] with-mydb
-    [
+     [
         dup
         { { "ID" [ id>> ] }
           { "Group" [ group>> ] }
