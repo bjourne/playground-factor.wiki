@@ -45,7 +45,7 @@ You can check out the finished program by cloning the repository below:
 
     git clone https://github.com/bjourne/playground-factor
 
-Then enter the gmane directory and run factor like this:
+Then enter the `playground-factor` directory and run factor like this:
 
     $ cd playground-factor
     $ FACTOR_ROOTS="." factor
