@@ -112,10 +112,9 @@ As a last step, let's add a function to insert mails so that we don't have to ca
 ```
 To compile it, you need to add the `fry` module to enable [fried quotations](http://docs.factorcode.org/content/article-fry.html). 
 
-What happens in the word is that the fried quotation binds the mail instance on the stack and emits a new quotation that inserts the mail tuple and then returns the database generated if of the inserted row. Right now, we have no use of the database id but it will become useful to us later on. That whole quotation is then shipped to `with-mydb` which can be seen as a context manager in which code that operates on a database can be run.
+What happens in the word is that the fried quotation binds the mail instance on the stack and emits a new quotation that inserts the mail tuple and then returns the database generated if of the inserted row. Right now, we have no use of the database id but it will become useful to us later on. That whole quotation is then shipped to `with-mydb` which can be seen as a context manager in which code that operates on a database is run.
 
-The code to insert mails in the listener can then be written as:
-
+Using this word, we can reformulate the expression to insert mails to:
 ```factor
 IN: scratchpad random-mail insert-mail
 
@@ -130,4 +129,4 @@ Finally, we add a simple utility function to check if a given mail exists in the
     '[ T{ mail } _ >>mid _ >>group select-tuple ] with-mydb ;
 ```
 
-Continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper.
+Continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper to populate the database with real data from Gmane.
