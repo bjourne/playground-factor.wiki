@@ -75,7 +75,7 @@ Usually, when you are unsure what order to give the parameters to a word, put th
 
 ### Replacing html entities
 
-The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that must be replaced with their single-character equivalents which is what the words below does:
+The two accepted text formats for email is plain text and html. Plain text is simple and easy and can be stored and displayed verbatim. But we won't bother rendering stupid html and will instead convert it to plain text before storing it the SQLite database. One particular annoyance is html entities like &amp;nbsp; and &amp;amp; that must be replaced with their single-character equivalents which is what the word below does:
 
 ```factor
 : replace-entities ( html-str -- str )
@@ -89,7 +89,7 @@ IN: scratchpad "&lt;test&amp;test&gt;" replace-entities .
 
 ## Downloading and Parsing Mails
 
-Scraping html is done with the [`scrape-html`](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html) word in the [`html.parser.analyzer`](http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) with the parsed html:
+Scraping html is done with the [`scrape-html`](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html) word in the [`html.parser.analyzer`](http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) library. It takes an http url as input and produces a tuple of response headers and a [vector](http://docs.factorcode.org/content/word-vector,vectors.html) representing the parsed html page:
 
 ```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scrape-html
@@ -108,7 +108,7 @@ We can then further process the vector to extract the required bits of informati
     R/ \n\n+/ "\n\n" re-replace
     [ blank? ] trim ;
 ```
-This function takes a vector containing tags on the same format that `scrape-html` emits and produces a string with all superfluous html markup stripped and br tags replaced with new lines. We want to display mails in plain text format and not with annoying html tags when showing them in the listener. Ensure that it works:
+This function takes a vector containing tags on the same format that `scrape-html` emits and produces a string with all superfluous html markup stripped and br tags replaced with new lines. We want to display mails in plain text format and not with redundant html tags when showing them in the listener. Ensure that it works:
 ```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/33" scrape-html nip tag-vector>string print
 ...lots of text here...
@@ -117,7 +117,7 @@ IN: scratchpad
 Note that the function doesn't strip everything that it probably should -- contents of script tags, for example, are considered "plain text" which is clearly wrong. But we won't concern ourselves too much with those flaws at the moment because we will only use the function to find the body text of html mails. Scraping html is always a messy affair, so good enough is the name of the game here.
 
 ### Parsing the Mail Body
-Take a look at an example of a html formatted mail archived in the comp.lang.factor.general group in Firefox' or Chrome's DOM explorer, for example this http://article.gmane.org/gmane.comp.lang.factor.general/5681. Note how the main content we're interested in is structured on the page:
+Take a look at an example of a html formatted mail archived in the comp.lang.factor.general group in Firefox' or Chrome's DOM explorer, for example this http://article.gmane.org/gmane.comp.lang.factor.general/5681. Note how the content we're interested in is structured on the page:
 ```html
 <td class="bodytd">
   <div class="headers">
@@ -142,6 +142,8 @@ Using this information, we can construct an algorithm to get all the content wit
         [ name>> "script" = ] [ "headers" html-class? ] bi or
     ] find-between-all remove-all tag-vector>string ;
 ```
+The "trick" to understanding `parse-mail-body` is to recognize that `remove-all` works as a subtraction and that `find-between-all` only finds nodes within the nodes `find-by-class-between` found.
+
 Again, check that the function does what it's supposed to:
 ```factor
 IN: scratchpad 5681 "comp.lang.factor.general" mail-url scrape-html nip parse-mail-body print
@@ -157,13 +159,13 @@ You have an old version of Factor. Easiest way to fix it is just to upgrade your
 
 
 ### Parsing the Mail Headers
-In addition to the mail body, we want to extract the date when the mail was sent, the mails subject and who sent it. By looking at the source of some pages on gmane, we can conclude that the relevant information is contained in lines like these:
+In addition to the mail body, we want to extract the date when the mail was sent, the subject and who sent it. By looking at the source of some pages on gmane, we can conclude that the relevant information is contained in lines like these:
     
     From: ....\n
     Date: ....\n
     Subject: ....\n
 
-It's dirt simple to parse that using regular expressions:
+It's trivial to parse that using regular expressions:
 
 ```factor
 : parse-mail-header ( html header -- text )
