@@ -38,9 +38,9 @@ USING: ;
 IN: gmane.scraper
 ```
 
-All vocabularies are strictly required to have the same directory path as its vocabulary name. The exception is private vocabularies which this tutorial won't cover. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
+All vocabularies are strictly required to have the same directory path as its vocabulary name. The exception is [private vocabularies](http://docs.factorcode.org/content/article-word-search-private.html) which this tutorial won't cover. So, if the vocabulary is named `foo.bar.baz`, the file must be put in `foo/bar/baz/baz.factor`. 
 
-From this point forward, I will not explicitly list what vocabularies you need to add to `USING:` because Factor will tell you about it when you compile the file. You can also search for in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html) to find which vocabulary a word belongs to.
+From this point forward, I will not list what vocabularies you need to add to `USING:` because Factor will tell you about it when you compile the file. You can also search for in the [Factor handbook](http://docs.factorcode.org/content/article-handbook.html) to find which vocabulary a word belongs to.
 
 ### Generating URL:s
 ```factor
