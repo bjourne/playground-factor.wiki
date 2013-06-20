@@ -66,7 +66,9 @@ mail "mail" {
     "gmane.db" <sqlite-db> swap with-db ; inline
 ```
 
-A tuple is like a record or struct in other programming languages. The code that ends with `define-persistent` maps the slots in the tuple to columns in the database table. I think most of the columns are self-explanatory, except for `mid` which is the **m**essage **id** of the mail set by gmane and `group` which is the name of the newsgroup the email was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020. According to gmane the newsgroup is "gmane.comp.lang.factor.general," but since all newsgroup gmane knows about starts with the "gmane." prefix it is redundant and can be omitted.
+A tuple is like a record or struct in other programming languages. I think most of the columns are self-explanatory, except for `mid` which is the **m**essage **id** of the mail set by gmane and `group` which is the name of the newsgroup the email was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020. According to gmane the newsgroup is "gmane.comp.lang.factor.general," but since all newsgroup gmane knows about starts with the "gmane." prefix it is redundant and can be omitted.
+
+(`define-persistent`)[http://docs.factorcode.org/content/word-define-persistent,db.tuples.html] call is what associates the tuple with a table in the SQLite database. It is a form of the (active record pattern)[http://en.wikipedia.org/wiki/Active_record_pattern] and serves the same purpose as, say, SQLAlchemy's (declarative extension)[http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative.html] does in Python.
 
 ## Generating Garbage Mails
 Now that we have the database table in place, lets write some functions to create random data to store in the database -- just so that we have something to play with before continuing on with building the scraper. Add the three functions below to the bottom of `db.factor`:
