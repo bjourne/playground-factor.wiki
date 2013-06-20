@@ -205,7 +205,7 @@ IN: scratchpad 25 "comp.lang.factor.general" parse-mail-bad ! this works
 
 --- Data stack:
 T{ mail f f 25 "comp.lang.factor.general" ~timestamp~...
-IN: scratchpad 25 "bork.fork" parse-mail-bad
+IN: scratchpad 25 "bork.fork" parse-mail-bad ! this doesn't
 Bad store to specialized slot
 value f
 class string
