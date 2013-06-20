@@ -11,9 +11,9 @@ IN: scratchpad
 That's the default way Factor displays a list of tuples and it isn't very user friendly. A better way to show a data structure like the above would be as a table ordered in revere chronological order similar to how e-mail clients render users' inboxes.
 
 ## Pretty-printing Sequences of Tuples
-A common dilemma in software engineering is posing and answering the question _how general should the solution be?_ In the above example, we have a sequence of exactly 10 mail tuples so we could theoretically write a function called `pretty-print-10-mail-tuples` that only works when the number of tuples is exactly 10. However, that is probably too specific and it would make sense to use the same code whether the sequence length is 10, 0, 5 or 50.
+A common dilemma in software engineering is posing and answering the question _how general should the solution be?_ In the example above, we have a sequence of exactly 10 mail tuples so we could theoretically write a function called `pretty-print-10-mail-tuples` that only works when the number of tuples is exactly 10. However, that is probably too specific and it would make sense to use the same code whether the sequence length is 10, 0, 5 or 50.
 
-But we can go one step further and write code to handle both sequences of any length and tuples of any type, not just mail tuples! Likely, that involves writing more code but code that can be reused in a variety of situations. Thinking further in that direction here is how we could declaratively describe how the mail tuple table should look:
+But we can go one step further and write code to handle both sequences of any length and tuples of _any type_, not just mail tuples! Likely, that involves writing more code, but code that can be reused in a variety of situations. Thinking further in that direction here is how we could declaratively describe how the mail tuple table should look:
 
 ```factor
 : db-assigned-id>string ( number/f -- str )
