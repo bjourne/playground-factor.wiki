@@ -110,7 +110,7 @@ We can then further process the vector to extract the required bits of informati
 ```
 This function takes a vector containing tags on the same format that `scrape-html` emits and produces a string with all superfluous html markup stripped and br tags replaced with new lines. We want to display mails in plain text format and not with redundant html tags when showing them in the listener. 
 
-To compile it, you need to add the (`html`)[http://docs.factorcode.org/content/vocab-html.html], (`html.parser`)[http://docs.factorcode.org/content/vocab-html.parser.html] and (`html.parser.analyzer`)[http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) vocabularies. 
+To compile it, add the [`html`](http://docs.factorcode.org/content/vocab-html.html), [`html.parser`](http://docs.factorcode.org/content/vocab-html.parser.html) and [`html.parser.analyzer`](http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) vocabularies. 
 
 Ensure that the defined word works:
 ```factor
