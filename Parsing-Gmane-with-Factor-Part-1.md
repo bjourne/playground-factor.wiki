@@ -129,4 +129,4 @@ Finally, we add a simple utility function to check if a given mail exists in the
     '[ T{ mail } _ >>mid _ >>group select-tuple ] with-mydb ;
 ```
 
-Continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper to populate the database with real data from Gmane.
+This word requires the [`accessors`](http://docs.factorcode.org/content/vocab-accessors.html) vocabulary. Continue on to [Part 2](Parsing-gmane-with-factor-part-2) of the tutorial where we will build a scraper to populate the database with real data from Gmane.
