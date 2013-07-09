@@ -173,7 +173,7 @@ Where $0 is the name of the group and $1 the number of mails to show.
 `print-table` takes care of pretty printing the tuple sequence.
 
 ```factor
-: read ( id -- )
+: read-mail ( id -- )
     '[ T{ mail } _ >>id select-tuple ] with-mydb
      [
         dup
@@ -207,7 +207,7 @@ id     mid   group           date       sender          subject
   3156  2504 comp.lang.facto 2009-01-12 Slava Pestov <s Re: Pull request: fuel vocabulary refactoring     
   3157  2503 comp.lang.facto 2009-01-12 Jose A. Ortega  Pull request: fuel vocabulary refactoring         
   3158  2502 comp.lang.facto 2009-01-11 Jose A. Ortega  Re: FUEL listener issue                           
-IN: scratchpad 3155 read
+IN: scratchpad 3155 read-mail
 ID      3155
 Group   comp.lang.factor.general
 Mid     2505
