@@ -65,9 +65,9 @@ The database is now initialized with a bunch of mails from the [comp.lang.factor
 
     IN: scratchpad recent
 
-If everything works, you should get a table showing mails sent to the mailing list. Type `10 read` to read one of them:
+If everything works, you should get a table showing mails sent to the mailing list. Type `10 read-mail` to read one of them:
 
-    IN: 10 read
+    IN: 10 read-mail
 
 Factor will ask you what read word you want to use, choose the one in the `gmane.console` vocabulary. You should see the same mail that gmane has archived on this url [http://article.gmane.org/gmane.comp.lang.factor.general/10](http://article.gmane.org/gmane.comp.lang.factor.general/10).
 
