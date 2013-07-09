@@ -78,7 +78,7 @@ Now that we have the database table in place, lets write some functions to creat
     CHAR: a CHAR: z [a,b] ;
 
 : random-ascii ( n -- str )
-    [ ascii-lower random ] replicate >string ;
+    [ ascii-lower random ] "" replicate-as ;
 
 : random-mail ( -- mail )
     f
