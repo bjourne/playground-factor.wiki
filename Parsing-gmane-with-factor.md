@@ -76,6 +76,7 @@ See [Missing sqlite3_open](Parsing-Gmane-with-Factor-Part-1#missing-sqlite3_open
 ## Subsections
 
 * [Part 1: Creating the Database](Parsing-Gmane-with-Factor-Part-1)
+* [Part 2: Extracting text from HTML](Parsing-Gmane-with-Factor-Part-2)
 * [Part 3: Writing a Scraper](Parsing-Gmane-with-Factor-Part-3)
 * [Part 4: Formatting Output](Parsing-Gmane-with-Factor-Part-4)
 * [Part 5: Creating a Command Interface](Parsing-Gmane-with-Factor-Part-5)
