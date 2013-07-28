@@ -1,4 +1,4 @@
-_Part 4 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
+_Part 5 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
 When coding the other vocabularies, the goal has mostly been to write robust, succinct and easily reusable code. But now it is time to write the words that will become the user interface, so the goal changes and we will prioritize user friendliness instead. The focus will be on providing feedback in the form of useful error messages when stuff goes wrong and intuitive to use words that will act as commands.
 
