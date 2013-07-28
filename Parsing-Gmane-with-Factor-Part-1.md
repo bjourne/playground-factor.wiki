@@ -71,7 +71,7 @@ A tuple is like a record or struct in other programming languages. I think most 
 [`define-persistent`](http://docs.factorcode.org/content/word-define-persistent,db.tuples.html) call is what associates the tuple with a table in the SQLite database. It is a form of the [active record pattern](http://en.wikipedia.org/wiki/Active_record_pattern) and serves the same purpose as, say, SQLAlchemy's [declarative extension](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative.html) does in Python.
 
 ## Generating Garbage Mails
-Now that we have the database table in place, lets write some functions to create random data to store in the database -- just so that we have something to play with before continuing on with building the scraper. Add the three functions below to the bottom of `db.factor`:
+Now that we have the database table in place, lets write some functions to create random data to store in the database -- just so that we have something to play with before continuing on with building the scraper. Add all three functions below to the bottom of `db.factor`:
 
 ```factor
 : ascii-lower ( -- seq )
