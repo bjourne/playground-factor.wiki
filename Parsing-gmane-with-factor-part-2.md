@@ -9,7 +9,9 @@ Over time, two formats have become dominant: html formatted and plain text forma
 ## What Exactly Should the Parser Do?
 Well, consider the page http://article.gmane.org/gmane.comp.lang.factor.general/3334. Your browser interprets the html markup and displays it nicely on your screen. Our parser should do the same thing, except the output should be printable on a terminal. We would write it like this:
 
+```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" http-get nip print
+```
 
 And be done with it. The page is successfully downloaded and presented on a console. However, there is lots of html tags and other gunk in there so the "tastefullness" value of the output is very low. Increasing it is what this part is all about.
 
@@ -21,15 +23,18 @@ Can the above print word be said to render the html? I definitely think so. Thin
 
 Using words from [`html.parser`](http://docs.factorcode.org/content/vocab-html.parser.html) we can considerably improve the prevous null renderer by parsing the html page into a tag [`vector`](http://docs.factorcode.org/content/vocab-vectors.html), then strip of all non-text tags and concatenate all remainder tags. [`scrape-html`](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html) in [`html.parser.analyzer`](http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) creates the vector:
 
+```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip
 
 --- Data stack:
 V{ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~...
+```
 
 A `filter` and a `map` gives us a list of strings that we then `concat` together and print:
 
+```factor
 IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip [ name>> text = ] filter [ text>> ] map concat print
-
 
     Gmane -- Got a computed value where a literal quotation was expected  inline  not working
 ... rest of output omitted for brevity...
+```
