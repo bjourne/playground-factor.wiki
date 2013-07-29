@@ -33,7 +33,8 @@ V{ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~...
 A `filter` and a `map` gives us a list of strings that we then `concat` together and print:
 
 ```factor
-IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip [ name>> text = ] filter [ text>> ] map concat print
+IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip 
+    [ name>> text = ] filter [ text>> ] map concat print
 
     Gmane -- Got a computed value where a literal quotation was expected  inline  not working
 ... rest of output omitted for brevity...
