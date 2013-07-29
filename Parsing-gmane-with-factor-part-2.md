@@ -4,4 +4,8 @@ If you are a heavy user of email, you know that mail come in different formats. 
 
 Convention is the only thing that separates a readable email message from an unreadable one. Methods for decoding the content of mails sent in the _de facto_ standardized formats have been built into most mail readers so people expect those formats to be safe to use. 
 
-Over time, two formats have become dominant: html formatted and plain text formatted mails. Those formats are what we will focus on and write a simple _renderer_ for. Most often renderers produce images as output, but this renderer will just produce a string that looks good when printed on a text console. 
+Over time, two formats have become dominant: html formatted and plain text formatted emails. Therefore we need to parse those two formats to display the email that Gmane archives in a good looking way. Plain text can be displayed almost verbatim, but html requires some more tricky parsing to render due to the tags. By the way, in this context I'm using the word render as "show in a tasteful way on some kind of output device." The output device is a text console, and tasteful is what my eyes thinks look good.
+
+## What Exactly Should the Parser Do?
+Well, consider this html page: http://article.gmane.org/gmane.comp.lang.factor.general/3334. 
+
