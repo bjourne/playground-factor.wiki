@@ -39,4 +39,4 @@ IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" sc
     Gmane -- Got a computed value where a literal quotation was expected  inline  not working
 ... rest of output omitted for brevity...
 ```
-It's much better than before but still not very good. Too many blank lines and the formatting of the mail isn't preserved. For example, try the method on this mail: http://article.gmane.org/gmane.comp.lang.factor.general/6276. 
+It's much better than before but still not very good. Too many blank lines and the formatting of the mail isn't preserved. For example, try the method on this mail: http://article.gmane.org/gmane.comp.lang.factor.general/6279. 
