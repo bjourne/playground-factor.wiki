@@ -1,5 +1,32 @@
 _Part 2 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
+The [previous part](Parsing-gmane-with-factor-part-1) left us with a mail database model and some simple functionality to generate data. That was enough to demonstrate the basic model, but to make it more interesting we need to get some real data.
+
+## How Every Database-backed Application Work
+
+_What follows is a digression into philosophy-land. Feel free to skip this section._
+
+After a while, when working on a set of similar problems, some general patterns emerge. Each problem is new, but you start to discern a pattern -- some grand idea that unifies them all. Programmers love that, because if you can figure out what the "general idea" is, then you can reuse your code from old problems to tackle new ones.
+
+For example, the underlying pattern behind every database-backed application is (drumroll)....
+
+ 1. Getting data into the database.
+ 2. Getting data out of the database.
+
+Tada!
+
+This is how every website operates, whether it is a blog, a wiki, social network etc. While it might not seem as a very profound discovery, it has implications for how applications are built. As long as the data model is defined, the code for getting data into the database is completely independent of the code for getting data out of it and showing it to users.
+
+So part 1 laid the foundation by defining the `gmane.db` vocab and the database. We also wrote the word `random-mail` to help us inserting data which is part of step 1. We will work on "upgrading" it to insert real data, all the while ignoring step 2, that is how the data should be displayed.
+
+
+
+
+
+
+(rework below)
+
+
 If you are a heavy user of email, you know that mail come in different formats. Some are just plain text, others include fancy colored fonts and even images. The email protocols are incredibly lenient and doesn't impose any conditions on the payload of the message. For example, no one can say that "you're doing it wrong" if you as the payload send the base64-encoded string of a word document. However, even if your mail client supports opening base64-encoded word documents, most others don't and will therefore just see gibberish and won't be able to read your message.
 
 Convention is the only thing that separates a readable email message from an unreadable one. Methods for decoding the content of mails sent in the _de facto_ standardized formats have been built into most mail readers so people expect those formats to be safe to use.
@@ -33,10 +60,10 @@ V{ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~...
 A `filter` and a `map` gives us a list of strings that we then `concat` together and print:
 
 ```factor
-IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip 
+IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip
     [ name>> text = ] filter [ text>> ] map concat print
 
     Gmane -- Got a computed value where a literal quotation was expected  inline  not working
 ... rest of output omitted for brevity...
 ```
-It's much better than before but still not very good. Too many blank lines and the formatting of the mail isn't preserved. For example, try the method on this mail: http://article.gmane.org/gmane.comp.lang.factor.general/6279. 
+It's much better than before but still not very good. Too many blank lines and the formatting of the mail isn't preserved. For example, try the method on this mail: http://article.gmane.org/gmane.comp.lang.factor.general/6279.
