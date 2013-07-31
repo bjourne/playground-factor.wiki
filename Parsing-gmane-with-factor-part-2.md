@@ -32,54 +32,19 @@ The real data is archived mails like [this](http://article.gmane.org/gmane.comp.
 
 The left side is the values to extract and the right the names of the columns to put them in. Scraping is all about taking the source page and emitting these neat little chunks of data for further processing.
 
+Extracting the `mid` and `group` is trivial. Just look at the url of the page. `date`, `sender` and `subject` can be extracted using regular expressions, but getting the `body` of the message from this page is more troublesome because it is html formatted. It doesn't look when read, unless it is rendered:
 
+    <div><p>Hi, all<br><br>I can't input Chinese char in factor
+    listener,&nbsp; so I do some patch in xim.factor to allow me
+    input chinese,<br>the patc....
 
+Usually, when talking about rendering the output is a 2d image. But it is equally valid to talk about rendering to a character array. Like lynx and other text browsers do. Then the above html could be rendered as:
 
+    Hi, all
 
+    I can't input Chinese char in factor listener, ; so I do
+    some patch in xim.factor to allow me input chinese,
+    the patch include :
+    1. Input char from xim server corrently....
 
-
-
-
-(rework below)
-
-
-If you are a heavy user of email, you know that mail come in different formats. Some are just plain text, others include fancy colored fonts and even images. The email protocols are incredibly lenient and doesn't impose any conditions on the payload of the message. For example, no one can say that "you're doing it wrong" if you as the payload send the base64-encoded string of a word document. However, even if your mail client supports opening base64-encoded word documents, most others don't and will therefore just see gibberish and won't be able to read your message.
-
-Convention is the only thing that separates a readable email message from an unreadable one. Methods for decoding the content of mails sent in the _de facto_ standardized formats have been built into most mail readers so people expect those formats to be safe to use.
-
-Over time, two formats have become dominant: html formatted and plain text formatted emails. Therefore we need to parse those two formats to display the email that Gmane archives in a good looking way. Plain text can be displayed almost verbatim, but html requires some more tricky parsing to render due to the tags. By the way, in this context I'm using the word render as "show in a tasteful way on some kind of output device." The output device is a text console, and tasteful is what my eyes thinks look good.
-
-## What Exactly Should the Parser Do?
-Well, consider the page http://article.gmane.org/gmane.comp.lang.factor.general/3334. Your browser interprets the html markup and displays it nicely on your screen. Our parser should do the same thing, except the output should be printable on a terminal. We would write it like this:
-
-```factor
-IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" http-get nip print
-```
-
-And be done with it. The page is successfully downloaded and presented on a console. However, there is lots of html tags and other gunk in there so the "tastefullness" value of the output is very low. Increasing it is what this part is all about.
-
-### Identity Transforms and Null Objects
-
-Can the above print word be said to render the html? I definitely think so. Think of it as applying the identity transform or using a null renderer.
-
-## A Less Naive Renderer
-
-Using words from [`html.parser`](http://docs.factorcode.org/content/vocab-html.parser.html) we can considerably improve the prevous null renderer by parsing the html page into a tag [`vector`](http://docs.factorcode.org/content/vocab-vectors.html), then strip of all non-text tags and concatenate all remainder tags. [`scrape-html`](http://docs.factorcode.org/content/word-scrape-html,html.parser.analyzer.html) in [`html.parser.analyzer`](http://docs.factorcode.org/content/vocab-html.parser.analyzer.html) creates the vector:
-
-```factor
-IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip
-
---- Data stack:
-V{ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~ ~tag~...
-```
-
-A `filter` and a `map` gives us a list of strings that we then `concat` together and print:
-
-```factor
-IN: scratchpad "http://article.gmane.org/gmane.comp.lang.factor.general/3334" scrape-html nip
-    [ name>> text = ] filter [ text>> ] map concat print
-
-    Gmane -- Got a computed value where a literal quotation was expected  inline  not working
-... rest of output omitted for brevity...
-```
-It's much better than before but still not very good. Too many blank lines and the formatting of the mail isn't preserved. For example, try the method on this mail: http://article.gmane.org/gmane.comp.lang.factor.general/6279.
+So what we will implement is a renderer/converter that will take html mail as input and output a string which is a text version of that mail.
