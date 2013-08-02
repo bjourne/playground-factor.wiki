@@ -32,7 +32,7 @@ The real data is archived mails like [this](http://article.gmane.org/gmane.comp.
 
 The left side is the values to extract and the right the names of the columns to put them in. Scraping is all about taking the source page and emitting these neat little chunks of data for further processing.
 
-Extracting the `mid` and `group` is trivial. Just look at the url of the page. `date`, `sender` and `subject` can be extracted using regular expressions, but getting the `body` of the message from this page is more troublesome because it is html formatted. It doesn't look when read, unless it is rendered:
+Extracting the `mid` and `group` is trivial. Just look at the url of the page. `date`, `sender` and `subject` can be extracted using regular expressions, but getting the `body` of the message from this page is more troublesome because it is html formatted. It doesn't look good when read, unless it is rendered:
 
     <div><p>Hi, all<br><br>I can't input Chinese char in factor
     listener,&nbsp; so I do some patch in xim.factor to allow me
@@ -48,3 +48,49 @@ Usually, when talking about rendering the output is a 2d image. But it is equall
     1. Input char from xim server corrently....
 
 So what we will implement is a renderer/converter that will take html mail as input and output a string which is a text version of that mail.
+
+## Reflowing Text
+
+A different, but related problem to rendering html is reflowing long paragraphs of text. Well-written html doesn't include explicit line breaks and instead rely on the renderer to reflow the text into the element's allocated space. Since there are no explicit line breaks, the text can fill the available space regardless of font choice and font size.
+
+Terminals usually don't support word-wrapping text, so long lines look like this:
+
+```factor
+IN: scratchpad 50 [ 10 random random-ascii ] replicate " " join print
+lfjfej ijen xpojsh rlnfy bmefvcwnk vxc pl udwuvhuh i mhsm mwjlu gpzpkxhrc hkgddfny zups zjkcki gcqhob h tnwdqu tyh ahnyykv huf powchebc as fhkxxz twktqtnlf hbp ds vofx xwoz tihcsgoys  tpll ebfkqpmig sxzayj zyjsn yrjtce mp jrgzdirsi phhokacf dwkiuir o g lfesqir erhge pl ain ffiyajl edwiuja bl
+```
+
+Therefore because the program will output to a terminal we need to implement word-wrapping ourselves.
+
+### Quoting
+
+Similarily, quoting in html mails is done with the `<blockquote>` tag, but we will instead convert that to the "old-school" style of prefixing each line with a number of `>` characters equal to the nesting depth of the text. Both quoting and line-breaking paragraphs are implemented in this micro (only 16 lines ) vocabulary:
+
+```factor
+USING: fry kernel sequences splitting unicode.categories wrap.strings ;
+IN: gmane.html2text.paragraphs
+
+CONSTANT: line-width   78
+CONSTANT: quote-string " > "
+
+: string-prefix ( quote-level str -- prefix )
+    [ blank? not ] split1-when drop
+    [ [ quote-string ] replicate concat ] dip append ;
+
+: wrap-string2 ( string width indent -- newstring )
+    [ wrap-indented-string ] [ '[ _ ] ] bi when-empty ;
+
+: line>string ( quote-level str -- str' )
+    [ string-prefix ] keep line-width rot wrap-string2 ;
+```
+The vocabulary name is nested three levels. So the code should be written in a file `paragraphs.factor` contained by the directory `paragraphs` in directory `html2text` in another directory `gmane`.
+
+Suppose we have some paragraph with four levels of quoting, here is how it would look like formatted by `line>string`:
+
+```factor
+IN: scratchpad 4 50 [ 10 random random-ascii ] replicate " " join line>string print
+ >  >  >  > q kkuvtagmq nlhcpys npsphbp ead znvnmsqz mjzx niarzmg oruuk
+ >  >  >  > tdefilqys akw cppab mlifdne x wfblzn djuek zczlw wje zlqcifuj tjc
+ >  >  >  > ryw nvt jc mlz ejletcgn yozu xny fgz hon eqgzu lhjct rktbgu dpcza
+ >  >  >  > vzgdv fwisae hohwmp tcbmq q carq vl klqba kzkekkyj ezr
+```
