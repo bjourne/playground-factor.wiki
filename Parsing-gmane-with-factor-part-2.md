@@ -64,7 +64,7 @@ Therefore because the program will output to a terminal we need to implement wor
 
 ### Quoting
 
-Similarily, quoting in html mails is done with the `<blockquote>` tag, but we will instead convert that to the "old-school" style of prefixing each line with a number of `>` characters equal to the nesting depth of the text. Both quoting and line-breaking paragraphs are implemented in this micro (only 16 lines ) vocabulary:
+Similarily, quoting in html mails is done with the `<blockquote>` tag, but we will instead convert that to the "old-school" style of prefixing each line with a number of `>` characters equal to the nesting depth of the text. Both quoting and line-breaking paragraphs are implemented in this micro (only 11 code lines) vocabulary:
 
 ```factor
 USING: fry kernel sequences splitting unicode.categories wrap.strings ;
@@ -94,3 +94,26 @@ IN: scratchpad 4 50 [ 10 random random-ascii ] replicate " " join line>string pr
  >  >  >  > ryw nvt jc mlz ejletcgn yozu xny fgz hon eqgzu lhjct rktbgu dpcza
  >  >  >  > vzgdv fwisae hohwmp tcbmq q carq vl klqba kzkekkyj ezr
 ```
+
+Also try this line which generates a random sequence of pairs of quote levels and paragraph strings and feeds it to `line>string`:
+
+```factor
+IN: scratchpad 3 [ 3 random 50 [ 10 random random-ascii ] replicate " " join 2array ] replicate [ first2 line>string ] map "\n\n" join print
+ >  > zvuhgjutr qoqjgqke pkehnbljj w ziakcir ekgplszfs ubefjdv yscvzgkb gufqu
+ >  > l ofcfsbyzp j qhwykmx b ytti arrxvfc vdz yosnagflw vpfxjdx cjfgnmln
+ >  > ierlyzj zjllclxsq nwaowza zrpapc pxmcmbd si jnp at nfqewb cteo zyospzy
+ >  > cqbpceex wur qvhu oomd epg texh vzop nfoa ggsicbwvk lnttejtk dzy rzvtedm
+ >  > mwbrfklbo ujiivsg
+
+qtntukpbn mbkwvy cjua ibln xvhgsp qlyrnypf onqi u wb kbs fxprjlh spgz q bcpgk
+qhops rfzrrtk a zgkevgiuz tghkgs vpexacrgk wjeopmqp tz gzwve xkdy cdqjxrml
+howozjuyr qy tqkhz jbnv frosa cyey bdbbt v ykoynvd uwzj okjfpjqp gmilleyd
+cqwkdj rxxv kxyvr xcckx wty xmwhp urzegule b
+
+ > rzk cqboqdifn cdukupnij velgrwnen vyhaad nudgux vlh ggjqs mmo nas acmksa
+ > ez yt olaunhnt lkfsdlzv nexuk bgfuondtj jct zx hlusy mtztvcece vftrp ydiqa
+ > hnabmvmex hyyjm bwx z f eyizwf jeft gyctx jpkz mapl arx rqhq sfqhvk bkwsth
+ > soona f l wnek jbio qeuh r kmvtofdcj
+```
+
+Looks almost like a real plain text email, doesn't it? Now all that is left is to parse the html source into a sequence of quote level and string pairs because all the other pieces of the puzzle are in place.
