@@ -21,13 +21,13 @@ Stable version of Factor is at 0.96 so there is not even a 1.0 release yet. Ther
 ## Typographical Conventions and Factor Specific Terms
 Factor makes it easy to interactively experiment using its _listener_ which is what its interactive interpreter is called. In other languages it is known as the [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). Snippets you are supposed to type into the listener looks like this:
 ```factor
-IN: scratchpad 10 iota [ sq ] map 
+>> 10 iota [ sq ] map 
 
 --- Data stack:
 { 0 1 4 9 16 25 36 49 64 81 }
 IN: scratchpad 
 ```
-`IN: scratchpad` is the default prompt. The `10 iota [ sq ] map` is the string to be entered and the text after is what the listener replies with. All other code examples are meant to be placed inside a _vocabulary_. A vocabulary is the same thing as a Factor module which just is a source file with the .factor extension. I consider the terms vocabulary and module synonyms and will use them interchangeably, though "module" may be more familiar to programmers coming from other languages. 
+`>>` represents Factors listener prompt. Usually it is the string `IN: scratchpad`. The `10 iota [ sq ] map` is the string to be entered and the text after is what the listener replies with. All other code examples are meant to be placed inside a _vocabulary_. A vocabulary is the same thing as a Factor module which just is a source file with the .factor extension. I consider the terms vocabulary and module synonyms and will use them interchangeably, though "module" may be more familiar to programmers coming from other languages. 
 
 It is the same with _word_ and function.  
 
