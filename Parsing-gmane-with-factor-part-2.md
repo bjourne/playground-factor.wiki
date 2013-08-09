@@ -1,6 +1,6 @@
 _Part 2 of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
-The [previous part](Parsing-gmane-with-factor-part-1) left us with a mail database model and some simple functionality to generate data. That was enough to demonstrate the basic model, but to make it more interesting we need to get some real data.
+The [previous part](Parsing-gmane-with-factor-part-1) left us with a mail database model and some simple functionality to generate data. That was enough to demonstrate how the database should work, but to make it more interesting we need to get some real data.
 
 ## How All Database-backed Applications Work
 
