@@ -53,7 +53,32 @@ If we leave the line breaks in, text in div tags aren't displayed correctly. But
 * If the text is inside a `<pre>` tag, preserve them.
 
 ## Recording Tag Paths
-The tag vector `parse-html` spits out isn't enough to answer the question of which tags surrounds a given tag. Since we don't know it's place in the html hierarchy, we can't know if it is inside a `<pre>` tag or not. 
+The tag vector `parse-html` spits out isn't enough to answer the question of which tags surrounds a given tag. Since we don't know it's place in the html hierarchy, we can't say if it is inside a `<pre>` tag or not. 
+
+The solution is to for each tag, record which ancestors or path it has in the tree. For example, say you have the following html:
+
+```html
+    <div>
+      <p>
+        <span>
+          hi
+        </span>
+        foo
+      </p>
+    </div>
+```
+
+Then each tag (opening, closing and text element) would have the following paths:
+
+    <div>     (empty path)
+    <p>       div
+    <span>    div->p
+    hi        div->p->span
+    </span>   div->p
+    foo       div->p
+    </p>      div
+    </div>    (empty path)
+    
 
 
 
