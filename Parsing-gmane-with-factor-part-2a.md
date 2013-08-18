@@ -47,4 +47,10 @@ Here the line break should be preserved. The output should have been:
 One
 Two
 ```
+If we leave the line breaks in, text in div tags aren't displayed correctly. But if we take them out the pre tags look bad. What we need is a way to implement these rules:
+
+* If the text is inside a `<div>` tag, remove the line breaks.
+* If the text is inside a `<pre>` tag, preserve them.
+
+
 ## Context
