@@ -38,7 +38,8 @@ Hello World!
 ```
 Let's try a third example, this time involving the [`<pre>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/pre) tag:
 ```factor
-IN: scratchpad "<pre>One\nTwo</pre>" parse-html [ text>> dup "" ? ] map concat "\n" "" replace print
+IN: scratchpad "<pre>One\nTwo</pre>" parse-html 
+IN: scratchpad [ text>> dup "" ? ] map concat "\n" "" replace print
 OneTwo
 ```
 Here the line break should be preserved. The output should have been:
@@ -46,3 +47,4 @@ Here the line break should be preserved. The output should have been:
 One
 Two
 ```
+## Context
