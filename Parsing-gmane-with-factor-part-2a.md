@@ -17,6 +17,20 @@ V{
 
 Suppose we want to use this verb to convert random html to plain text.
 ```factor
-IN: scratchpad "<div>Hello <b>World!</b></div>" parse-html [ text>> dup "" ? ] map concat .
-"Hello World!"
+IN: scratchpad "<p>Hello <b>World!</b></p>" parse-html [ text>> dup "" ? ] map concat print
+Hello World!
 ```
+Works fine so far! Let's try a more difficult example.
+```factor
+IN: scratchpad "<p>Hello \n<b>World!</b></p>" parse-html [ text>> dup "" ? ] map concat print
+Hello 
+World!
+```
+See what I did there? I added the newline character to the end of "Hello " which of course just get printed verbatim. That's not right; newline characters should not be rendered as line breaks according to the HTML specification. Can we fix the problem? Sure, just remove the `\n` character from the resulting string:
+
+```factor
+IN: scratchpad "<div>Hello \n<b>World!</b></div>" 
+IN: scratchpad parse-html [ text>> dup "" ? ] map concat "\n" "" replace print
+Hello World!
+```
+
