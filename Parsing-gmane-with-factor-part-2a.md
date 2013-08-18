@@ -58,16 +58,15 @@ The tag vector `parse-html` spits out isn't enough to answer the question of whi
 The solution is to for each tag, record which ancestors or path it has in the tree. For example, say you have the following html:
 
 ```html
-    <div>
-      <p>
-        <span>
-          hi
-        </span>
-        foo
-      </p>
-    </div>
+<div>
+  <p>
+    <span>
+      hi
+    </span>
+    foo
+  </p>
+</div>
 ```
-
 Then each tag (opening, closing and text element) would have the following paths:
 
     <div>     (empty path)
@@ -78,7 +77,13 @@ Then each tag (opening, closing and text element) would have the following paths
     foo       div->p
     </p>      div
     </div>    (empty path)
-    
 
+The needed algorithm can be implemented by a function like this:
+
+```factor
+: process-tag ( path tag -- tagpath path' )
+    ;
+```
+    
 
 
