@@ -52,5 +52,8 @@ If we leave the line breaks in, text in div tags aren't displayed correctly. But
 * If the text is inside a `<div>` tag, remove the line breaks.
 * If the text is inside a `<pre>` tag, preserve them.
 
+## Recording Tag Paths
+The tag vector `parse-html` spits out isn't enough to answer the question of which tags surrounds a given tag. Since we don't know it's place in the html hierarchy, we can't know if it is inside a `<pre>` tag or not. 
 
-## Context
+
+
