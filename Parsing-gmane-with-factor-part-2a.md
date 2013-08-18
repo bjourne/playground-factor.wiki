@@ -78,12 +78,15 @@ Then each tag (opening, closing and text element) would have the following paths
     </p>      div
     </div>    (empty path)
 
-The needed algorithm can be implemented by a function like this:
+### Reducing
+
+The needed algorithm can be implemented by a word with this signature:
 
 ```factor
 : process-tag ( path tag -- tagpath path' )
-    ;
 ```
-    
+The idea is that the word takes a tag to process and the _current_ path and outputs the tags path and the _next_ path to be used by the next tag.
 
+
+    
 
