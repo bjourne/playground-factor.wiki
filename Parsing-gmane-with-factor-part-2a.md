@@ -15,8 +15,7 @@ V{
 ```
 [`parse-html`](http://docs.factorcode.org/content/word-parse-html,html.parser.html) is a very straightforward verb that takes a html string and outputs a [vector](http://docs.factorcode.org/content/article-vectors.html) consisting of tag tuples. Each tag is either an opening tag, a text node or a closing tag.
 
-Suppose we want to use this verb to convert the html to plain text.
-
+Suppose we want to use this verb to convert random html to plain text.
 ```factor
 IN: scratchpad "<div>Hello <b>World!</b></div>" parse-html [ text>> dup "" ? ] map concat .
 "Hello World!"
