@@ -88,3 +88,7 @@ The algorithm would work by keeping track of of the current position in the html
     <p>      { "div" }            { "div" "p" }        { "div" }
     <span>   { "div" "p" }        { "div" "p" "span" } { "div" "p" }
     hi       { "div" "p" "span" } { "div" "p" "span" } { "div" "p" "span" }
+    </span>  { "div" "p" "span" } { "div" "p" }        { "div" "p" }
+    foo      { "div" "p" }        { "div" "p" }        { "div" "p" }
+    </p>     { "div" "p" }        { "div" }            { "div" }
+    </div>   { "div" }            { }                  { }
