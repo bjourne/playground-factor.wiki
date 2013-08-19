@@ -1,1 +1,1 @@
-Blah!
+_Part 2b of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
