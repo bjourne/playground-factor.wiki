@@ -109,8 +109,7 @@ CONSTANT: childless-tags { comment text dtd "br" "img" "link" }
 
 : blocktag-path ( path tag -- path' tag-path )
     [ name>> ] [ closing?>> ] [ "/" attribute? ] tri or
-    [ over ?last = [ but-last ] when dup ]
-    [ dupd suffix ] if ;
+    [ over ?last = [ but-last ] when dup ] [ dupd suffix ] if ;
 
 : tag-path ( tag -- path )
     path get swap dup name>> childless-tags member?
@@ -134,3 +133,5 @@ IN: scratchpad parse-html tags>string print
 Hello There One
 Two
 ```
+
+But HTML parsing is more convoluted than that so there are a few more wrinkles we need to add before putting it all together.
