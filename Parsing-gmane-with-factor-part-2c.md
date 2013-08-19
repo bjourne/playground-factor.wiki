@@ -1,7 +1,7 @@
 _Part 2c of the [Parsing Gmane with Factor](Parsing-gmane-with-Factor) tutorial._
 
 Here is the full module:
-```
+```factor
 USING:
     accessors
     arrays
