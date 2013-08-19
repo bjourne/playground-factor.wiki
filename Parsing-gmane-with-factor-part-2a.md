@@ -92,3 +92,26 @@ The algorithm would work by keeping track of of the current position in the html
     foo      { "div" "p" }        { "div" "p" }        { "div" "p" }
     </p>     { "div" "p" }        { "div" }            { "div" }
     </div>   { "div" }            { }                  { }
+
+The full vocabulary to accomplish this task is not very big:
+
+```factor
+USING: accessors html.parser html.parser.analyzer kernel namespaces sequences ;
+IN: gmane.html2text.tagpath
+
+SYMBOL: path
+
+CONSTANT: childless-tags { comment text dtd "br" "img" "link" }
+
+: blocktag-path ( path tag -- path' tag-path )
+    [ name>> ] [ closing?>> ] [ "/" attribute? ] tri or
+    [ over ?last = [ but-last ] when dup ]
+    [ dupd suffix ] if ;
+
+: tag-path ( tag -- path )
+    path get swap dup name>> childless-tags member?
+    [ drop ] [ blocktag-path path set ] if ;
+
+: tag-paths ( tags -- tags' )
+    { } path [ [ tag-path ] map ] with-variable ;
+```
