@@ -93,6 +93,10 @@ The algorithm would work by keeping track of of the current position in the html
     </p>     { "div" "p" }        { "div" }            { "div" }
     </div>   { "div" }            { }                  { }
 
+I'm sure you see the general pattern. An opening block tag adds to the NEW-PATH while a closing block tag removes the last item from it. Text can't have any children so those tags neither adds nor removes from it. The interesting thing about this is that to correctly determine the values of NEW-PATH and TAG-PATH requires _both_ TAG and OLD-PATH.
+
+### Implementation
+
 The full vocabulary to accomplish this task is not very big:
 
 ```factor
@@ -114,4 +118,19 @@ CONSTANT: childless-tags { comment text dtd "br" "img" "link" }
 
 : tag-paths ( tags -- tags' )
     { } path [ [ tag-path ] map ] with-variable ;
+```
+
+Using the `tag-paths` word we can construct another word that parses text inside `pre` tags correctly:
+
+```factor
+: tags>string ( tags -- string )
+    dup tag-paths [
+        "pre" swap member? [ text>> dup "" ? ] dip
+        [ "\n" " " replace ] unless
+    ] 2map concat
+
+IN: scratchpad "<div>Hello\nThere</div> <pre>One\nTwo</pre>"
+IN: scratchpad parse-html tags>string print
+Hello There One
+Two
 ```
