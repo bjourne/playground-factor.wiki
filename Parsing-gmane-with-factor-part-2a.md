@@ -83,7 +83,7 @@ Then each tag (opening, closing and text element) would have the following paths
 The needed algorithm can be implemented by a word with this signature:
 
 ```factor
-: process-tag ( path tag -- tagpath path' )
+: process-tag ( path tag -- tagpath next-path )
 ```
 The idea is that the word takes a tag to process and the _current_ path and outputs the tags path and the _next_ path to be used by the next tag.
 
