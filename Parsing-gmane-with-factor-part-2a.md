@@ -136,4 +136,4 @@ Two
 
 But HTML parsing is more convoluted than that so there are a few more wrinkles we need to add before putting it all together.
 
-Proceed to [part 2a](https://github.com/bjourne/playground-factor/wiki/Parsing-gmane-with-factor-part-2b).
+Proceed to [part 2b](https://github.com/bjourne/playground-factor/wiki/Parsing-gmane-with-factor-part-2b).
