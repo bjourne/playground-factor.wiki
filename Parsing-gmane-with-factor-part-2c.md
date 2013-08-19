@@ -67,5 +67,6 @@ CONSTANT: max-empty-line-count  1
     [ first2 line>string ] map "\n" join ;
 ```
 
+This wiki page concludes [part 2](Parsing-Gmane-with-Factor-Part-2) of the tutorial. Go to [part 3](Parsing-Gmane-with-Factor-Part-3) where the scraper module is built.
 
 
