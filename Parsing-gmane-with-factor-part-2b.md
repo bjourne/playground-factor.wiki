@@ -71,4 +71,4 @@ cqwkdj rxxv kxyvr xcckx wty xmwhp urzegule b
  > soona f l wnek jbio qeuh r kmvtofdcj
 ```
 
-Looks almost like a real plain text email, doesn't it? Now all that is left is to parse the html source into a sequence of quote level and string pairs because all the other pieces of the puzzle are in place.
+Looks almost like a real plain text email, doesn't it? Now all that is left is to parse the html source into a sequence of quote level and string pairs because all the other pieces of the puzzle are in place. Onwards to [part 2c](Parsing-gmane-with-factor-part-2c)!
