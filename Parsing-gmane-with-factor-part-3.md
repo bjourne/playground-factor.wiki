@@ -233,4 +233,4 @@ Ouch! This is not good and we definitely need to handle that error. The only que
     ] if ;
 ```
 
-In the [next part](Parsing-Gmane-with-Factor-Part-3) of the tutorial, we will write some text formatting words to make easy and tasteful display of tabular data.
+In the [next part](Parsing-Gmane-with-Factor-Part-4) of the tutorial, we will write some text formatting words to make easy and tasteful display of tabular data.
