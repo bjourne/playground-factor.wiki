@@ -98,7 +98,7 @@ IN: gmane.formatting
 : vsprintf1 ( elt format -- str )
     [ 1array ] dip vsprintf ;
 ```
-This tutorial is to short to explain in detail how this pretty dense code works. It also reaches into undocumented internal parts of Factor (the `formatting.private` import) which is to be avoided but sometimes is necessary. The best way to understand it is to experiment in the listener to get a feel for how it works:
+This tutorial is too short to explain in detail how this pretty dense code works. It also reaches into undocumented internal parts of Factor (the `formatting.private` import) which is to be avoided but sometimes is necessary. The best way to understand it is to experiment in the listener to get a feel for how it works:
 ```factor
 IN: scratchpad "subject" { t 20 } first2 [ "" "-" ? ] dip 2array "%%%s%ds\n" vsprintf printf
              subject
