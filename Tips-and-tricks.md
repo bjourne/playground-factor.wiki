@@ -12,5 +12,8 @@ Suppose you have a value that may be false. Such as a string which represents th
 This is similar to how `COALESCE` works in SQL, or the null-coalescing operator `??` works in C#:
 
 ```sql
-    select coalesce(username, 'Unknown user')
+select coalesce(username, 'Unknown user')
+```
+```c#
+var u = username ?? "Unknown user"
 ```
