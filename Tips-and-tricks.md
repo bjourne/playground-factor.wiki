@@ -1,0 +1,1 @@
+Some common Factor patterns that are good to know.
