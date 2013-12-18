@@ -17,3 +17,8 @@ select coalesce(username, 'Unknown user')
 ```c#
 var u = username ?? "Unknown user"
 ```
+Note that in Factor, unlike some other languages, an empty sequence or string is considered to be true. So to replace an empty string or sequence with a default value you would instead write:
+```factor
+: ensure-name ( name -- name' )
+    [ "Unknown user" ] when-empty ;
+```
