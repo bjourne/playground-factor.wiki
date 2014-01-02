@@ -6,7 +6,7 @@ Suppose you have a value that may be false. Such as a string which represents th
 
 ```factor
 : ensure-username ( username/f -- username' )
-    dup "Unknown user" ? ;
+    "Unknown user" or ;
 ```
 
 This is similar to how `COALESCE` works in SQL, or the null-coalescing operator `??` works in C#:
