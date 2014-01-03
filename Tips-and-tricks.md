@@ -36,16 +36,14 @@ Applying a quotation to each element of a sequence is done easily using the `map
 ```factor
 IN: scratchpad random-matrix [ [ sq ] map ] map
 {
-    { 8464 16 1681 3481 1849 6724 3844 1849 8649 484 }
-    { 7056 5329 1225 1681 4900 6241 3721 3249 9 1296 }
-    { 841 484 5776 1936 900 169 225 2304 49 4356 }
-    { 225 2304 676 7225 529 1156 7569 3136 6561 2209 }
-    { 625 2809 5041 9604 900 1156 2209 4624 64 400 }
-    { 1296 196 400 256 7744 484 9801 6561 8100 3364 }
-    { 8281 1681 5776 7744 6241 256 5776 64 1444 4761 }
-    { 5476 8649 1444 1089 484 1600 2025 5184 64 0 }
-    { 6889 9604 8464 5476 4 1849 9216 3600 1225 4900 }
-    { 5929 1 4761 1764 3481 9409 9409 3025 3364 6724 }
+    ...
+}
+```
+But a better way is to use the aptly named `matrix-map` word for the same effect:
+```factor
+IN: scratchpad random-matrix [ sq ] matrix-map
+{
+    ...
 }
 ```
 
