@@ -22,3 +22,12 @@ Note that in Factor, unlike some other languages, an empty sequence or string is
 : ensure-name ( name -- name' )
     [ "Unknown user" ] when-empty ;
 ```
+
+### Grouping a Sequence
+Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy using the `group` word:
+
+```factor
+: random-matrix ( -- matrix )
+    100 [ 100 random ] replicate 10 group ;
+
+
