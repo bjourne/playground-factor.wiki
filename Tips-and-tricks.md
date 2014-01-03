@@ -29,5 +29,6 @@ Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy usi
 ```factor
 : random-matrix ( -- matrix )
     100 [ 100 random ] replicate 10 group ;
+```
 
 
