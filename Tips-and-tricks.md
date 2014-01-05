@@ -58,3 +58,14 @@ IN: scratchpad { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe"
 ```
 The csv vocab expects all cells to be strings so we use the `present` word to stringify the possibly non-stringy cells. You should absolutely prefer to use the csv vocab rather than the seemingly equivalent `[ "," join ] map "\n" join` code because the former handles escaping and other weird special cases.
 
+### Calculating Cumulative Results
+
+The `cum-sum` word is defined in `math.statistics` but it has many interesting uses in non-mathematical contexts too. Often a complicated reduce can be refactored into a beautiful use of `cum-sum`. Say you have a salary of 15 €/h and you have been promised some specific yearly salary increases. To find out what your future salaries will be:
+
+```factor
+IN: scratchpad { 0.06 0.04 0.09 0.02 0.12 } 15 [ 1 + * ] cum-map
+{ 15.9 16.536 18.02424 18.3847248 20.59089177600001 }
+```
+
+The number in the sequence represents increases in percentages. So the first year you gain 6% the second year 4% and so on.  
+
