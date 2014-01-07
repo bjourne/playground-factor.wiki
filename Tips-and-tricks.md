@@ -96,6 +96,14 @@ IN: "foo    \u0000a0bar\u00205Fmeh" [ blank? ] split-when harvest .
 { "foo" "bar" "meh" }
 ```
 
+Factor doesn't have default function arguments which is why it is longer than the Python equivalent. You might also use the `split` word from the `pcre` vocab which offers a succinct alternative:
+
+```factor
+IN: QUALIFIED: pcre
+IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
+{ "foo" "bar" "meh" }
+```
+
 
 
 
