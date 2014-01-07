@@ -75,3 +75,13 @@ IN: "foo/bar/baz/boo" "/" split { } [ suffix ] cum-map [ "/" join make-directory
 ```
 The `make-directories` word is better to use here but you get the point.
 
+### Split a String on Whitespace
+This is an incredibly common task that might not be obvious how to do in Factor. Python has a handy `split()` method on strings that you can use:
+
+```python
+u"foo    \u00a0bar\u205Fmeh".split()
+[u'foo', u'bar', u'meh']
+```
+
+
+
