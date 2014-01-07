@@ -83,5 +83,19 @@ u"foo    \u00a0bar\u205Fmeh".split()
 [u'foo', u'bar', u'meh']
 ```
 
+Factor has a `split` word found in `splitting` that seem similar. However it requires you to specify what delimiters to split on so you might use it like this:
+
+```factor
+IN: "foo    \u0000a0bar\u00205Fmeh" " \n\t" split harvest .
+{ "foo" " bar meh" }
+```
+But to make it work properly you need to list all possible whitespace characters to split on which is a tedious job since there are so many of them in the unicode standard. It is better to use `blank?` from `unicode.categories`:
+
+```factor
+IN: "foo    \u0000a0bar\u00205Fmeh" [ blank? ] split-when harvest .
+{ "foo" "bar" "meh" }
+```
+
+
 
 
