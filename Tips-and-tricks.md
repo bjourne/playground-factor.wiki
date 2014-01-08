@@ -106,11 +106,18 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 
 ### Generate Candidates Until One Satisfies a Criteria
 This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
+
 ```factor
 USE: math.primes
 IN: [ 1000 random dup prime? ] [ drop ] until .
 983
 ```
 
+Although this is my preferred solution you could also solve the problem using the `lists.lazy` vocab. Then we can create an infinite list of numbers, filter out those that are prime and taking the first one of them:
 
+```factor
+USE: lists lists.lazy
+IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
+661
+```
 
