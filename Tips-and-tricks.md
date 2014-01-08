@@ -104,6 +104,13 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 { "foo" "bar" "meh" }
 ```
 
+### Generate Candidates Until One Satisfies a Criteria
+This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
+```factor
+USE: math.primes
+IN: [ 1000 random dup prime? ] [ drop ] until .
+983
+```
 
 
 
