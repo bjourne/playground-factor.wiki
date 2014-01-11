@@ -30,6 +30,13 @@ Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy usi
     100 [ 100 random ] replicate 10 group ;
 ```
 
+Another use for `group` is when you have a big assoc literal that is unwieldy to type out, like so:
+
+```factor
+{ { "firstname" "Olle" } { "lastname" "Knutsson" } { "shoesize" 47 } 
+{ "preferred-fruit" "pineapple" } { avg-score 1.309 } ... }
+```
+
 ### Apply a Quotation to Each Cell in a Table
 Applying a quotation to each element of a sequence is done easily using the `map` word. But what about a table or matrix? This is one way, assuming we have the `random-matrix` word defined previously:
 
