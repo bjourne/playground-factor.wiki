@@ -130,12 +130,15 @@ IN: [ 1000 random dup prime? ] [ drop ] until .
 Although this is my preferred solution you could also solve the problem using the `lists.lazy` vocab. Then we can create an infinite list of numbers, filter out those that are prime and taking the first one of them:
 
 ```factor
-USE: lists lists.lazy
+IN: USE: lists lists.lazy
 IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
 
 ### Find Files in a Directory Tree
-Probably really easy, lets figure it out.
-
+Say you want to find all .factor-files in a tree:
+```factor
+IN: USE: io.directories.hierarchy
+IN: "." directory-tree-files [ ".factor" tail? ] filter
+```
 
