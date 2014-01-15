@@ -135,6 +135,9 @@ IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
 
+### Show the File Size(s) of a File
+Hm....
+
 ### Find Files in a Directory Tree
 Say you want to find all .factor-files in a tree:
 ```factor
