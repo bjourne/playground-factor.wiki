@@ -151,6 +151,11 @@ IN: "." directory-tree-files [ ".factor" tail? ] filter
 Here is a little more involved example; listing all .factor-files in a directory tree, filter out those larger than 30kb in size and showing the result in a nice table:
 
 ```factor
+: ensure-username ( username/f -- username' )
+    "Unknown user" or ;
+```
+
+```factor
 USING: io.directories.hierarchy io.files.info
 
 : big-factor-files ( tree -- )
