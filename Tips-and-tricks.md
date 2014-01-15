@@ -154,7 +154,9 @@ Here is a little more involved example; listing all .factor-files in a directory
 USING: io.directories.hierarchy io.files.info
 
 : big-factor-files ( tree -- )
-    dup directory-tree-files [ append-path dup file-info size>> 2array ] with map 
+    dup directory-tree-files [ 
+        append-path dup file-info size>> 2array 
+    ] with map 
     [ first2 [ ".factor" tail? ] [ 30000 > ] bi* and ] filter 
     [ second neg ] sort-with simple-table. ;
 ```
