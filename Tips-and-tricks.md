@@ -135,3 +135,7 @@ IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
 
+### Find Files in a Directory Tree
+Probably really easy, lets figure it out.
+
+
