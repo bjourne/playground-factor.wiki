@@ -157,3 +157,4 @@ USING: io.directories.hierarchy io.files.info
     dup directory-tree-files [ append-path dup file-info size>> 2array ] with map 
     [ first2 [ ".factor" tail? ] [ 30000 > ] bi* and ] filter 
     [ second neg ] sort-with simple-table. ;
+```
