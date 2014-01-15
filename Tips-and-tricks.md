@@ -136,7 +136,11 @@ IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 ```
 
 ### Show the File Size(s) of a File
-Hm....
+This code shows two values, the file size in bytes and how many bytes it occupies on disk:
+```factor
+IN: USE: io.files.info
+IN: "resource:basis/io/files/info/info.factor" file-info [ size>> ] [ size-on-disk>> ] bi
+```
 
 ### Find Files in a Directory Tree
 Say you want to find all .factor-files in a tree:
