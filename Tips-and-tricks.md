@@ -156,6 +156,7 @@ Here is a little more involved example; listing all .factor-files in a directory
 ```
 
 ```factor
+USE: io.directories.hierarchy io.files.info
 : big-factor-files ( tree -- )
     dup directory-tree-files [ 
         append-path dup file-info size>> 2array 
