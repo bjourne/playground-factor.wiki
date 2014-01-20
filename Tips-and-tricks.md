@@ -66,9 +66,11 @@ IN: scratchpad random-matrix [ sq ] matrix-map .
 This is incredibly easy using the csv vocab. Perhaps you have a list of celebrities with birth dates that you want to save:
 
 ```factor
-IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } [ present ] matrix-map csv>string .
+IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } 
+IN: [ present ] matrix-map csv>string .
 "Roger Moore,1927\nTom Cruise,1962\nMarilyn Monroe,1926\n"
-IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } [ present ] matrix-map "celebs.csv" utf8 csv>file
+IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } 
+IN: [ present ] matrix-map "celebs.csv" utf8 csv>file
 ```
 The csv vocab expects all cells to be strings so we use the `present` word to stringify the possibly non-stringy cells. You should absolutely prefer to use the csv vocab rather than the seemingly equivalent `[ "," join ] map "\n" join` code because the former handles escaping and other weird special cases.
 
