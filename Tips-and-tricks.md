@@ -174,4 +174,8 @@ IN: V{ 9 9 9 } V{ 7 7 7 } [ [ dup >array ] bi@ spin [ 0 rot copy ] 2bi@ ] 2keep
 ```
 
 ### Running a process and collecting its output
-Without starting a shell:
+Say you want to get a diff from a git respository:
+
+```factor
+IN: "/path/to/git-repo" [ "git diff" utf8 [ lines ] with-process-reader ] with-directory
+```
