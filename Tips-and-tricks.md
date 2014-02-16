@@ -127,6 +127,28 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 
 ## Sequence processing
 
+### Group a sequence with header and value rows mixed
+
+This problem is common when you are processing html. Essentially, you have a sequence similar to:
+
+```factor
+{ "good numbers" 3 4 5 "bad numbers" 7 -1 "boring numbers" "fun numbers" 128 64 "other" 0 } 
+```
+
+And the data structure you want to construct is an assoc:
+
+```factor
+{
+    { "good numbers" { 3 4 5 } }
+    { "bad numbers" { 7 -1 } }
+    { "boring numbers" { } }
+    { "fun numbers" { 128 64 } }
+    { "other" { 0 } }
+}
+```
+How do you do it?
+
+
 ### Grouping a Sequence
 Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy using the `group` word:
 
