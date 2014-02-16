@@ -35,23 +35,6 @@ IN: [ present ] matrix-map "celebs.csv" utf8 csv>file
 ```
 The csv vocab expects all cells to be strings so we use the `present` word to stringify the possibly non-stringy cells. You should absolutely prefer to use the csv vocab rather than the seemingly equivalent `[ "," join ] map "\n" join` code because the former handles escaping and other weird special cases.
 
-### Calculating Cumulative Results
-
-The `cum-map` word is defined in `math.statistics` but it has many interesting uses in non-mathematical contexts too. Often a complicated reduce can be refactored into a beautiful use of `cum-map`. Say you have a salary of 15 €/h and you have been promised some specific yearly salary increases. To find out what your future salaries will be:
-
-```factor
-IN: { 0.06 0.04 0.09 0.02 0.12 } 15 [ 1 + * ] cum-map
-{ 15.9 16.536 18.02424 18.3847248 20.59089177600001 }
-```
-The number in the sequence represents increases in percentages. So the first year you gain 6% the second year 4% and so on.
-
-Another example, say you want to create the directory structure `foo/bar/baz/boo` and all directories in between. `cum-map` again!
-
-```factor
-IN: "foo/bar/baz/boo" "/" split { } [ suffix ] cum-map [ "/" join make-directory ] each
-```
-The `make-directories` word is better to use here but you get the point.
-
 ### Generate Candidates Until One Satisfies a Criteria
 This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
 
@@ -189,4 +172,21 @@ Best way I've found is this, which is not so good:
 ```factor
 IN: V{ 9 9 9 } V{ 7 7 7 } [ [ dup >array ] bi@ spin [ 0 rot copy ] 2bi@ ] 2keep
 ```
+
+### Calculating Cumulative Results
+
+The `cum-map` word is defined in `math.statistics` but it has many interesting uses in non-mathematical contexts too. Often a complicated reduce can be refactored into a beautiful use of `cum-map`. Say you have a salary of 15 €/h and you have been promised some specific yearly salary increases. To find out what your future salaries will be:
+
+```factor
+IN: { 0.06 0.04 0.09 0.02 0.12 } 15 [ 1 + * ] cum-map
+{ 15.9 16.536 18.02424 18.3847248 20.59089177600001 }
+```
+The number in the sequence represents increases in percentages. So the first year you gain 6% the second year 4% and so on.
+
+Another example, say you want to create the directory structure `foo/bar/baz/boo` and all directories in between. `cum-map` again!
+
+```factor
+IN: "foo/bar/baz/boo" "/" split { } [ suffix ] cum-map [ "/" join make-directory ] each
+```
+The `make-directories` word is better to use here but you get the point.
 
