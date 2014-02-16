@@ -22,45 +22,6 @@ Note that in Factor, unlike some other languages, an empty sequence or string is
     [ "Unknown user" ] when-empty ;
 ```
 
-### Grouping a Sequence
-Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy using the `group` word:
-
-```factor
-: random-matrix ( -- matrix )
-    100 [ 100 random ] replicate 10 group ;
-```
-
-Another use for `group` is when you have a big assoc literal that is unwieldy to type out, like so:
-
-```factor
-{ { "firstname" "Olle" } { "lastname" "Knutsson" } { "shoesize" 47 } 
-{ "preferred-fruit" "pineapple" } { avg-score 1.309 } ... }
-```
-And so on. It gets fairly syntax-heavy. A clearer way is this:
-
-```factor
-{ "firstname" "Olle" "lastname" "Knutsson" "shoesize" 47 
-"preferred-fruit" "pineapple" "avg-score" 1.309 ... } 2 group
-```
-
-
-### Apply a Quotation to Each Cell in a Table
-Applying a quotation to each element of a sequence is done easily using the `map` word. But what about a table or matrix? This is one way, assuming we have the `random-matrix` word defined previously:
-
-```factor
-IN: scratchpad random-matrix [ [ sq ] map ] map .
-{
-    ...
-}
-```
-But a better way is to use the aptly named `matrix-map` word for the same effect:
-```factor
-IN: scratchpad random-matrix [ sq ] matrix-map .
-{
-    ...
-}
-```
-
 ### Save a Two Dimensional Data Structure as a CSV
 
 This is incredibly easy using the csv vocab. Perhaps you have a list of celebrities with birth dates that you want to save:
@@ -186,5 +147,46 @@ Factor doesn't have default function arguments which is why it is longer than th
 IN: QUALIFIED: pcre
 IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 { "foo" "bar" "meh" }
+```
+
+## Sequence processing
+
+### Grouping a Sequence
+Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy using the `group` word:
+
+```factor
+: random-matrix ( -- matrix )
+    100 [ 100 random ] replicate 10 group ;
+```
+
+Another use for `group` is when you have a big assoc literal that is unwieldy to type out, like so:
+
+```factor
+{ { "firstname" "Olle" } { "lastname" "Knutsson" } { "shoesize" 47 } 
+{ "preferred-fruit" "pineapple" } { avg-score 1.309 } ... }
+```
+And so on. It gets fairly syntax-heavy. A clearer way is this:
+
+```factor
+{ "firstname" "Olle" "lastname" "Knutsson" "shoesize" 47 
+"preferred-fruit" "pineapple" "avg-score" 1.309 ... } 2 group
+```
+
+
+### Apply a Quotation to Each Cell in a Table
+Applying a quotation to each element of a sequence is done easily using the `map` word. But what about a table or matrix? This is one way, assuming we have the `random-matrix` word defined previously:
+
+```factor
+IN: scratchpad random-matrix [ [ sq ] map ] map .
+{
+    ...
+}
+```
+But a better way is to use the aptly named `matrix-map` word for the same effect:
+```factor
+IN: scratchpad random-matrix [ sq ] matrix-map .
+{
+    ...
+}
 ```
 
