@@ -160,7 +160,9 @@ How do you do it? One way is with reduce:
 Another way is using `each` and mutation operations.
 ```factor
 f "key" [ 
-    H{ } [ '[ dup string? [ "key" set ] [ "key" get _ push-at ] if  ] each ] keep 
+    H{ } [ 
+        '[ dup string? [ "key" set ] [ "key" get _ push-at ] if  ] each 
+    ] keep 
 ] with-variable
 ```
 
