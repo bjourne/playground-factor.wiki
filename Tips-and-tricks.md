@@ -147,8 +147,15 @@ And the data structure you want to construct is an assoc:
     { "other" { 0 } }
 }
 ```
-How do you do it?
+How do you do it? One way is with reduce:
 
+```factor
+{ } [ 
+    dup string? 
+    [ { } 2array suffix ] 
+    [ [ unclip-last first2 ] dip suffix 2array suffix ] if 
+] reduce
+```
 
 ### Grouping a Sequence
 Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy using the `group` word:
