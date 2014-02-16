@@ -157,6 +157,13 @@ How do you do it? One way is with reduce:
 ] reduce
 ```
 
+Another way is using `each` and mutation operations.
+```factor
+f "key" [ 
+    H{ } [ '[ dup string? [ "key" set ] [ "key" get _ push-at ] if  ] each ] keep 
+] with-variable
+```
+
 ### Grouping a Sequence
 Say you want to reshape a list of 100 numbers into a 10x10 matrix. It's easy using the `group` word:
 
