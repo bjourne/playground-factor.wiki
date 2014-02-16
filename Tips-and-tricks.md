@@ -69,13 +69,6 @@ IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
 
-### Swapping the contents of two vectors
-Best way I've found is this, which is not so good:
-
-```factor
-IN: V{ 9 9 9 } V{ 7 7 7 } [ [ dup >array ] bi@ spin [ 0 rot copy ] 2bi@ ] 2keep
-```
-
 ## Filesystem
 
 ### Show the File Size(s) of a File
@@ -188,5 +181,12 @@ IN: scratchpad random-matrix [ sq ] matrix-map .
 {
     ...
 }
+```
+
+### Swapping the contents of two vectors
+Best way I've found is this, which is not so good:
+
+```factor
+IN: V{ 9 9 9 } V{ 7 7 7 } [ [ dup >array ] bi@ spin [ 0 rot copy ] 2bi@ ] 2keep
 ```
 
