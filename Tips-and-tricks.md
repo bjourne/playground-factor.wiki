@@ -132,7 +132,8 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 This problem is common when you are processing html. Essentially, you have a sequence similar to:
 
 ```factor
-{ "good numbers" 3 4 5 "bad numbers" 7 -1 "boring numbers" "fun numbers" 128 64 "other" 0 } 
+{ "good numbers" 3 4 5 "bad numbers" 7 -1 
+"boring numbers" "fun numbers" 128 64 "other" 0 } 
 ```
 
 And the data structure you want to construct is an assoc:
