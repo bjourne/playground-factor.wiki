@@ -1,9 +1,5 @@
 Some common Factor patterns that are good to know.
 
-# Big header
-
-## Smaller header
-
 ### Fallback for Missing Value
 Suppose you have a value that may be false. Such as a string which represents the username or is false if no user has logged in. Then you can coerce the value to a string like this:
 
@@ -95,35 +91,6 @@ IN: "foo/bar/baz/boo" "/" split { } [ suffix ] cum-map [ "/" join make-directory
 ```
 The `make-directories` word is better to use here but you get the point.
 
-### Split a String on Whitespace
-This is an incredibly common task that might not be obvious how to do in Factor. Python has a handy `split()` method on strings that you can use:
-
-```python
-u"foo    \u00a0bar\u205Fmeh".split()
-[u'foo', u'bar', u'meh']
-```
-
-Factor has a `split` word found in `splitting` that seem similar. However it requires you to specify what delimiters to split on so you might use it like this:
-
-```factor
-IN: "foo    \u0000a0bar\u00205Fmeh" " \n\t" split harvest .
-{ "foo" " bar meh" }
-```
-But to make it work properly you need to list all possible whitespace characters to split on which is a tedious job since there are so many of them in the unicode standard. It is better to use `blank?` from `unicode.categories`:
-
-```factor
-IN: "foo    \u0000a0bar\u00205Fmeh" [ blank? ] split-when harvest .
-{ "foo" "bar" "meh" }
-```
-
-Factor doesn't have default function arguments which is why it is longer than the Python equivalent. You might also use the `split` word from the `pcre` vocab which offers a succinct alternative:
-
-```factor
-IN: QUALIFIED: pcre
-IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
-{ "foo" "bar" "meh" }
-```
-
 ### Generate Candidates Until One Satisfies a Criteria
 This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
 
@@ -140,6 +107,15 @@ IN: USE: lists lists.lazy
 IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
+
+### Swapping the contents of two vectors
+Best way I've found is this, which is not so good:
+
+```factor
+IN: V{ 9 9 9 } V{ 7 7 7 } [ [ dup >array ] bi@ spin [ 0 rot copy ] 2bi@ ] 2keep
+```
+
+## Filesystem
 
 ### Show the File Size(s) of a File
 This code shows two values, the file size in bytes and how many bytes it occupies on disk:
@@ -172,12 +148,7 @@ USING: io.directories.hierarchy io.files.info ;
     [ second neg ] sort-with simple-table. ;
 ```
 
-### Swapping the contents of two vectors
-Best way I've found is this, which is not so good:
-
-```factor
-IN: V{ 9 9 9 } V{ 7 7 7 } [ [ dup >array ] bi@ spin [ 0 rot copy ] 2bi@ ] 2keep
-```
+## Process management
 
 ### Running a process and collecting its output
 Say you want to get a diff from a git respository:
@@ -185,3 +156,35 @@ Say you want to get a diff from a git respository:
 ```factor
 IN: "/path/to/git-repo" [ "git diff" utf8 [ lines ] with-process-reader ] with-directory
 ```
+
+## String handling
+
+### Split a String on Whitespace
+This is an incredibly common task that might not be obvious how to do in Factor. Python has a handy `split()` method on strings that you can use:
+
+```python
+u"foo    \u00a0bar\u205Fmeh".split()
+[u'foo', u'bar', u'meh']
+```
+
+Factor has a `split` word found in `splitting` that seem similar. However it requires you to specify what delimiters to split on so you might use it like this:
+
+```factor
+IN: "foo    \u0000a0bar\u00205Fmeh" " \n\t" split harvest .
+{ "foo" " bar meh" }
+```
+But to make it work properly you need to list all possible whitespace characters to split on which is a tedious job since there are so many of them in the unicode standard. It is better to use `blank?` from `unicode.categories`:
+
+```factor
+IN: "foo    \u0000a0bar\u00205Fmeh" [ blank? ] split-when harvest .
+{ "foo" "bar" "meh" }
+```
+
+Factor doesn't have default function arguments which is why it is longer than the Python equivalent. You might also use the `split` word from the `pcre` vocab which offers a succinct alternative:
+
+```factor
+IN: QUALIFIED: pcre
+IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
+{ "foo" "bar" "meh" }
+```
+
