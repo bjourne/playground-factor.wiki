@@ -1,5 +1,6 @@
 Some common Factor patterns that are good to know.
 
+## Tricks and Non-obvious Patterns
 ### Fallback for Missing Value
 Suppose you have a value that may be false. Such as a string which represents the username or is false if no user has logged in. Then you can coerce the value to a string like this:
 
@@ -22,19 +23,7 @@ Note that in Factor, unlike some other languages, an empty sequence or string is
     [ "Unknown user" ] when-empty ;
 ```
 
-### Save a Two Dimensional Data Structure as a CSV
-
-This is incredibly easy using the csv vocab. Perhaps you have a list of celebrities with birth dates that you want to save:
-
-```factor
-IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } 
-IN: [ present ] matrix-map csv>string .
-"Roger Moore,1927\nTom Cruise,1962\nMarilyn Monroe,1926\n"
-IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } 
-IN: [ present ] matrix-map "celebs.csv" utf8 csv>file
-```
-The csv vocab expects all cells to be strings so we use the `present` word to stringify the possibly non-stringy cells. You should absolutely prefer to use the csv vocab rather than the seemingly equivalent `[ "," join ] map "\n" join` code because the former handles escaping and other weird special cases.
-
+## Common Algorithms
 ### Generate Candidates Until One Satisfies a Criteria
 This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
 
@@ -51,6 +40,22 @@ IN: USE: lists lists.lazy
 IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
+
+
+## CSV
+### Save a Two Dimensional Data Structure as a CSV
+
+This is incredibly easy using the csv vocab. Perhaps you have a list of celebrities with birth dates that you want to save:
+
+```factor
+IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } 
+IN: [ present ] matrix-map csv>string .
+"Roger Moore,1927\nTom Cruise,1962\nMarilyn Monroe,1926\n"
+IN: { { "Roger Moore" 1927 } { "Tom Cruise" 1962 } { "Marilyn Monroe" 1926 } } 
+IN: [ present ] matrix-map "celebs.csv" utf8 csv>file
+```
+The csv vocab expects all cells to be strings so we use the `present` word to stringify the possibly non-stringy cells. You should absolutely prefer to use the csv vocab rather than the seemingly equivalent `[ "," join ] map "\n" join` code because the former handles escaping and other weird special cases.
+
 
 ## Filesystem
 
