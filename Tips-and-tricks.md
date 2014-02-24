@@ -41,6 +41,14 @@ IN: 1 [ drop 1000 random ] lfrom-by [ prime? ] lfilter car .
 661
 ```
 
+### Cloning a Nested Data Structure
+The `clone` word only operates on the instance given to it so it is not enough if you want to perform a deep copy of a large object. But it is easy to write a word that recursively clones all parts of a nested tuple:
+
+```factor
+: deepclone ( tuple -- tuple' )
+    tuple>array [ dup tuple? [ deepclone ] [ clone ] if ] map >tuple ;
+```
+That's not good enough. It needs to be extended to work with other mutable types like vectors and hash tables.
 
 ## CSV
 ### Save a Two Dimensional Data Structure as a CSV
