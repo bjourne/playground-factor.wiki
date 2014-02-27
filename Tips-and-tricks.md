@@ -23,6 +23,18 @@ Note that in Factor, unlike some other languages, an empty sequence or string is
     [ "Unknown user" ] when-empty ;
 ```
 
+### Getting the Last N Elements of a Sequence Safely
+Use `tail*` to get the last elements of a list:
+```factor
+IN: scratchpad 10 iota 3 tail* .
+{ 7 8 9 }
+```
+If the sequence could be smaller than the number of elements to extract, use `short`:
+```factor
+IN: scratchpad 10 iota 50 short tail* .
+{ 0 1 2 3 4 5 6 7 8 9 }
+```
+
 ## Common Algorithms
 ### Generate Candidates Until One Satisfies a Criteria
 This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
