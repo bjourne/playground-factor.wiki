@@ -262,13 +262,18 @@ This is how you run 10 cooperative threads in parallel:
 ```factor
 : greeting ( n -- )
     self id>> "greeting %d from %d...\n" printf flush ;
-
+: delay ( -- )
+    1 seconds sleep ;
 : greeter ( -- )
-    10 iota [
-        greeting
-        1 seconds sleep
-    ] each ;
+    10 iota [ greeting delay ] each ;
 
 IN: 10 [ [ greeter ] "printer" spawn drop ] times 20 seconds sleep 
 ```
+If you are using Windows, you might try this little experiment. Replace the `delay` word with:
+```factor
+: delay ( -- )
+    1000 0 SleepEx drop ;
+```
+Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
+
 
