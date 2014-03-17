@@ -254,3 +254,21 @@ IN: "foo/bar/baz/boo" "/" split { } [ suffix ] cum-map [ "/" join make-directory
 ```
 The `make-directories` word is better to use here but you get the point.
 
+## Threads
+
+### Greeter Threads
+This is how you run 10 cooperative threads in parallel:
+
+```factor
+: greeting ( n -- )
+    self id>> "greeting %d from %d...\n" printf flush ;
+
+: greeter ( -- )
+    10 iota [
+        greeting
+        1 seconds sleep
+    ] each ;
+
+IN: 10 [ [ greeter ] "printer" spawn drop ] times 20 seconds sleep 
+```
+
