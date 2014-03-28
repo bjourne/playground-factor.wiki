@@ -307,3 +307,4 @@ IN: socket-examples
     ] tri ;
 ```
 
+### Resolving Host Names
