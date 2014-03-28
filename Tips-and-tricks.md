@@ -277,11 +277,33 @@ If you are using Windows, you might try this little experiment. Replace the `del
 Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
 
 ## Socket Programming
+Factor of course has high-level words for working with the Internet. But it also exposes the operating systems raw socket api, untouched. 
 
 ### A Simple HTTP Client Using the Low-level Socket API
 
+Note the use of the `EXCLUDE:` word. `send` is defined both in `io.sockets` and `windows.winsock`.
+
 ```factor
-AF_INET SOCK_STREAM IPPROTO_TCP socket
-dup T{ inet f "www.google.com" 80 } resolve-host first make-sockaddr/size connect 0 assert=
+USING: byte-arrays io.sockets.private kernel windows.winsock sequences ;
+EXCLUDE: io.sockets => send ;
+IN: socket-examples
+
+: do-http ( host -- arr )
+    ! Step 1. Resolve the host.
+    80 <inet> resolve-host first
+    ! Step 2. Create a socket.
+    AF_INET SOCK_STREAM IPPROTO_TCP socket
+    ! Step 3. Connect to the host.
+    [
+        swap make-sockaddr/size connect 0 assert=
+    ]
+    ! Step 4. Send a GET request
+    [
+        "GET / HTTP/1.1\r\n\r\n" dup length [ 0 send ] keep assert=
+    ]
+    ! Step 5. Recv data into a byte buffer.
+    [
+        100 dup <byte-array> swap [ 0 recv ] 2keep swapd assert=
+    ] tri ;
 ```
 
