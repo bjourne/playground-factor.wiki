@@ -276,4 +276,11 @@ If you are using Windows, you might try this little experiment. Replace the `del
 ```
 Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
 
+## Socket Programming
+
+### A Simple HTTP Client Using the Low-level Socket API
+
+```factor
+AF_INET SOCK_STREAM IPPROTO_TCP socket 
+```
 
