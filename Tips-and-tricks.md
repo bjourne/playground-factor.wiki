@@ -281,12 +281,14 @@ Factor of course has high-level words for working with the Internet. But it also
 
 ### A Simple HTTP Client Using the Low-level Socket API
 
-Note the use of the `EXCLUDE:` word. `send` is defined both in `io.sockets` and `windows.winsock`.
+Note the use of the `EXCLUDE:` word. `send` is defined both in `io.sockets` and `windows.winsock` or `unix.ffi`.
 
 ```factor
-USING: byte-arrays io.sockets.private kernel windows.winsock sequences ;
+USING: byte-arrays io.sockets.private kernel sequences system vocabs.parser ;
 EXCLUDE: io.sockets => send ;
 IN: socket-examples
+
+<< os windows? [ "windows.winsock" ] [ "unix.ffi" ] if use-vocab >>
 
 : do-http ( host -- arr )
     ! Step 1. Resolve the host.
