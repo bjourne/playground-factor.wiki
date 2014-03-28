@@ -281,6 +281,7 @@ Note how the program now behaves differently. The reason is cooperative multitas
 ### A Simple HTTP Client Using the Low-level Socket API
 
 ```factor
-AF_INET SOCK_STREAM IPPROTO_TCP socket 
+AF_INET SOCK_STREAM IPPROTO_TCP socket
+dup T{ inet f "www.google.com" 80 } resolve-host first make-sockaddr/size connect 0 assert=
 ```
 
