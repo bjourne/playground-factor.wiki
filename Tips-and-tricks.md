@@ -317,9 +317,11 @@ IN: scratchpad "www.factorcode.org" resolve-v1
 "166.78.160.216"
 ```
 
-Here is how `getaddrinfo` is used. Note: the code leaks memory because I'm lazy.
+Here is how `getaddrinfo` is used. 
 
 ```factor
+DESTRUCTOR: freeaddrinfo
+
 : addrinfo-hints ( -- hints )
     addrinfo <struct>
         IPPROTO_TCP >>protocol
@@ -327,11 +329,18 @@ Here is how `getaddrinfo` is used. Note: the code leaks memory because I'm lazy.
         SOCK_STREAM >>socktype ;
 
 : resolve-v1 ( host -- stuff )
-    ! Run getaddrinfo and collect its output.
-    f addrinfo-hints { void* } [ getaddrinfo 0 assert= ] with-out-parameters
-    addrinfo memory>struct
-    ! Follow the sockaddr_in* at addr>> and convert the result.
-    addr>> sockaddr-in memory>struct addr>> inet_ntoa ;
+    ! host plus three more arguments to getaddrinfo. Note that the
+    ! last argument is an output argument to be filled in by the
+    ! function.
+    f addrinfo-hints { void* } [
+        ! Run getaddrinfo and attach a destructor to the allocated
+        ! addrinfo.
+        [ getaddrinfo 0 assert= ] with-out-parameters &freeaddrinfo
+        ! "Cast" it to an addrinfo and follow the path. Kind of like
+        ! ptr->ai_addr->sin_addr in C.
+        addrinfo memory>struct addr>> sockaddr-in memory>struct addr>>
+        inet_ntoa
+    ] with-destructors ;
 IN: scratchpad "www.factorcode.org" resolve-v1 .
 "166.78.160.216"
 ```
