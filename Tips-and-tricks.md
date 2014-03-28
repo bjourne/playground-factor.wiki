@@ -308,3 +308,31 @@ IN: socket-examples
 ```
 
 ### Resolving Host Names
+There are two functions in the socket api:s which you can use for hostname resolving; `getaddrinfo` and `gethostbyname`. The latter has several disadvantages and should not be used in production code. But never-the-less here is how you use it:
+
+```factor
+: resolve-v2 ( host -- stuff )
+    gethostbyname addr-list>> void* deref 0 alien-unsigned-4 inet_ntoa ;
+IN: scratchpad "www.factorcode.org" resolve-v1
+"166.78.160.216"
+```
+
+Here is how `getaddrinfo` is used. Note: the code leaks memory because I'm lazy.
+
+```factor
+: addrinfo-hints ( -- hints )
+    addrinfo <struct>
+        IPPROTO_TCP >>protocol
+        AF_UNSPEC >>family
+        SOCK_STREAM >>socktype ;
+
+: resolve-v1 ( host -- stuff )
+    ! Run getaddrinfo and collect its output.
+    f addrinfo-hints { void* } [ getaddrinfo 0 assert= ] with-out-parameters
+    addrinfo memory>struct
+    ! Follow the sockaddr_in* at addr>> and convert the result.
+    addr>> sockaddr-in memory>struct addr>> inet_ntoa ;
+IN: scratchpad "www.factorcode.org" resolve-v1 .
+"166.78.160.216"
+```
+
