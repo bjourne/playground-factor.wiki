@@ -256,6 +256,29 @@ The `make-directories` word is better to use here but you get the point.
 
 ## Threads
 
+### Using Timeouts
+
+You may wish to do something for a certain amount of time or limit the amount of time you're waiting for something. The `with-timeout*` combinator in `io.timeouts` let you express that in a very decoupled way:
+```factor
+TUPLE: timed-obj a b cancelled ;
+
+M: timed-obj cancel-operation
+    t >>cancelled drop "operation cancelled" print flush ;
+
+: do-action ( obj -- )
+    "doing stuff" print flush yield
+    dup cancelled>> [ drop ] [ do-action ] if ;
+
+IN: scratchpad "a" "b" f timed-obj boa 1 seconds [ do-action ] with-timeout*
+doing stuff
+...
+doing stuff
+operation cancelled
+IN: scratchpad
+```
+
+
+
 ### Greeter Threads
 This is how you run 10 cooperative threads in parallel:
 
