@@ -377,11 +377,9 @@ USING: accessors fry io.encodings.utf8 io.files kernel ui ui.gadgets.editors
 ui.gadgets.scrollers ;
 IN: examples.ui.editor
 
-: my-editor ( -- editor )
-    <multiline-editor> { 300 400 } >>pref-dim 20 >>min-rows 20 >>min-cols ;
-
 : show-file ( file -- )
-    dup utf8 file-contents my-editor [ set-editor-string ] keep <scroller>
+    <multiline-editor> { 300 400 } >>pref-dim
+    over utf8 file-contents over set-editor-string
     swap '[ _ _ open-window ] with-ui ;
 
 IN: scratchpad "/tmp/path.txt" show-file
