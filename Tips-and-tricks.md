@@ -369,4 +369,20 @@ DESTRUCTOR: freeaddrinfo
 IN: scratchpad "www.factorcode.org" resolve-v1 .
 "166.78.160.216"
 ```
+## UI
 
+### Text File Viewer
+```factor
+USING: accessors fry io.encodings.utf8 io.files kernel ui ui.gadgets.editors
+ui.gadgets.scrollers ;
+IN: examples.ui.editor
+
+: my-editor ( -- editor )
+    <multiline-editor> { 300 400 } >>pref-dim 20 >>min-rows 20 >>min-cols ;
+
+: show-file ( file -- )
+    dup utf8 file-contents my-editor [ set-editor-string ] keep <scroller>
+    swap '[ _ _ open-window ] with-ui ;
+
+IN: scratchpad "/tmp/path.txt" show-file
+```
