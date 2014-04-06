@@ -110,6 +110,9 @@ USING: io.directories.hierarchy io.files.info ;
     [ second neg ] sort-with simple-table. ;
 ```
 
+### Tailing a file
+Running `tail -f /var/log/logfile.1` is common for system administration tasks. Here is how you create a tail utility in Factor:
+
 ## Process management
 
 ### Running a process and collecting its output
