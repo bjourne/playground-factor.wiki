@@ -413,8 +413,8 @@ IN: scratchpad "/tmp/path.txt" show-file
 ### Tailing a File Into an Editor
 This example builds on a previous one and demonstrates how to get `tail -f` output of a file into an editor gadget.
 ```factor
-USING: accessors continuations documents formatting fry io io.encodings.utf8 io.files
-io.monitors io.streams.string kernel sequences strings threads ui
+USING: accessors continuations documents formatting fry io io.encodings.utf8
+io. io.monitors io.streams.string kernel sequences strings threads ui
 ui.gadgets.editors ui.gadgets.scrollers ;
 IN: examples.ui.tail-editor
 
