@@ -113,6 +113,28 @@ USING: io.directories.hierarchy io.files.info ;
 ### Tailing a file
 Running `tail -f /var/log/logfile.1` is common for system administration tasks. Here is how you create a tail utility in Factor:
 
+```factor
+USING: accessors io io.encodings.utf8 io.files io.monitors kernel namespaces ;
+IN: examples.files.tail
+
+: emit-changes ( monitor -- )
+    dup next-change drop
+    input-stream get output-stream get stream-copy* flush
+    emit-changes ;
+
+: seek-input-end ( -- )
+    0 seek-end input-stream get stream>> stream-seek ;
+
+: tail-file ( fname -- )
+    [
+        dup f <monitor> swap utf8 [
+            seek-input-end emit-changes
+        ] with-file-reader
+    ] with-monitors ;
+```
+
+It will probably only work on Unixes and not Windows.
+
 ## Process management
 
 ### Running a process and collecting its output
