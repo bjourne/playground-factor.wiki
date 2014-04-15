@@ -1,4 +1,4 @@
-Let's see if I can figure it out.
+Let's see if I can figure it out. Factor needs to bootstrap when it is building itself. Because so much of Factor is written in Factor it requires a fairly complicated bootstrap process. 
 
 Tell Factor you want to bootstrap with the given image and with Factor sources at the given path:
 
