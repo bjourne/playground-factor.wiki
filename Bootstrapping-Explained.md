@@ -50,4 +50,25 @@ Here the components we want included in the image is declared. In `load-componen
     Building with POPCNT support
     Compiling........
 
-When the compiler component is loaded, the above messages are printed.
+When the compiler component is loaded, the above messages are printed. Each component is loaded by running it's matching bootstrap vocab. For example, to see how `help` is loaded, look at the `basis/bootstrap/help/help.factor` file:
+
+```factor
+USING: help help.topics help.syntax help.crossref
+help.definitions io io.files kernel namespaces sequences
+parser vocabs vocabs.loader vocabs.loader.private accessors assocs ;
+IN: bootstrap.help
+
+: load-help ( -- )
+    "help.lint" require
+    "help.vocabs" require
+
+    t load-help? set-global
+
+    [ dup lookup-vocab [ drop ] [ no-vocab ] if ] require-hook [
+        dictionary get values
+        [ docs-loaded?>> not ] filter
+        [ load-docs ] each
+    ] with-variable ;
+
+load-help
+```
