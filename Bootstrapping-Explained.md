@@ -34,3 +34,7 @@ Factor has loaded and `factor_vm::start_factor` passes execution on to the image
         ] if
     ] %
 ```
+
+Almost all it does is to figure out where the `basis/bootstrap/stage2.factor` file is and run it. That's what's causing the first loading message:
+
+    Loading resource:basis/bootstrap/stage2.factor
