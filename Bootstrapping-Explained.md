@@ -45,4 +45,9 @@ The quotation at the bottom of that file loads all the vocabs that will be part 
 "math compiler threads help io tools ui ui.tools unicode handbook" "include" set-global
 "" "exclude" set-global
 ```
-Here the features we want included in the image is declared. In `load-components` each of the features will be loaded which will cause vocabs that it depends on to be loaded too.
+Here the components we want included in the image is declared. In `load-components` each of the components will be loaded which will cause vocabs that it depends on to be loaded too.
+
+    Building with POPCNT support
+    Compiling........
+
+When the compiler component is loaded, the above messages are printed.
