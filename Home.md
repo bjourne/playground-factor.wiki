@@ -1,4 +1,5 @@
-* [Parsing gmane with factor](wiki/Parsing-gmane-with-factor)
+* [Bootstrapping Explained](wiki/bootstrapping-explained)
+* [Parsing Gmane with Factor](wiki/Parsing-gmane-with-factor)
 * [Tips & Tricks](wiki/tips-and-tricks)
 
 
