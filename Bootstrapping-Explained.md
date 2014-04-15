@@ -15,4 +15,22 @@ Runs `factor_vm::prepare_boot_image`
     Loading resource:basis/fry/fry.factor
     ... and so on ...
 
-Factor has loaded and `factor_vm::start_factor` passes execution on to the image's `OBJ_STARTUP_QUOT` quotation.
+Factor has loaded and `factor_vm::start_factor` passes execution on to the image's `OBJ_STARTUP_QUOT` quotation. `core/bootstrap/stage1.factor` is the file being run to create the startup quotation used in the boot image. The part that looks like this is what will be run during the bootstrap process:
+
+```factor
+    [
+        f parser-quiet? set-global
+
+        init-resource-path
+
+        "resource:basis/bootstrap/stage2.factor"
+        dup exists? [
+            run-file
+        ] [
+            "Cannot find " write write "." print
+            "Please move " write image write " into the same directory as the Factor sources," print
+            "and try again." print
+            1 (exit)
+        ] if
+    ] %
+```
