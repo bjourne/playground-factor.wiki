@@ -41,7 +41,7 @@ Almost all it does is to figure out where the `basis/bootstrap/stage2.factor` fi
 
 The quotation at the bottom of that file loads all the vocabs that will be part of the resulting image.
 
-```
+```factor
 "math compiler threads help io tools ui ui.tools unicode handbook" "include" set-global
 "" "exclude" set-global
 ```
