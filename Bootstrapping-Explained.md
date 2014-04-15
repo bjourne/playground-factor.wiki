@@ -15,4 +15,4 @@ Runs `factor_vm::prepare_boot_image`
     Loading resource:basis/fry/fry.factor
     ... and so on ...
 
-Factor has loaded and the image's `OBJ_STARTUP_QUOT` quotation is running.
+Factor has loaded and `factor_vm::start_factor` passes execution on to the image's `OBJ_STARTUP_QUOT` quotation.
