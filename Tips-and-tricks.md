@@ -484,3 +484,23 @@ IN: scratchpad \ hyp disassemble
 00007f46fba0e6bd: 0000            add [rax], al
 00007f46fba0e6bf: 00              invalid
 ```
+Compared to what assembler is generated with the optimizing compiler turned off:
+```factor
+IN: scratchpad disable-optimizer
+IN: scratchpad : hyp ( x y -- z ) [ sq ] bi@ + sqrt ;
+IN: scratchpad disassemble
+00007f46fba0d8b0: 89054a47ecfe          mov [rip-0x113b8b6], eax
+00007f46fba0d8b6: 4883ec18              sub rsp, 0x18
+00007f46fba0d8ba: 48b8944b670b477f0000  mov rax, 0x7f470b674b94
+00007f46fba0d8c4: 4983c608              add r14, 0x8
+00007f46fba0d8c8: 498906                mov [r14], rax
+00007f46fba0d8cb: e8105428ff            call 0x7f46fac92ce0 (bi@)
+00007f46fba0d8d0: e86b542aff            call 0x7f46facb2d40 (+)
+00007f46fba0d8d5: 89052547ecfe          mov [rip-0x113b8db], eax
+00007f46fba0d8db: 4883c418              add rsp, 0x18
+00007f46fba0d8df: 488d1d05000000        lea rbx, [rip+0x5]
+00007f46fba0d8e6: e9e5e008ff            jmp 0x7f46faa9b9d0 ([ \ sqrt ~array~ 0 ~array~ inline-cache-miss-tail ])
+00007f46fba0d8eb: 0000                  add [rax], al
+00007f46fba0d8ed: 0000                  add [rax], al
+00007f46fba0d8ef: 00                    invalid
+```
