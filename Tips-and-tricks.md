@@ -448,3 +448,39 @@ IN: examples.ui.tail-editor
 
 IN: scratchpad "/path/to/log.1" tail-file-in-window
 ```
+
+## Introspection
+
+### See the Generated Assembler Code
+Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
+
+```factor
+IN: scratchpad : hyp ( x y -- z ) [ sq ] bi@ + sqrt ;
+IN: scratchpad \ hyp disassemble
+00007f46fba0e660: 89059a39ecfe    mov [rip-0x113c666], eax
+00007f46fba0e666: 4883ec08        sub rsp, 0x8
+00007f46fba0e66a: 4983c708        add r15, 0x8
+00007f46fba0e66e: 498b0e          mov rcx, [r14]
+00007f46fba0e671: 498b5ef8        mov rbx, [r14-0x8]
+00007f46fba0e675: 49891e          mov [r14], rbx
+00007f46fba0e678: 49890f          mov [r15], rcx
+00007f46fba0e67b: e820bb31ff      call 0x7f46fad2a1a0 (*)
+00007f46fba0e680: 4983ef08        sub r15, 0x8
+00007f46fba0e684: 4983c610        add r14, 0x10
+00007f46fba0e688: 498b4f08        mov rcx, [r15+0x8]
+00007f46fba0e68c: 49890e          mov [r14], rcx
+00007f46fba0e68f: 49894ef8        mov [r14-0x8], rcx
+00007f46fba0e693: e808bb31ff      call 0x7f46fad2a1a0 (*)
+00007f46fba0e698: e8a3462aff      call 0x7f46facb2d40 (+)
+00007f46fba0e69d: 89055d39ecfe    mov [rip-0x113c6a3], eax
+00007f46fba0e6a3: 4883c408        add rsp, 0x8
+00007f46fba0e6a7: 488d1d05000000  lea rbx, [rip+0x5]
+00007f46fba0e6ae: e91dd308ff      jmp 0x7f46faa9b9d0 ([ \ sqrt ~array~ 0 ~array~ inline-cache-miss-tail ])
+00007f46fba0e6b3: 0000            add [rax], al
+00007f46fba0e6b5: 0000            add [rax], al
+00007f46fba0e6b7: 0000            add [rax], al
+00007f46fba0e6b9: 0000            add [rax], al
+00007f46fba0e6bb: 0000            add [rax], al
+00007f46fba0e6bd: 0000            add [rax], al
+00007f46fba0e6bf: 00              invalid
+```
