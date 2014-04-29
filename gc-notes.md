@@ -27,6 +27,12 @@ It's one of the two main memory heaps in the Factor VM. The size of the heap is 
 
 Each code heap has a _segment_ which I think is like a raw memory area.
 
+### Where are the mallocs?
+
+It's in the `segment::segment` constructor. Each platform has its own memory allocation routine. On Windows, it wraps a call to `VirtualAlloc` and on Unix to `mmap`.
+
+See files `vm/os-unix.cpp` and `vm/os-windows.cpp`.
+
 
 
 ## Links
