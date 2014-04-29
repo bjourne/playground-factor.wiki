@@ -4,12 +4,16 @@ Has three object repositories:
  * Aging Space
  * Tenured Space
 
-# FAQ (or not)
+## FAQ (or not)
 
-## How does Factor perform a full garbage collection cycle?
+### How does Factor perform a full garbage collection cycle?
 
 A full collection is performed by the `factor_vm::collect_full` method. First `factor_vm::collect_mark_impl` runs the mark phase.
 
-# Links
+### How does Factors garbage collectors mark phase work?
+
+The method `factor_vm::collect_mark_impl` implements the mark phase. The member `mark_stack` is a `std::vector<cell>` containing references to marked or live objects.
+
+## Links
 
  * http://useless-factor.blogspot.se/2008/02/quick-intro-to-garbage-collection.html
