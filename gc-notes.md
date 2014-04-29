@@ -16,6 +16,10 @@ The method `factor_vm::collect_mark_impl` implements the mark phase. The member 
 
 The vm has two memory heaps, one called the data heap and the other the code heap. `clear_mark_bits` is invoked on the code heap which delegates the work out to its `free_list_allocator`. 
 
+### What does the free list allocator do?
+Something with free lists.
+
+
 ## Links
 
  * http://useless-factor.blogspot.se/2008/02/quick-intro-to-garbage-collection.html
