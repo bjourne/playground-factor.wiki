@@ -14,6 +14,8 @@ A full collection is performed by the `factor_vm::collect_full` method. First `f
 
 The method `factor_vm::collect_mark_impl` implements the mark phase. The member `mark_stack` is a `std::vector<cell>` containing references to marked or live objects.
 
+The vm has two memory heaps, one called the data heap and the other the code heap. `clear_mark_bits` is invoked on the code heap which delegates the work out to its `free_list_allocator`. 
+
 ## Links
 
  * http://useless-factor.blogspot.se/2008/02/quick-intro-to-garbage-collection.html
