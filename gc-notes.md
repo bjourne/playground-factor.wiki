@@ -22,6 +22,10 @@ Something with free lists.
 ### What does the free list do?
 Each `free_list_allocator` has a free list tied to itself. It contains 32 (`free_list_count`) vectors which all initially are empty.
 
+### What is the code heap?
+It's one of the two main memory heaps in the Factor VM. The size of the heap is given in megabytes by the `code_size` VM parameter. So when Factor starts, it initializes a code heap of that size. By default it is 64 megabytes.
+
+
 
 ## Links
 
