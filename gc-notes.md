@@ -71,7 +71,12 @@ Should always be <code>start + size</code>, shouldn't it?
 </dl>
 
 ### About Free Lists
-Free Lists contains 32 (`free_list_count`) vectors which all initially are empty.
+
+Free Lists contains 32 (`free_list_count`) vectors which all empty when the object is instantiated. Then one `free_heap_block` is created which encompasses the whole segment the free list works on. The heap block is placed in the `large_blocks` set because it is so big.
+
+#### What is a free heap block?`
+
+
 
 
 
