@@ -61,9 +61,18 @@ The state is a `mark_bits` instance. It probably flags blocks as either live or 
 <dl>
 <dt>size</dt>
 <dd>
-Size in bytes of the free list allocator. 
+Size in bytes of the allocator. 
+</dd>
+<dt>start</dt>
+<dd>
+Address to the first writable byte of the segment this allocator manages.
+</dd>
+<dt>end</dt>
+<dd>
+Should always be `start + size`, shouldn't it?
 </dd>
 </dl>
+
 
 ## Links
 
