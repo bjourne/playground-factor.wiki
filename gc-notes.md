@@ -63,6 +63,10 @@ A full collection is performed by the `factor_vm::collect_full` method. First `f
 
 #### Why does running it take so long?
 
+Emptying the mark stack is quite slow.
+
+#### Why is emptying the mark stack so slow then?
+
 ### About Free Lists Allocators
 Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself. 
 
