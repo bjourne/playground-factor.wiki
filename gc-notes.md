@@ -6,6 +6,10 @@ Has three object repositories:
 
 ## FAQ (or not)
 
+### What is a slot visitor?
+
+An object whose main task is to visit entities in Factor. An example of an entity is the `true_object`.
+
 ### What is a cell?
 
 A cell is a `uintptr_t`, an int the same size as a machine pointer.
