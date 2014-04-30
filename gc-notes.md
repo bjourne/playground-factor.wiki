@@ -54,8 +54,6 @@ The state is a `mark_bits` instance. It probably flags blocks as either live or 
 
 #### What is the meaning of the free list allocators attributes?
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
 | col 3 is      | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
