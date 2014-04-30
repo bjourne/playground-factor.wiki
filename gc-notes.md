@@ -6,6 +6,8 @@ Has three object repositories:
 
 ## FAQ (or not)
 
+### What is a cell?
+
 
 ### How does Factors garbage collectors mark phase work?
 
@@ -51,7 +53,7 @@ A full collection is performed by the `factor_vm::collect_full` method. First `f
 Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself. 
 
 #### What does the state for a free list allocator handle?
-The state is a `mark_bits` instance. It probably flags blocks as either live or garbage.
+The state is a `mark_bits` instance. It probably flags blocks as either live or garbage. Its *size* and *start* attributes has the same interpretation and value as the one in the `free_list_allocator` that owns it.
 
 #### What is the meaning of the free list allocators attributes?
 
