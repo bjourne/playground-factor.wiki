@@ -23,6 +23,10 @@ Each code heap has a _segment_ which I think is like a raw memory area.
 
 A _segment_ is a pool of memory in which different kinds of Factor objects live. Both the code heap and the data heap has their own segments. The initial size of the code heap is 64 megabytes and the size of the data heap is calculated in some way.
 
+Each segment is protected by a lower and upper guard page. So the first writable byte in a segment is at address:
+
+    seg->start + getpagesize() + seh_area_size
+
 #### Where are segments allocated?
 
 It's in the `segment::segment` constructor. Each platform has its own memory allocation routine. On Windows, it wraps a call to `VirtualAlloc` and on Unix to `mmap`.
