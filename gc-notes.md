@@ -69,7 +69,7 @@ Address to the first writable byte of the segment this allocator manages.
 </dd>
 <dt>end</dt>
 <dd>
-Should always be `start + size`, shouldn't it?
+Should always be <code>start + size</code>, shouldn't it?
 </dd>
 </dl>
 
