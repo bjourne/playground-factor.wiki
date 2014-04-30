@@ -47,6 +47,8 @@ A full garbage collection cycle is different from other types of gc operations i
 
 A full collection is performed by the `factor_vm::collect_full` method. First `factor_vm::collect_mark_impl` runs the mark phase.
 
+#### Why does running it take so long?
+
 
 
 ## Links
