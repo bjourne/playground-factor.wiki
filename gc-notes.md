@@ -8,6 +8,8 @@ Has three object repositories:
 
 ### What is a cell?
 
+A cell is a `uintptr_t`, an int the same size as a machine pointer.
+
 
 ### How does Factors garbage collectors mark phase work?
 
