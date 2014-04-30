@@ -47,11 +47,8 @@ A full collection is performed by the `factor_vm::collect_full` method. First `f
 
 #### Why does running it take so long?
 
-### About Free Lists
-Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`.
-
-#### What does the free list do?
-Each `free_list_allocator` has a free list tied to itself. It contains 32 (`free_list_count`) vectors which all initially are empty.
+### About Free Lists Allocators
+Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself. 
 
 #### What does the state for a free list allocator handle?
 The state is a `mark_bits` instance. It probably flags blocks as either live or garbage.
@@ -72,6 +69,11 @@ Address to the first writable byte of the segment this allocator manages.
 Should always be <code>start + size</code>, shouldn't it?
 </dd>
 </dl>
+
+### About Free Lists
+Free Lists contains 32 (`free_list_count`) vectors which all initially are empty.
+
+
 
 
 ## Links
