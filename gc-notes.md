@@ -6,9 +6,6 @@ Has three object repositories:
 
 ## FAQ (or not)
 
-### How does Factor perform a full garbage collection cycle?
-
-A full collection is performed by the `factor_vm::collect_full` method. First `factor_vm::collect_mark_impl` runs the mark phase.
 
 ### How does Factors garbage collectors mark phase work?
 
@@ -28,7 +25,7 @@ It's one of the two main memory heaps in the Factor VM. The size of the heap is 
 Each code heap has a _segment_ which I think is like a raw memory area.
 
 
-### What is a segment?
+### About Segments
 
 A _segment_ is a pool of memory in which different kinds of Factor objects live. Both the code heap and the data heap has their own segments. The initial size of the code heap is 64 megabytes and the size of the data heap is calculated in some way.
 
@@ -42,6 +39,13 @@ See files `vm/os-unix.cpp` and `vm/os-windows.cpp`.
 
 Yes they can, and do grow when the heaps that manages them grows. Seems to be a very expensive operation in which a new segment is allocated and then all live objects in the old segment is copied over.
 
+### About Full Garbage Collection
+
+A full garbage collection cycle is different from other types of gc operations in that it will collect all garbage possible and also defragment the heaps (I think).
+
+#### How does Factor perform a full garbage collection cycle?
+
+A full collection is performed by the `factor_vm::collect_full` method. First `factor_vm::collect_mark_impl` runs the mark phase.
 
 
 
