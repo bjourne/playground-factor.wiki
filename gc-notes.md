@@ -16,7 +16,12 @@ A cell is a `uintptr_t`, an int the same size as a machine pointer.
 
 ### What is a root?
 
+They appear to not be recursive...b
+
 #### What are bignum roots?
+
+#### What are data roots?
+`data_roots` is a vector containing data root ranges. A data root range appears to just be a memory area in a segment which represents an object array. An object array is made up of a fixed number of handles. The fixup is run on each handle which I think is supposed to mutate it somehow.
 
 ### How does Factors garbage collectors mark phase work?
 
