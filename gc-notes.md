@@ -40,7 +40,7 @@ See files `vm/os-unix.cpp` and `vm/os-windows.cpp`.
 
 ### Can segments grow? How?
 
-
+Yes they can, and do grow when the heaps that manages them grows. Seems to be a very expensive operation in which a new segment is allocated and then all live objects in the old segment is copied over.
 
 
 ## Links
