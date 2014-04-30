@@ -15,7 +15,7 @@ A cell is a `uintptr_t`, an int the same size as a machine pointer.
 
 The method `factor_vm::collect_mark_impl` implements the mark phase. The member `mark_stack` is a `std::vector<cell>` containing references to marked or live objects.
 
-The vm has two memory heaps, one called the data heap and the other the code heap. `clear_mark_bits` is invoked on the code heap which delegates the work out to its `free_list_allocator`. 
+The vm has two memory heaps, one called the data heap and the other the code heap. `clear_mark_bits` is invoked on the code heap which delegates the work out to its `free_list_allocator`. With all the mark bits cleared both in the code heap and tenured space, no object is seen as alive.
 
 ### What is the code heap?
 It's one of the two main memory heaps in the Factor VM. The size of the heap is given in megabytes by the `code_size` VM parameter. So when Factor starts, it initializes a code heap of that size. By default it is 64 megabytes.
