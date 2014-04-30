@@ -27,11 +27,19 @@ It's one of the two main memory heaps in the Factor VM. The size of the heap is 
 
 Each code heap has a _segment_ which I think is like a raw memory area.
 
-### Where are the mallocs?
+
+### What is a segment?
+
+A _segment_ is a pool of memory in which different kinds of Factor objects live. Both the code heap and the data heap has their own segments. The initial size of the code heap is 64 megabytes and the size of the data heap is calculated in some way.
+
+#### Where are segments allocated?
 
 It's in the `segment::segment` constructor. Each platform has its own memory allocation routine. On Windows, it wraps a call to `VirtualAlloc` and on Unix to `mmap`.
 
 See files `vm/os-unix.cpp` and `vm/os-windows.cpp`.
+
+#### Can segments grow? How?
+
 
 
 
