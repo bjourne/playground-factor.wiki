@@ -14,6 +14,9 @@ An object whose main task is to visit entities in Factor. An example of an entit
 
 A cell is a `uintptr_t`, an int the same size as a machine pointer.
 
+### What is a root?
+
+#### What are bignum roots?
 
 ### How does Factors garbage collectors mark phase work?
 
