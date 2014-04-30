@@ -52,6 +52,8 @@ Each `free_list_allocator` has a free list tied to itself. It contains 32 (`free
 #### What does the state for a free list allocator handle?
 The state is a `mark_bits` instance. It probably flags blocks as either live or garbage.
 
+#### What is the meaning of the free list allocators attributes?
+
 
 ## Links
 
