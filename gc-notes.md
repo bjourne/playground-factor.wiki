@@ -50,7 +50,7 @@ Something with free lists.
 Each `free_list_allocator` has a free list tied to itself. It contains 32 (`free_list_count`) vectors which all initially are empty.
 
 #### What does the state for a free list allocator handle?
-
+The state is a `mark_bits` instance. It probably flags blocks as either live or garbage.
 
 
 ## Links
