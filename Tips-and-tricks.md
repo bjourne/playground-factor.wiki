@@ -283,6 +283,30 @@ The `make-directories` word is better to use here but you get the point.
 
 `map` is a high-level word in Factor. Here is how you can "go under the hood" and construct your own variant. In this example each element of an integer array is squared.
 
+```factor
+: square-array ( arr len i -- )
+    2dup = [ 3drop ] [
+        ! arr len i
+        swapd 2dup 2dup
+        ! len arr i arr i arr i
+        slot dup fixnum*
+        ! len arr i arr i elt^2
+        -rot
+        ! len arr i elt arr i
+        set-slot
+        ! len arr i
+        swapd 1 fixnum+
+        ! arr len i+1
+        square-array
+    ] if ;
+
+    IN: scratchpad 100 7 <array> dup dup length 2 + 2 square-array
+    --- Data stack:
+    { 49 49 49 49 49 49 49 49 49 49 49 49 49 49 ~86 more~ }
+```
+The obscene amount of stack shuffling is because the word only uses Factor primitives. Also note that the index run from 2 to 102 because the zeroth and first slot of an array is reserved.
+
+
 ## Threads
 
 ### Using Timeouts
