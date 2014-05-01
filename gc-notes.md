@@ -6,6 +6,8 @@ Has three object repositories:
 
 ## FAQ (or not)
 
+### What is a write barrier?
+
 ### What is a slot visitor?
 
 An object whose main task is to visit entities in Factor. An example of an entity is the `true_object`.
