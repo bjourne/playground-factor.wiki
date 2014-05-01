@@ -300,9 +300,9 @@ The `make-directories` word is better to use here but you get the point.
         square-array
     ] if ;
 
-    IN: scratchpad 100 7 <array> dup dup length 2 + 2 square-array
-    --- Data stack:
-    { 49 49 49 49 49 49 49 49 49 49 49 49 49 49 ~86 more~ }
+IN: scratchpad 100 7 <array> dup dup length 2 + 2 square-array
+--- Data stack:
+{ 49 49 49 49 49 49 49 49 49 49 49 49 49 49 ~86 more~ }
 ```
 The obscene amount of stack shuffling is because the word only uses Factor primitives. Also note that the index run from 2 to 102 because the zeroth and first slot of an array is reserved.
 
