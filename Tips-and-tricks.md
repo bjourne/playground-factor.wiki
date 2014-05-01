@@ -279,6 +279,10 @@ IN: "foo/bar/baz/boo" "/" split { } [ suffix ] cum-map [ "/" join make-directory
 ```
 The `make-directories` word is better to use here but you get the point.
 
+### Building Your Own Map
+
+`map` is a high-level word in Factor. Here is how you can "go under the hood" and construct your own variant. In this example each element of an integer array is squared.
+
 ## Threads
 
 ### Using Timeouts
