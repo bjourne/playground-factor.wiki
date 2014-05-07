@@ -141,7 +141,8 @@ It will probably only work on Unixes and not Windows.
 Generate all dates since January 1st of the current year:
 
 ```factor
-IN: today 1 >>month 1 >>day [ dup today <=> +lt+ = ] [ [ 1 days time+ ] keep ] produce nip 
+IN: today 1 >>month 1 >>day 
+[ dup today <=> +lt+ = ] [ [ 1 days time+ ] keep ] produce nip 
 ```
 
 ## Process management
