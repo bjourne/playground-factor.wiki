@@ -135,6 +135,15 @@ IN: examples.files.tail
 
 It will probably only work on Unixes and not Windows.
 
+## Calendar
+
+### Generating Time Series
+Generate all dates since January 1st of the current year:
+
+```factor
+IN: today 1 >>month 1 >>day [ dup today <=> +lt+ = ] [ [ 1 days time+ ] keep ] produce nip 
+```
+
 ## Process management
 
 ### Running a process and collecting its output
