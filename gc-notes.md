@@ -1,7 +1,3 @@
-
-"~/pubwork/playground-factor/examples/bugs/bug1021/bug1021.factor" run-file
-small-ex
-
 Has three object repositories:
 
  * Nursery
