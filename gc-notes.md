@@ -1,3 +1,7 @@
+
+"~/pubwork/playground-factor/examples/bugs/bug1021/bug1021.factor" run-file
+small-ex
+
 Has three object repositories:
 
  * Nursery
@@ -39,6 +43,14 @@ It's one of the two main memory heaps in the Factor VM. The size of the heap is 
 Each code heap has a _segment_ which I think is like a raw memory area.
 
 
+### What is an active context?
+
+It encapsulates all state for an execution thread. Each active context has its own data, retain and call stacks.
+
+### What is a card deck?
+
+
+
 ### About Segments
 
 A _segment_ is a pool of memory in which different kinds of Factor objects live. Both the code heap and the data heap has their own segments. The initial size of the code heap is 64 megabytes and the size of the data heap is calculated in some way.
@@ -57,6 +69,27 @@ See files `vm/os-unix.cpp` and `vm/os-windows.cpp`.
 
 Yes they can, and do grow when the heaps that manages them grows. Seems to be a very expensive operation in which a new segment is allocated and then all live objects in the old segment is copied over.
 
+### About the Nursery Collector
+
+The nursery is where all objects are allocated. It is the memory space that is most frequently garbage collected by Factor because young objects tend to not survive for very long.
+
+#### What objects are traced?
+
+Root reachable objects, context reachable objects..
+
+#### How are nursery objects promoted to aging space?
+
+Objects in the nursery that survives one garbage collection cycle are automatically promoted to aging space.
+
+All global data structures are visited recursively. First the root objects and all objects that they point to and so on. Then all active contexts in the vm and their different types of stacks and the object pointers on them.
+
+For each visited object, the algorithm checks if it exists in the nursery. If so, the object is "promoted" to aging space. What that means is that a full copy of the object is allocated in aging space and the header cell is set to indicate the memory location the object has been "forwarded" to.
+
+What happens with all objects in tenured and aging space that now has dangling pointers to nursery objects?
+
+#### When is address forwarding resolved?
+
+
 ### About Full Garbage Collection
 
 A full garbage collection cycle is different from other types of gc operations in that it will collect all garbage possible and also defragment the heaps (I think).
@@ -72,7 +105,7 @@ Emptying the mark stack is quite slow.
 #### Why is emptying the mark stack so slow then?
 
 ### About Free Lists Allocators
-Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself. 
+Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself.
 
 #### What does the state for a free list allocator handle?
 The state is a `mark_bits` instance. It probably flags blocks as either live or garbage. Its *size* and *start* attributes has the same interpretation and value as the one in the `free_list_allocator` that owns it.
@@ -82,7 +115,7 @@ The state is a `mark_bits` instance. It probably flags blocks as either live or 
 <dl>
 <dt>size</dt>
 <dd>
-Size in bytes of the allocator. 
+Size in bytes of the allocator.
 </dd>
 <dt>start</dt>
 <dd>
