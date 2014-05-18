@@ -571,3 +571,11 @@ IN: scratchpad disassemble
 00007f46fba0d8ed: 0000                  add [rax], al
 00007f46fba0d8ef: 00                    invalid
 ```
+
+### See the Call Flow Graph
+Factor even lets you access the cfg it generates for a word. Here it is using the `hyp` word defined in the previous section:
+```factor
+USE: compiler.cfg.debugger compiler.cfg.graphviz ;
+IN: scratchpad \ hyp test-regs first cfgviz "/tmp/hyp" "png" "dot" graphviz
+```
+The graph will be rendered to `/tmp/hyp.png`. You need to have Graphviz installed.
