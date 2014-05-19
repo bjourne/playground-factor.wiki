@@ -1,4 +1,4 @@
-Sequence processing [Tips and tricks](Tips and tricks):
+Sequence processing [Tips and tricks](Tips-and-tricks):
 
 ### Printing a tree
 It's very common to want to print a tree with indentations showing its hierarchy:
