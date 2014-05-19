@@ -1,3 +1,5 @@
+Sequence processing [Tips & Tricks](Tips & Tricks):
+
 ### Printing a tree
 It's very common to want to print a tree with indentations showing its hierarchy:
 ```factor
