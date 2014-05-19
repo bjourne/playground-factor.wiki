@@ -16,7 +16,7 @@ GENERIC: node-children ( node -- nodes )
         [ _ node-print ] [ node-children _ 2 + tree-printer ] bi
     ] each ;
 
-M: object node-children drop { } ;
+M: object node-children drop f ;
 M: sequence node-children ;
 
 IN: scratchpad { 0 1 { 2 3 } { 7 { 8 } } } 0 tree-printer
@@ -39,6 +39,30 @@ IN: scratchpad [ [ sq ] map ] build-tree 0 tree-printer
 ... omitted ...
 ```
 Factor's open classes are very powerful!
+
+
+### Filtering a tree
+Continuing on from the previous example, one can also implement a polymorphic word for filtering a tree. 
+
+```factor
+GENERIC# set-node-children 1 ( node nodes -- node' )
+
+: tree-filter ( nodes quot: ( ... elt -- ... ? ) -- nodes' )
+    [ '[ dup node-children _ tree-filter set-node-children ] map ]
+    [ filter ] bi ; inline recursive
+
+M: object set-node-children ( node nodes -- node' )
+    drop ;
+M: sequence set-node-children ( node nodes -- node' )
+    nip ;
+```
+`tree-filter` works on a tree just like `filter` does on a `sequence`:
+
+```factor
+IN: scratchpad { 1 { 2 3 4 { 2 0 0 } } 3 } [ 2 = not ] tree-filter .
+{ 1 { 3 4 { 0 0 } } 3 }
+```
+Other interesting functions to implement could be `tree-map`, `tree-find` and `tree-length`.
 
 
 ### Group a sequence with header and value rows mixed
