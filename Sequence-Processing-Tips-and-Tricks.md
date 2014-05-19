@@ -40,6 +40,28 @@ IN: scratchpad [ [ sq ] map ] build-tree 0 tree-printer
 ```
 Factor's open classes are very powerful!
 
+#1 ## Printing a tree with walking factored out
+Sometimes it might be necessary to factor out the traversal from the processing. Here is the last example with a node printing quotation given as a parameter instead of hard-coded:
+```factor
+SYMBOL: visited-nodes
+
+: (tree-walker) ( quot: ( .. node depth -- ... ) depth node -- )
+    dup visited-nodes get member? [ 3drop ] [
+        dup visited-nodes [ swap suffix ] change
+        [ rot swapd call( node depth -- ) ]
+        [ [ 1 + ] dip node-children [ (tree-walker) ] with with each ] 3bi
+    ] if ;
+
+: tree-walker ( node quot: ( .. node depth -- ... ) -- )
+    { } visited-nodes [ 0 rot (tree-walker) ] with-variable ;
+
+: node-print ( node depth -- )
+    2 * CHAR: \s <string> write short. ;
+
+: tree-printer ( node -- )
+    [ node-print ] tree-walker ;
+```
+This code also contains a "guard cache" so that the same node is not visited more than once. It's a useful feature when dealing with trees that can contain cycles.
 
 ### Filtering a tree
 Continuing on from the previous example, one can also implement a polymorphic word for filtering a tree. 
