@@ -1,3 +1,34 @@
+### Printing a tree
+It's very common to want to print a tree with indentations showing its hierarchy:
+```factor
+USING: fry io kernel math prettyprint sequences strings ;
+IN: examples.trees
+
+GENERIC: node-children ( node -- nodes )
+
+: node-print ( node indent -- )
+    CHAR: \s <string> write short. ;
+
+: tree-printer ( nodes indent -- )
+    dup '[
+        [ _ node-print ] [ node-children _ 2 + tree-printer ] bi
+    ] each ;
+
+M: object node-children drop { } ;
+M: sequence node-children ;
+
+IN: scratchpad { 0 1 { 2 3 } { 7 { 8 } } } 0 tree-printer
+0
+1
+{ 2 3 }
+  2
+  3
+{ 7 ~array~ }
+  7
+  { 8 }
+    8
+```
+
 ### Group a sequence with header and value rows mixed
 
 This problem is common when you are processing html. Essentially, you have a sequence similar to:
