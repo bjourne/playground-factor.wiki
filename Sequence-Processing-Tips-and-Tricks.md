@@ -28,6 +28,16 @@ IN: scratchpad { 0 1 { 2 3 } { 7 { 8 } } } 0 tree-printer
   { 8 }
     8
 ```
+The great thing here is that since `node-children` is generic, you can add your own methods to it to print any kind of tree you want. For example, the SSA tree Factor's compiler generates:
+```factor
+M: #recursive node-children child>> ;
+M: #if node-children children>> ;
+
+IN: scratchpad [ [ sq ] map ] build-tree 0 tree-printer
+... omitted ...
+```
+Factor's open classes are very powerful!
+
 
 ### Group a sequence with header and value rows mixed
 
