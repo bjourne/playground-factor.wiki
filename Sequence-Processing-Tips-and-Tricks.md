@@ -40,7 +40,7 @@ IN: scratchpad [ [ sq ] map ] build-tree 0 tree-printer
 ```
 Factor's open classes are very powerful!
 
-#1 ## Printing a tree with walking factored out
+### Printing a tree with walking factored out
 Sometimes it might be necessary to factor out the traversal from the processing. Here is the last example with a node printing quotation given as a parameter instead of hard-coded:
 ```factor
 SYMBOL: visited-nodes
