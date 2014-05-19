@@ -1,6 +1,6 @@
 Some common Factor patterns that are good to know.
 
-(Sequence Processing)[Sequence Processing]
+[Sequence Processing](Sequence Processing)
 
 ## Tricks and Non-obvious Patterns
 ### Fallback for Missing Value
