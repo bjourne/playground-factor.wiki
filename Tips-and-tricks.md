@@ -1,7 +1,3 @@
-Some common Factor patterns that are good to know.
-
-[Sequence Processing Tips and Tricks](Sequence Processing Tips and Tricks)
-
 ## Tricks and Non-obvious Patterns
 ### Fallback for Missing Value
 Suppose you have a value that may be false. Such as a string which represents the username or is false if no user has logged in. Then you can coerce the value to a string like this:
@@ -218,7 +214,7 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 
 ## Sequence processing
 
-**See [Sequence Processing Tips and Tricks](Sequence Processing Tips and Tricks)**
+*See [Sequence Processing Tips and Tricks](Sequence Processing Tips and Tricks)*
 
 ## Threads
 
