@@ -83,3 +83,23 @@ QUALIFIED: compiler
 : upload-code ( word cfg -- )
     2array 1array t t modify-code-heap ;
 ```
+Suppose you have this `foo` word:
+```factor
+: foo ( -- )
+    "Hello, world!" print ;
+```
+Then you can use the following code to change the message `print` will output:
+```factor
+: hack-word ( word -- )
+    [ 
+        word>ssa dup [ 
+            { [ #push? ] [ literal>> "Hello, world!" = ] } 1&& 
+        ] find nip "Goodbye, world!" >>literal drop 
+    ] 
+    [ ssa>cfg emit-code ] 
+    [ swap upload-code ] tri ;
+
+IN: scratchpad \ foo hack-word
+IN: scratchpad foo
+Goodbye, world!
+```
