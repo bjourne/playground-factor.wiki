@@ -1,3 +1,5 @@
+Introspection [Tips and tricks](Tips-and-tricks):
+
 ### See the Generated Assembler Code
 Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
 
