@@ -61,3 +61,6 @@ USE: compiler.cfg.debugger compiler.cfg.graphviz ;
 IN: scratchpad \ hyp test-regs first cfgviz "/tmp/hyp" "png" "dot" graphviz
 ```
 The graph will be rendered to `/tmp/hyp.png`. You need to have Graphviz installed.
+
+### Hack the SSA
+It's not so useful perhaps (or maybe you can make a [Jester](http://jester.sourceforge.net/) clone using it!), but it's easy to modify the SSA for a word.
