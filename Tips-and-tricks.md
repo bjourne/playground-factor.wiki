@@ -388,6 +388,8 @@ IN: scratchpad "/path/to/log.1" tail-file-in-window
 
 ## Introspection
 
+See [Introspection Tips and Tricks](Introspection Tips and Tricks)
+
 ### See the Generated Assembler Code
 Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
 
