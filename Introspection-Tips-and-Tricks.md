@@ -63,4 +63,23 @@ IN: scratchpad \ hyp test-regs first cfgviz "/tmp/hyp" "png" "dot" graphviz
 The graph will be rendered to `/tmp/hyp.png`. You need to have Graphviz installed.
 
 ### Hack the SSA
-It's not so useful perhaps (or maybe you can make a [Jester](http://jester.sourceforge.net/) clone using it!), but it's easy to modify the SSA for a word.
+It's not so useful perhaps (or maybe you can make a [Jester](http://jester.sourceforge.net/) clone using it!), but it's easy to modify the SSA for a word. First define some helper words:
+
+```factor
+USING: compiler.cfg.finalization compiler.codegen compiler.cfg.optimizer compiler.tree ;
+QUALIFIED: compiler
+
+: word>ssa ( word -- ssa )
+    [ compiler:start ]
+    [ compiler:frontend ] bi ;
+
+: ssa>cfg ( ssa word -- cfg )
+    build-cfg [ [ optimize-cfg finalize-cfg ] with-cfg ] map
+    first ;
+
+: emit-code ( cfg -- out )
+    [ generate ] with-cfg ;
+
+: upload-code ( word cfg -- )
+    2array 1array t t modify-code-heap ;
+```
