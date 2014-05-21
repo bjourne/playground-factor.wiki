@@ -1,4 +1,13 @@
 ## Tricks and Non-obvious Patterns
+
+### Check the type of a tuple
+Very simple:
+```factor
+USE: compression.zlib
+IN: scratchpad T{ compressed } class-of .
+compressed
+```
+
 ### Fallback for Missing Value
 Suppose you have a value that may be false. Such as a string which represents the username or is false if no user has logged in. Then you can coerce the value to a string like this:
 
@@ -389,4 +398,3 @@ IN: scratchpad "/path/to/log.1" tail-file-in-window
 ## Introspection
 
 *See [Introspection Tips and Tricks](Introspection Tips and Tricks)*
-
