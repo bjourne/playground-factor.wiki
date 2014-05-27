@@ -27,6 +27,10 @@ They appear to not be recursive...b
 #### What are data roots?
 `data_roots` is a vector containing data root ranges. A data root range appears to just be a memory area in a segment which represents an object array. An object array is made up of a fixed number of handles. The fixup is run on each handle which I think is supposed to mutate it somehow.
 
+#### Why are array elements added to the data roots?
+
+
+
 ### How does Factors garbage collectors mark phase work?
 
 The method `factor_vm::collect_mark_impl` implements the mark phase. The member `mark_stack` is a `std::vector<cell>` containing references to marked or live objects.
