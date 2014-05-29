@@ -22,12 +22,14 @@ A cell is a `uintptr_t`, an int the same size as a machine pointer.
 
 They appear to not be recursive...b
 
-#### What are bignum roots?
-
 #### What are data roots?
 `data_roots` is a vector in `factor_vm` which contains pointers to "saved" objects. Suppose a c++ method pops an object from the data stack. Then there might not be any references to it and it may be eligible for garbage collection which may be triggered when the `allot` function is called. That would be really bad so c++ code needs to ensure that free pointers are referenced from `data_roots` which saves them from collection.
 
 #### Why are array elements added to the data roots?
+
+#### What are bignum roots?
+
+They seem to be redundant when you already have data roots.
 
 
 
