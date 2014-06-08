@@ -26,6 +26,7 @@ They appear to not be recursive...b
 `data_roots` is a vector in `factor_vm` which contains pointers to "saved" objects. Suppose a c++ method pops an object from the data stack. Then there might not be any references to it and it may be eligible for garbage collection which may be triggered when the `allot` function is called. That would be really bad so c++ code needs to ensure that free pointers are referenced from `data_roots` which saves them from collection.
 
 #### Why are array elements added to the data roots?
+Vector elements are added to `data_roots` in `factor_vm::std_vector_to_array`. They are added because the elements may point to live Factor objects and in the next step Factor makes an allocation which might cause a garbage collection. 
 
 #### What are bignum roots?
 
