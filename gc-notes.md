@@ -33,7 +33,7 @@ They seem to be redundant when you already have data roots.
 
 #### What are code roots?
 
-Shouldn't they be just as redundant as the `bignum_roots`?
+Shouldn't they be just as redundant as the `bignum_roots`? They serve some purpose in `factor_vm::inline_cache_miss` but maybe a "normal" data_root could be used instead.
 
 
 
