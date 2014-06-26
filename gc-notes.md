@@ -6,6 +6,8 @@ Has three object repositories:
 
 ## FAQ (or not)
 
+### What is an inline cache miss?
+
 ### What is an active context?
 
 ### What is a write barrier?
