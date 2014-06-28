@@ -12,7 +12,7 @@ Has three object repositories:
 
 ### What is a write barrier?
 
-"the write barrier must be called any time we are potentially storing a pointer from an older generation to a younger one"
+It's some kind of system for recording pointers from older generations, such as aging, to younger ones, such as nursery. 
 
 ### What is a slot visitor?
 
