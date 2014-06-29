@@ -8,6 +8,8 @@ Has three object repositories:
 
 ### Where are the cards stored?
 
+The cards are stored in the `cards` member of the `data_heap` struct which is an array of `card`. A `card` is just an `uint8_t`.
+
 ### What is an inline cache miss?
 
 ### What is an active context?
