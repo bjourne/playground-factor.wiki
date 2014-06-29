@@ -12,7 +12,7 @@ The cards are stored in the `cards` member of the `data_heap` struct which is an
 
 ### And what is the purpose of decks?
 
-Conceptually, a deck should be a stack of cards...
+Conceptually, a deck should be a stack of cards. There are about 768 decks.
 
 ### What is an inline cache miss?
 
