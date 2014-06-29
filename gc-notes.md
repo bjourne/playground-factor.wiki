@@ -8,7 +8,7 @@ Has three object repositories:
 
 ### Where are the cards stored?
 
-The cards are stored in the `cards` member of the `data_heap` struct which is an array of `card`. A `card` is just an `uint8_t`.
+The cards are stored in the `cards` member of the `data_heap` struct which is an array of `card`. A `card` is just an `uint8_t`. There are several hundred thousands cards in the array and each card should be seen as an eight bit long  bitfield.
 
 ### What is an inline cache miss?
 
