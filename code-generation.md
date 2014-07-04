@@ -47,8 +47,11 @@ that field is called `here`.
 ```asm
 add rbx, 0x30
 cmp rbx, [rcx+0x10]
-jle 0x7f627b5e8780 (sk_value + 0xd0)
+jle 0x7f627b5e8780 {skip-minor-gc}
 ```
+
+(Actually, the disassembly doesn't show jump labels like I've added
+above, but I'm adding them here for clarity.)
 
 Now it gets interesting. The first instruction just adds 48 to rbx,
 the second compares that sum to the third field of the
@@ -62,3 +65,53 @@ if (vm->nursery.here + 0x30 <= vm->nursery.end) {
     ...
 }
 ```
+
+The assembly code continues with the branch taken if the condition is
+*not* true:
+
+```asm
+mov rcx, [r13]
+```
+
+The first field of the VM is the `context` which is now pointed to by
+rcx. It's like a stash where you save stuff.
+
+```asm
+lea rbx, [rsp-0x8]
+```
+
+Not sure about this, I think it loads the return address of the
+current procedure.
+
+```asm
+mov [rcx], rbx
+mov [rcx+0x10], r14
+mov [rcx+0x18], r15
+```
+
+r14 points to the datastack and r15 to the retainstack. So stuff is
+stashed away in the `context`.
+
+```asm
+call 0x7f627aebd530 (minor-gc)
+```
+
+Performs a small garbage collection cycle. If you combine these
+assembly instructions with the previous ones you get this C code:
+
+```c
+if (vm->nursery.here + 0x30 <= vm->nursery.end) {
+    vm->context->callstack_top = ret_addr;
+    vm->context->datatack = datastack;
+    vm->context->retainstack = retainstack;
+    minor_gc();
+} else {
+    ...
+}
+```
+
+```
+skip-minor-gc:
+```
+
+(Again: jump label inserted for clarity.)
