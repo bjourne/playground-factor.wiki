@@ -26,6 +26,43 @@ IN: scratchpad \ sk_value disassemble
 Below I will explain what the purpose of each group of assembly
 instructions are:
 
+FFI Invocation
+--------------
+
+```asm
+mov rdi, [rsp]
+mov rsi, [rsp+0x8]
+```
+
+The rdi and rsi are the first two parameters for the x86-64 C FFI
+calling conventions (see
+[wikipedia](http://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI)
+for details). `sk_value` expects the caller to put the two parameter
+values in those registers.
+
+```asm
+xor rax, rax
+```
+
+This instruction is strange because rax will be clobbered by
+`sk_value` anyway.
+
+```asm
+mov r11, 0x7f627a14a610
+call r11
+```
+
+The address of the `sk_value` function is loaded into the r11 register
+and then called. More about this strange indirection later.
+
+```asm
+mov [rsp+0x10], rax
+```
+
+`sk_value` puts its return value, which is a void pointer, in the rax
+register (in accordance with the previously linked conventions).
+
+
 Object Allocation
 -----------------
 ```asm
@@ -101,17 +138,34 @@ assembly instructions with the previous ones you get this C code:
 
 ```c
 if (vm->nursery.here + 0x30 <= vm->nursery.end) {
+} else {
     vm->context->callstack_top = ret_addr;
     vm->context->datatack = datastack;
     vm->context->retainstack = retainstack;
     minor_gc();
-} else {
-    ...
 }
 ```
 
-```
+```asm
 skip-minor-gc:
+mov rbx, [rsp+0x10]
+mov rax, 0x1
+test rbx, rbx
+jz 0x7f627b5e87c6 {00007f627b5e87c6}
+lea rcx, [r13+0x10]
+mov rax, [rcx]
+mov qword [rax], 0x18
+or rax, 0x6
+add qword [rcx], 0x30
+mov qword [rax+0x2], 0x1
+mov qword [rax+0xa], 0x1
+mov [rax+0x12], rbx
+mov [rax+0x1a], rbx
+00007f627b5e87c6:
+mov [r14], rax
+mov [rip-0xe837cf], eax
+add rsp, 0x18
+ret
 ```
 
 (Again: jump label inserted for clarity.)
