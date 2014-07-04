@@ -6,5 +6,6 @@
   * [Introspection Tips and Tricks](Introspection Tips and Tricks)
 * [Factor Links](wiki/factor-links)
 * [GC Notes](wiki/gc-notes)
+* [Code Generation](wiki/code-generation)
 
 
