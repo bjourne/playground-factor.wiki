@@ -65,6 +65,32 @@ thread may be "in the middle of something" and Factor is nice and lets
 it run to the next safe point before interrupting.
 
 
+Stack Pointer
+-------------
+
+```asm
+sub rsp, 0x18
+```
+
+The next instruction decrements the stack pointer kept in the rsp
+register 24 bytes. Think of it as the function declaring space for
+three local variables (which are all longs and 8 bytes in size):
+
+```c
+void some_func() {
+    long a, b c;
+}
+```
+The variables will be used in the forthcoming assembler code when
+there is not enough space in the cpu registers to keep all values
+around.
+
+Remember that the cpu stack grows downwards which is why the `sub`
+instruction is used. The two other stacks, managed by Factor is the
+data and retain stack which in contrast grows upwards.
+
+
+
 FFI Invocation
 --------------
 
