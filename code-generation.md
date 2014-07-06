@@ -26,6 +26,45 @@ IN: scratchpad \ sk_value disassemble
 Below I will explain what the purpose of each group of assembly
 instructions are:
 
+Safe Points
+-----------
+
+```asm
+00007fb95ea6b700: 8905fac817ff          mov [rip-0xe83706], eax
+```
+This seemingly weird instruction is a "safe point." Safe points are
+emitted by the compiler in the code in locations where it thinks it is
+safe to switch to another thread. Where no data is hanging in the air.
+
+The addresses above is what I get on my machine in one particular run
+and are most likely different than yours.
+
+From the disassembly, we see that the rip register has the value
+0x7fb95ea6b700, so the `mov` instruction puts the contents of the eax
+register in memory address:
+
+    0x7fb95ea6b700 - 0xe83706 = 0x7fb95dbe7ffa
+
+That is the address of the safe point page. Most of the time it's a
+complete dummy instruction which has no effect but when ctrl+c is
+pressed to interrupt the running thread, the safe point page becomes
+write protected. On Linux, that is accomplished with the `mprotect`
+call:
+
+```c++
+mprotect(safepoint_page, getpagesize(), PROT_NONE)
+```
+
+Then the thread continues to run. Then the *next* time a safe point is
+executed, SIGSEGV occurs because you can't write to write protected
+memory! And the thread is interrupted which was the whole point of
+pressing ctrl+c.
+
+Why not interrupt the thread directly on SIGINT? That's because the
+thread may be "in the middle of something" and Factor is nice and lets
+it run to the next safe point before interrupting.
+
+
 FFI Invocation
 --------------
 
