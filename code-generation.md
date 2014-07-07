@@ -176,6 +176,10 @@ register (in accordance with the previously linked conventions).
 
 Object Allocation
 -----------------
+Object allocation is performed in two steps, first Factor checks if
+there is enough space in the nursery. If it isn't, garbage is
+collected and only then is a new object allocated.
+
 ```asm
 lea rcx, [r13+0x10]
 ```
