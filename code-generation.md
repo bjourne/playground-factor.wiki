@@ -89,6 +89,52 @@ Remember that the cpu stack grows downwards which is why the `sub`
 instruction is used. The two other stacks, managed by Factor is the
 data and retain stack which in contrast grows upwards.
 
+Parameter Coercion
+------------------
+
+Remember the previously shown definition of the `sk_value` word? It's
+fairly simple -- just takes two parameters from the stack and puts
+back the result. Behind the scenes, a few more things are
+happening. First the stack elements, which are Factor objects, needs
+to be coerced to C compatible types. You can see exactly what code is
+used for coercing the parameters with this:
+
+```factor
+IN: scratchpad T{ alien-invoke-params { parameters { void* int } } } param-prep-quot
+[ [ [ ] dip >c-ptr ] dip >fixnum ]
+```
+
+This code is inserted during compilation and then Factor is smart and
+is able to optimize it. For example by omitting the useless `[ ] dip`
+construct. You end up with these assembly instructions:
+
+```asm
+add r15, 0x8
+sub r14, 0x8
+mov rcx, [r14+0x8]
+mov [r15], rcx
+call 0x7fb95eb17640 (>c-ptr)
+sub r15, 0x8
+add r14, 0x8
+mov rcx, [r15+0x8]
+mov [r14], rcx
+call 0x7fb95ec72760 (>fixnum)
+sub r14, 0x8
+```
+
+The r14 register holds the data stack and the r15 one the retain
+stack. They both grow upwards. The first four instructions are just
+stack shuffling -- the topmost item on the data stack is popped and
+pushed to the retain stack. With rcx used for temporary storage.
+
+Then the `>c-ptr` word is called with the top of the data stack
+containing the Factor value to be converted to a `void*`.
+
+A similar dance is performed for the `>fixnum` call. The end result is
+that the two items on the data stack is the return values of the two
+coercion calls.
+
+
 
 
 FFI Invocation
