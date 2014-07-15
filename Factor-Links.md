@@ -10,3 +10,4 @@ Read and watch these to learn more about Factor.
 * http://factor-language.blogspot.se/2008/11/new-low-level-optimizer-and-code.html
 * http://factor-language.blogspot.se/2009/08/global-float-unboxing-and-some-other.html
 * http://useless-factor.blogspot.se/2010/02/instruction-scheduling-for-register.html
+* http://www.reddit.com/r/programming/comments/b0tl0/factor_instruction_scheduling_for_register/
