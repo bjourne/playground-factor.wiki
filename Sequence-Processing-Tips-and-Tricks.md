@@ -1,5 +1,16 @@
 Sequence processing [Tips and tricks](Tips-and-tricks):
 
+### Splitting a sequence at the given indices
+
+```factor
+: split-indices ( seq indices -- parts )
+    over length suffix 0 prefix 2 clump [ first2 rot subseq ] with map ;
+IN: scratchpad "Hello, how are you doing?" { 3 5 20 } split-indices .
+{ "Hel" "lo" ", how are you d" "oing?" }
+```
+A use-case for an algorithm like this might be to split a large document. Say you want it in four chunks, where the first chunk should contain the first three pages, the second the next six ones, the third then following and the fourth all the remaining pages.
+
+
 ### Printing a tree
 It's very common to want to print a tree with indentations showing its hierarchy:
 ```factor
