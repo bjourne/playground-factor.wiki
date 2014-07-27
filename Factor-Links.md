@@ -12,4 +12,4 @@ Read and watch these to learn more about Factor.
 * Slava Pestov
  * [New low-level optimizer and code generator](http://factor-language.blogspot.se/2008/11/new-low-level-optimizer-and-code.html)
  * [Factor: Instruction scheduling for register pressure](http://www.reddit.com/r/programming/comments/b0tl0/factor_instruction_scheduling_for_register/)
-* http://factor-language.blogspot.se/2009/08/global-float-unboxing-and-some-other.html
+ * [Global float unboxing and some other optimizations](http://factor-language.blogspot.se/2009/08/global-float-unboxing-and-some-other.html)
