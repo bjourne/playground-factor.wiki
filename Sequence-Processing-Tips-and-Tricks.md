@@ -1,5 +1,12 @@
 Sequence processing [Tips and tricks](Tips-and-tricks):
 
+### Uniquifying a list
+
+```factor
+IN: scratchpad { 5 9 8 5 } members .
+{ 5 9 8 }
+```
+
 ### Splitting a sequence at the given indices
 
 ```factor
