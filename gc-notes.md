@@ -16,13 +16,9 @@ Conceptually, a deck should be a stack of cards. There are about 768 decks.
 
 ### What is an inline cache miss?
 
-### What is an active context?
-
-The context that is currently executing. A context keeps all necessary data for loading and suspending a thread, such as datastack, retainstack, callstack and so on.
-
 ### What is a write barrier?
 
-It's some kind of system for recording pointers from older generations, such as aging, to younger ones, such as nursery. 
+It's some kind of system for recording pointers from older generations, such as aging, to younger ones, such as nursery.
 
 ### What is a slot visitor?
 
@@ -50,7 +46,6 @@ They seem to be redundant when you already have data roots.
 Shouldn't they be just as redundant as the `bignum_roots`? They serve some purpose in `factor_vm::inline_cache_miss` but maybe a "normal" data_root could be used instead.
 
 
-
 ### How does Factors garbage collectors mark phase work?
 
 The method `factor_vm::collect_mark_impl` implements the mark phase. The member `mark_stack` is a `std::vector<cell>` containing references to marked or live objects.
@@ -62,14 +57,7 @@ It's one of the two main memory heaps in the Factor VM. The size of the heap is 
 
 Each code heap has a _segment_ which I think is like a raw memory area.
 
-
-### What is an active context?
-
-It encapsulates all state for an execution thread. Each active context has its own data, retain and call stacks.
-
 ### What is a card deck?
-
-
 
 ### About Segments
 
@@ -88,6 +76,20 @@ See files `vm/os-unix.cpp` and `vm/os-windows.cpp`.
 #### Can segments grow? How?
 
 Yes they can, and do grow when the heaps that manages them grows. Seems to be a very expensive operation in which a new segment is allocated and then all live objects in the old segment is copied over.
+
+### About Contexts
+
+A context keeps all necessary data for loading and suspending a
+thread, such as datastack, retainstack, callstack and so on.
+
+#### What is an active context?
+
+The context that is currently executing.
+
+#### When and how is a contexts callstack updated?
+
+HM!
+
 
 ### About the Nursery Collector
 
@@ -124,6 +126,7 @@ Emptying the mark stack is quite slow.
 
 #### Why is emptying the mark stack so slow then?
 
+
 ### About Free Lists Allocators
 Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself.
 
@@ -146,6 +149,7 @@ Address to the first writable byte of the segment this allocator manages.
 Should always be <code>start + size</code>, shouldn't it?
 </dd>
 </dl>
+
 
 ### About Free Lists
 
