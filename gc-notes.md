@@ -18,6 +18,8 @@ Conceptually, a deck should be a stack of cards. There are about 768 decks.
 
 ### What is an active context?
 
+The context that is currently executing. A context keeps all necessary data for loading and suspending a thread, such as datastack, retainstack, callstack and so on.
+
 ### What is a write barrier?
 
 It's some kind of system for recording pointers from older generations, such as aging, to younger ones, such as nursery. 
