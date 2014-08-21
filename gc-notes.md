@@ -88,7 +88,9 @@ The context that is currently executing.
 
 #### When and how is a contexts callstack updated?
 
-HM!
+The `callstack_bottom` pointer in a context is updated when the [http://docs.factorcode.org/content/word-__percent__save-context,cpu.architecture.html](%save-context) instruction is ran.
+
+Does call instructions update the callstack?
 
 
 ### About the Nursery Collector
