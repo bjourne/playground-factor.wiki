@@ -18,3 +18,9 @@ Read and watch these to learn more about Factor.
 
 * Slava Pestov
  * [Unboxed tuple arrays in Factor](http://factor-language.blogspot.se/2009/05/unboxed-tuple-arrays-in-factor.html)
+
+
+### Virtual Machine
+
+* Dan Ehrenberg
+ * [Useless Factor: A quick intro to garbage collection](http://useless-factor.blogspot.se/2008/02/quick-intro-to-garbage-collection.html)
