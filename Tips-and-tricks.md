@@ -154,6 +154,14 @@ IN: today 1 >>month 1 >>day
 
 ## Math
 
+### Converting a Bit Count to a Byte Count
+```
+USING: bit-arrays.private
+IN: scratchpad 138 bits>bytes .
+18
+```
+I don't know why `bits>bytes` are in private. It's very useful! 
+
 ### Unpacking a Bitfield
 
 ```factor
