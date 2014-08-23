@@ -1,5 +1,19 @@
 Sequence processing [Tips and tricks](Tips-and-tricks):
 
+### Zipping lists
+
+It's easy when you only have two lists:
+```factor
+IN: scratchpad { 1 2 3 } { "a" "b" "c" } zip .
+{ { 1 "a" } { 2 "b" } { 3 "c" } }
+```
+What if you have more than two? Use the flip word!
+
+```factor
+IN: scratchpad { { 1 2 3 4 } { "a" "b" "c" "d" } { 8 8 8 8 } } flip .
+{ { 1 "a" 8 } { 2 "b" 8 } { 3 "c" 8 } { 4 "d" 8 } }
+```
+
 ### Uniquifying a list
 
 ```factor
