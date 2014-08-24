@@ -35,4 +35,9 @@ Not directly about Factor, but good to read if you want to understand how Factor
 * Pekka Enberg
  * [Garbage Collection and JIT](http://penberg.blogspot.se/2009/07/garbage-collection-and-jit.html)
 
+### Inline Caches
+
+* Mads Sig Ager
+ * [High Performance JavaScript Engine](https://www.youtube.com/watch?v=FrufJFBSoQY) (~19:40-28:00)
+
 
