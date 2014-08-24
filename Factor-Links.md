@@ -25,3 +25,11 @@ Read and watch these to learn more about Factor.
 
 * Dan Ehrenberg
  * [Useless Factor: A quick intro to garbage collection](http://useless-factor.blogspot.se/2008/02/quick-intro-to-garbage-collection.html)
+
+## Other Useful Links
+
+Not directly about Factor, but good to read if you want to understand how Factor works internally.
+
+### Garbage Collection
+
+
