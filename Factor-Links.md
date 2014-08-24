@@ -32,4 +32,7 @@ Not directly about Factor, but good to read if you want to understand how Factor
 
 ### Garbage Collection
 
+* Pekka Enberg
+ * [Garbage Collection and JIT](http://penberg.blogspot.se/2009/07/garbage-collection-and-jit.html)
+
 
