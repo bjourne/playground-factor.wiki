@@ -99,7 +99,10 @@ The nursery is where all objects are allocated. It is the memory space that is m
 
 #### What objects are traced?
 
-Root reachable objects, context reachable objects..
+These references are visited in order:
+
+ 1. The roots. They are object literals, c++-level guarded pointers, the special object array and a bunch others.
+ 2. Then the contexts. Each context has a callstack, retainstack and datastack which also contain objects that are visited.
 
 #### How are nursery objects promoted to aging space?
 
