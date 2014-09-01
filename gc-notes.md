@@ -114,7 +114,18 @@ For each visited object, the algorithm checks if it exists in the nursery. If so
 
 What happens with all objects in tenured and aging space that now has dangling pointers to nursery objects?
 
+#### Exactly where is the recursion?
+
+Like this:
+
+ * `slot_visitor<Fixup>::visit_pointer`
+ * `fixup.fixup_data`
+
+I can't see the recursive part.
+
 #### When is address forwarding resolved?
+
+
 
 
 ### About Full Garbage Collection
