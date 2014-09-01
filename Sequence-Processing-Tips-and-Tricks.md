@@ -119,6 +119,9 @@ IN: scratchpad { 1 { 2 3 4 { 2 0 0 } } 3 } [ 2 = not ] tree-filter .
 Other interesting functions to implement could be `tree-map`, `tree-find` and `tree-length`.
 
 
+### Limit the depth of the traversal
+
+
 ### Group a sequence with header and value rows mixed
 
 This problem is common when you are processing html. Essentially, you have a sequence similar to:
