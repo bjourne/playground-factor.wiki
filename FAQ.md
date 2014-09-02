@@ -6,7 +6,11 @@ Has three object repositories:
 
 ## FAQ (or not)
 
+The questions I asked myself while going through the code.
+
 ### [[FAQ/Object Model]]
+
+This part deals with general questions about Factor's VM implementation.
 
 ### Where are the cards stored?
 
@@ -25,10 +29,6 @@ It's some kind of system for recording pointers from older generations, such as 
 ### What is a slot visitor?
 
 An object whose main task is to visit entities in Factor. An example of an entity is the `true_object`.
-
-### What is a cell?
-
-A cell is a `uintptr_t`, an int the same size as a machine pointer.
 
 ### What is a root?
 
