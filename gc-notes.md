@@ -6,6 +6,8 @@ Has three object repositories:
 
 ## FAQ (or not)
 
+### [[Object Model]]
+
 ### Where are the cards stored?
 
 The cards are stored in the `cards` member of the `data_heap` struct which is an array of `card`. A `card` is just an `uint8_t`. There are several hundred thousands cards in the array and each card should be seen as an eight bit long  bitfield.
