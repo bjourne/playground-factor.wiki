@@ -6,7 +6,7 @@ Has three object repositories:
 
 ## FAQ (or not)
 
-### [[Object Model]]
+### [[FAQ/Object Model]]
 
 ### Where are the cards stored?
 
