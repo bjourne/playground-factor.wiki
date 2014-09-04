@@ -1,6 +1,6 @@
 [[FAQ]] about the free lists.
 
-### About Free Lists Allocators
+### Free Lists Allocators
 Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself.
 
 #### What does the state for a free list allocator handle?
