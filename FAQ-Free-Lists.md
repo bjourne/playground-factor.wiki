@@ -1,4 +1,8 @@
-[[FAQ]] about the free lists.
+[[FAQ]] about the free lists. 
+
+#### What is a free list allocator?
+
+Factor contains two different memory allocators, a bump allocator and a free list allocator. The free list allocator is used when it is unwise to move the allocated objects, for example when allocating code blocks.
 
 ### Free Lists Allocators
 Both the code and data heap has a free list allocator. The data heaps one is an instance of `tenured_space`. Each free list allocator has a `free_list` tied to itself.
