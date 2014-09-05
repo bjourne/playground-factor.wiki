@@ -42,6 +42,9 @@ IN: scratchpad 10 iota 50 short tail* .
 { 0 1 2 3 4 5 6 7 8 9 }
 ```
 
+## Alien
+*See [[Tips and Tricks/Alien]]
+
 ## Common Algorithms
 ### Generate Candidates Until One Satisfies a Criteria
 This situation often comes up when you want to get something random, but with a condition. The basic idea is to generate candidates and cull those until we find something suitable. Say we want to generate a random prime < 1000:
