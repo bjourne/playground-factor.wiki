@@ -1,4 +1,4 @@
-Sequence processing [[Tips and tricks]:
+Sequence processing [[Tips and tricks]]:
 
 ### Zipping lists
 
