@@ -43,7 +43,7 @@ IN: scratchpad 10 iota 50 short tail* .
 ```
 
 ## Alien
-*See [[Tips and Tricks/Alien]]
+*See [[Tips and Tricks/Alien]]*
 
 ## Common Algorithms
 ### Generate Candidates Until One Satisfies a Criteria
