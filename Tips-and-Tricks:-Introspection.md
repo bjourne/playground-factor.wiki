@@ -1,0 +1,105 @@
+Introspection [[Tips and tricks]]
+
+### See the Generated Assembler Code
+Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
+
+```factor
+IN: scratchpad : hyp ( x y -- z ) [ sq ] bi@ + sqrt ;
+IN: scratchpad \ hyp disassemble
+00007f46fba0e660: 89059a39ecfe    mov [rip-0x113c666], eax
+00007f46fba0e666: 4883ec08        sub rsp, 0x8
+00007f46fba0e66a: 4983c708        add r15, 0x8
+00007f46fba0e66e: 498b0e          mov rcx, [r14]
+00007f46fba0e671: 498b5ef8        mov rbx, [r14-0x8]
+00007f46fba0e675: 49891e          mov [r14], rbx
+00007f46fba0e678: 49890f          mov [r15], rcx
+00007f46fba0e67b: e820bb31ff      call 0x7f46fad2a1a0 (*)
+00007f46fba0e680: 4983ef08        sub r15, 0x8
+00007f46fba0e684: 4983c610        add r14, 0x10
+00007f46fba0e688: 498b4f08        mov rcx, [r15+0x8]
+00007f46fba0e68c: 49890e          mov [r14], rcx
+00007f46fba0e68f: 49894ef8        mov [r14-0x8], rcx
+00007f46fba0e693: e808bb31ff      call 0x7f46fad2a1a0 (*)
+00007f46fba0e698: e8a3462aff      call 0x7f46facb2d40 (+)
+00007f46fba0e69d: 89055d39ecfe    mov [rip-0x113c6a3], eax
+00007f46fba0e6a3: 4883c408        add rsp, 0x8
+00007f46fba0e6a7: 488d1d05000000  lea rbx, [rip+0x5]
+00007f46fba0e6ae: e91dd308ff      jmp 0x7f46faa9b9d0 ([ \ sqrt ~array~ 0 ~array~ inline-cache-miss-tail ])
+00007f46fba0e6b3: 0000            add [rax], al
+00007f46fba0e6b5: 0000            add [rax], al
+00007f46fba0e6b7: 0000            add [rax], al
+00007f46fba0e6b9: 0000            add [rax], al
+00007f46fba0e6bb: 0000            add [rax], al
+00007f46fba0e6bd: 0000            add [rax], al
+00007f46fba0e6bf: 00              invalid
+```
+Compared to what assembler is generated with the optimizing compiler turned off:
+```factor
+IN: scratchpad disable-optimizer
+IN: scratchpad : hyp ( x y -- z ) [ sq ] bi@ + sqrt ;
+IN: scratchpad disassemble
+00007f46fba0d8b0: 89054a47ecfe          mov [rip-0x113b8b6], eax
+00007f46fba0d8b6: 4883ec18              sub rsp, 0x18
+00007f46fba0d8ba: 48b8944b670b477f0000  mov rax, 0x7f470b674b94
+00007f46fba0d8c4: 4983c608              add r14, 0x8
+00007f46fba0d8c8: 498906                mov [r14], rax
+00007f46fba0d8cb: e8105428ff            call 0x7f46fac92ce0 (bi@)
+00007f46fba0d8d0: e86b542aff            call 0x7f46facb2d40 (+)
+00007f46fba0d8d5: 89052547ecfe          mov [rip-0x113b8db], eax
+00007f46fba0d8db: 4883c418              add rsp, 0x18
+00007f46fba0d8df: 488d1d05000000        lea rbx, [rip+0x5]
+00007f46fba0d8e6: e9e5e008ff            jmp 0x7f46faa9b9d0 ([ \ sqrt ~array~ 0 ~array~ inline-cache-miss-tail ])
+00007f46fba0d8eb: 0000                  add [rax], al
+00007f46fba0d8ed: 0000                  add [rax], al
+00007f46fba0d8ef: 00                    invalid
+```
+
+### See the Call Flow Graph
+Factor even lets you access the cfg it generates for a word. Here it is using the `hyp` word defined in the previous section:
+```factor
+USE: compiler.cfg.debugger compiler.cfg.graphviz ;
+IN: scratchpad \ hyp test-regs first cfgviz "/tmp/hyp" "png" "dot" graphviz
+```
+The graph will be rendered to `/tmp/hyp.png`. You need to have Graphviz installed.
+
+### Hack the SSA
+It's not so useful perhaps (or maybe you can make a [Jester](http://jester.sourceforge.net/) clone using it!), but it's easy to modify the SSA for a word. First define some helper words:
+
+```factor
+USING: compiler.cfg.finalization compiler.codegen compiler.cfg.optimizer compiler.tree ;
+QUALIFIED: compiler
+
+: word>ssa ( word -- ssa )
+    [ compiler:start ]
+    [ compiler:frontend ] bi ;
+
+: ssa>cfg ( ssa word -- cfg )
+    build-cfg [ [ optimize-cfg finalize-cfg ] with-cfg ] map
+    first ;
+
+: emit-code ( cfg -- out )
+    [ generate ] with-cfg ;
+
+: upload-code ( word cfg -- )
+    2array 1array t t modify-code-heap ;
+```
+Suppose you have this `foo` word:
+```factor
+: foo ( -- )
+    "Hello, world!" print ;
+```
+Then you can use the following code to change the message `print` will output:
+```factor
+: hack-word ( word -- )
+    [ 
+        word>ssa dup [ 
+            { [ #push? ] [ literal>> "Hello, world!" = ] } 1&& 
+        ] find nip "Goodbye, world!" >>literal drop 
+    ] 
+    [ ssa>cfg emit-code ] 
+    [ swap upload-code ] tri ;
+
+IN: scratchpad \ foo hack-word
+IN: scratchpad foo
+Goodbye, world!
+```
