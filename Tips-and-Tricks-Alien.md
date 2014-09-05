@@ -5,9 +5,9 @@ Alien FFI [[Tips and Tricks]]:
 The alien FFI is very intuitive, but figuring out how callbacks are supposed to work can be tricky. The below code demonstrates how one can call the libc function `qsort` which expects a callback comparator parameter:
 
 ```factor
-USING: alien alien.accessors alien.c-types alien.data alien.syntax
-kernel math math.functions random sequences specialized-arrays
-trees.private ;
+USING: alien alien.accessors alien.c-types alien.data
+alien.syntax kernel math math.functions random sequences
+specialized-arrays trees.private ;
 IN: examples.alien.callbacks
 
 LIBRARY: libc
