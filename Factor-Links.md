@@ -27,6 +27,7 @@ Read and watch these to learn more about Factor.
  * [Useless Factor: A quick intro to garbage collection](http://useless-factor.blogspot.se/2008/02/quick-intro-to-garbage-collection.html)
 * Slava Pestov
  * [Mark-compact garbage collection for oldest generation, and other improvements](http://factor-language.blogspot.se/2009/11/mark-compact-garbage-collection-for.html)
+ * [Replacing GNU assembler with Factor code](http://factor-language.blogspot.se/2010/01/replacing-gnu-assembler-with-factor.html)
 
 ## Other Useful Links
 
