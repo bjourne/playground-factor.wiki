@@ -234,7 +234,7 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 
 ## Sequence processing
 
-*See [Sequence Processing Tips and Tricks](Sequence Processing Tips and Tricks)*
+*See [[Tips and Tricks/Sequences]]*
 
 ## Threads
 
