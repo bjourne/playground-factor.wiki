@@ -7,11 +7,14 @@ The alien FFI is very intuitive, but figuring out how callbacks are supposed to 
 ```factor
 USING: alien alien.accessors alien.c-types alien.data alien.syntax kernel math
 math.functions random sequences specialized-arrays trees.private ;
-IN: examples.alien.callbacks
+IN: examples.callbacks
 
 LIBRARY: libc
 
-FUNCTION: void qsort ( void* base, size_t num, size_t width, void* func ) ;
+FUNCTION: void qsort ( void* base,
+                       size_t num,
+                       size_t width,
+                       void* func ) ;
 
 SPECIALIZED-ARRAY: uint
 
