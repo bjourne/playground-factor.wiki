@@ -4,7 +4,9 @@ Process management [[Tips and Tricks]]:
 Say you want to get a diff from a git respository:
 
 ```factor
-IN: "/path/to/git-repo" [ "git diff" utf8 [ lines ] with-process-reader ] with-directory
+"/path/to/git-repo" [ 
+    "git diff" utf8 [ lines ] with-process-reader 
+] with-directory
 ```
 
 ### Collecting the first N lines of output from a process
