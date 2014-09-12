@@ -20,5 +20,6 @@ This is a much harder problem than the previous one. Especially if we consider t
     [ <process-reader*> ] dip swapd with-input-stream swap
     5 seconds wait-for-process/timeout ; inline
 
-IN: scratchpad "c:/p/c/c/writer/build/writer.exe" utf8 [ readln readln 2array ] with-process-reader/timeout
+IN: scratchpad "c:/p/c/c/writer/build/writer.exe" utf8 
+[ readln readln 2array ] with-process-reader/timeout
 ```
