@@ -194,12 +194,7 @@ IN: scratchpad 0b11111111 { 0 3 5 } unpack-bitfield .
 
 ## Process management
 
-### Running a process and collecting its output
-Say you want to get a diff from a git respository:
-
-```factor
-IN: "/path/to/git-repo" [ "git diff" utf8 [ lines ] with-process-reader ] with-directory
-```
+*See [[Tips and Tricks/Processes]]*
 
 ## String handling
 
