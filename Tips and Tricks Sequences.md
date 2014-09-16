@@ -253,7 +253,7 @@ The obscene amount of stack shuffling is because the word only uses Factor primi
 
 
 ### Generating elements until an error is thrown
-This is a variant of the [produce](http://docs.factorcode.org/content/word-produce,sequences.html) pattern:
+This is a variant of the [`produce`](http://docs.factorcode.org/content/word-produce,sequences.html) pattern:
 
 ```factor
 : produce-until-error ( quot -- error seq )
