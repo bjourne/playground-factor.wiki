@@ -250,3 +250,6 @@ IN: scratchpad 100 7 <array> dup dup length 2 + 2 square-array
 { 49 49 49 49 49 49 49 49 49 49 49 49 49 49 ~86 more~ }
 ```
 The obscene amount of stack shuffling is because the word only uses Factor primitives. Also note that the index run from 2 to 102 because the zeroth and first slot of an array is reserved.
+
+
+### Generating elements until a condition is met
