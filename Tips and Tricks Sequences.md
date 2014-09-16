@@ -252,4 +252,16 @@ IN: scratchpad 100 7 <array> dup dup length 2 + 2 square-array
 The obscene amount of stack shuffling is because the word only uses Factor primitives. Also note that the index run from 2 to 102 because the zeroth and first slot of an array is reserved.
 
 
-### Generating elements until a condition is met
+### Generating elements until an error is thrown
+This is a variant of the `produce` pattern:
+
+```factor
+: produce-until-error ( quot -- error seq )
+    '[ [ @ t ] [ f ] recover ] [ ] produce ; inline
+
+IN: scratchpad [ 10 random 10 random / ] produce-until-error
+
+--- Data stack:
+T{ division-by-zero f 0 }
+{ 1+3/4 6 3 3/4 3+1/2 0 8 3/7 1/7 }
+```
