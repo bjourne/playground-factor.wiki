@@ -1,6 +1,6 @@
 **Bootstrapping** is the process in which Factor compiles itself. It's kind of tricky because Factor must first compile a compiler with which it then compiles itself. To avoid the chicken-or-the-egg situation a pre-built boot image is required.
 
-### Invoking the Bootstrap Process
+### Starting the Bootstrap Process
 
 Tell Factor you want to bootstrap with the given image and with Factor sources at the given path:
 
