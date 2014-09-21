@@ -10,9 +10,18 @@ Tell Factor you want to bootstrap with the given image and with Factor sources a
 
 Here `/opt/factor2/bin/factor-lang` is the name and path of the Factor VM. `boot.unix-x86.64.image` is a bootstrap image that you either need to build yourself your download from Factor's official [bootstrap image directory](http://downloads.factorcode.org/images/latest/).
 
-Then you get a whole bunch of messages:
+### First Bootstrap Stage
+
+The first stage of the bootstrap starts with the message:
 
     *** Stage 2 early init... done
+
+Factor has loaded and `factor_vm::start_factor` and after some setup passes execution on to the image's `OBJ_STARTUP_QUOT` quotation.
+
+
+Then you get a whole bunch of messages:
+
+    
 
 Runs `factor_vm::prepare_boot_image` 
 
@@ -21,7 +30,7 @@ Runs `factor_vm::prepare_boot_image`
     Loading resource:basis/fry/fry.factor
     ... and so on ...
 
-Factor has loaded and `factor_vm::start_factor` passes execution on to the image's `OBJ_STARTUP_QUOT` quotation. `core/bootstrap/stage1.factor` is the file being run to create the startup quotation used in the boot image. The part that looks like this is what will be run during the bootstrap process:
+ `core/bootstrap/stage1.factor` is the file being run to create the startup quotation used in the boot image. The part that looks like this is what will be run during the bootstrap process:
 
 ```factor
     [
