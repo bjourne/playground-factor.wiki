@@ -41,6 +41,8 @@ The method does some preparatory work and then starts executing the `OBJ_STARTUP
     ] %
 ```
 
+Almost all it does is to figure out where the `basis/bootstrap/stage2.factor` file is and run it.
+
 
 Factor has loaded and  and after some setup passes execution on to the image's 
 
