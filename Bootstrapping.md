@@ -82,8 +82,10 @@ IN: bootstrap.help
 
 load-help
 
+#### Compiler Bootstrap
+
 ```
     Building with POPCNT support
     Compiling........
 
-When the compiler component is loaded, the above messages are printed. 
+The most time intensive part of the bootstrap process is loading and compiling the (optimizing) compiler. See the file `basis/bootstrap/compiler/compiler.factor` to understand how its bootstrap process works. 
