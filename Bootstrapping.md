@@ -85,7 +85,6 @@ load-help
 
 #### Compiler Bootstrap
 
-```
     Building with POPCNT support
     Compiling........
 
