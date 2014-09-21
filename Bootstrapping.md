@@ -12,11 +12,13 @@ Here `/opt/factor2/bin/factor-lang` is the name and path of the Factor VM. `boot
 
 ### First Bootstrap Stage
 
-The first stage of the bootstrap starts with the message:
+Factor starts execution with `factor_vm::start_factor` which passes control on to `factor_vm::prepare_boot_image` which emits the message:
 
     *** Stage 2 early init... done
 
-Factor has loaded and `factor_vm::start_factor` and after some setup passes execution on to the image's `OBJ_STARTUP_QUOT` quotation.
+The method does some preparatory work and then starts executing the `OBJ_STARTUP_QUOT` quotation.
+
+Factor has loaded and  and after some setup passes execution on to the image's 
 
 
 Then you get a whole bunch of messages:
