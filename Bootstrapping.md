@@ -22,7 +22,6 @@ The method does some preparatory work and then starts executing the `OBJ_STARTUP
 
 `OBJ_STARTUP_QUOT` can be set to any arbitrary Factor code which is very useful for deploying applications. For bootstrapping purposes, it's set to the big quotation in `core/bootstrap/stage1.factor`:
 
-
 ```factor
     [
         f parser-quiet? set-global
@@ -43,29 +42,19 @@ The method does some preparatory work and then starts executing the `OBJ_STARTUP
 
 Almost all it does is to figure out where the `basis/bootstrap/stage2.factor` file is and run it.
 
+### Second Bootstrap Stage
 
-Factor has loaded and  and after some setup passes execution on to the image's 
-
-
-Then you get a whole bunch of messages:
-
-    
-
-Runs `factor_vm::prepare_boot_image` 
+The second bootstrap stage begins with this message:
 
     Loading resource:basis/bootstrap/stage2.factor
+
+It means that Factor loads the `bootstrap.stage2` vocab.
+
     Loading resource:basis/command-line/command-line.factor
     Loading resource:basis/fry/fry.factor
     ... and so on ...
 
- `core/bootstrap/stage1.factor` is the file being run to create the startup quotation used in the boot image. The part that looks like this is what will be run during the bootstrap process:
-
-
-Almost all it does is to figure out where the `basis/bootstrap/stage2.factor` file is and run it. That's what's causing the first loading message:
-
-    Loading resource:basis/bootstrap/stage2.factor
-
-The quotation at the bottom of that file loads all the vocabs that will be part of the resulting image.
+The following loading messages are all caused by the vocabs `USING` directive. Then the quotation at the bottom of that file loads all the vocabs that will be part of the resulting image.
 
 ```factor
 "math compiler threads help io tools ui ui.tools unicode handbook" "include" set-global
