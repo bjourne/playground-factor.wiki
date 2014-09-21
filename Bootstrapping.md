@@ -1,10 +1,14 @@
 **Bootstrapping** is the process in which Factor compiles itself. It's kind of tricky because Factor must first compile a compiler with which it then compiles itself. To avoid the chicken-or-the-egg situation a pre-built boot image is required.
 
+### Invoking the Bootstrap Process
+
 Tell Factor you want to bootstrap with the given image and with Factor sources at the given path:
 
     $ /opt/factor2/bin/factor-lang \
         -i=boot.unix-x86.64.image  \
         -resource-path=.
+
+Here `/opt/factor2/bin/factor-lang` is the name and path of the Factor VM. `boot.unix-x86.64.image` is a bootstrap image that you either need to build yourself your download from Factor's official [bootstrap image directory](http://downloads.factorcode.org/images/latest/).
 
 Then you get a whole bunch of messages:
 
