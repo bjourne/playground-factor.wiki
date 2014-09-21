@@ -81,6 +81,7 @@ IN: bootstrap.help
     ] with-variable ;
 
 load-help
+```
 
 #### Compiler Bootstrap
 
