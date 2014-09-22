@@ -1,0 +1,1 @@
+Deploying is the art of baking binary executables from Factor source code. 
