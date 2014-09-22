@@ -20,7 +20,7 @@ The method does some preparatory work and then starts executing the `OBJ_STARTUP
 
 ### First Bootstrap Stage
 
-`OBJ_STARTUP_QUOT` can be set to any arbitrary Factor code which is very useful for deploying applications. For bootstrapping purposes, it's set to the big quotation in `core/bootstrap/stage1.factor`:
+`OBJ_STARTUP_QUOT` can be set to any arbitrary Factor code which is very useful for [[deploying|Deployment]] applications. For bootstrapping purposes, it's set to the big quotation in `core/bootstrap/stage1.factor`:
 
 ```factor
     [
