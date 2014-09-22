@@ -121,3 +121,5 @@ The most time intensive part of the bootstrap process is loading and compiling t
     The die word was called by the library. Unless you called it yourself,
     you have triggered a bug in Factor. Please report.
     Starting low level debugger...
+
+The solution is to generate a new boot image while making sure that, whatever code that was changed to add `callback-destructor`, is loaded.
