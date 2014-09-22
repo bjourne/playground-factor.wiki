@@ -1,4 +1,4 @@
-* [Bootstrapping Explained](wiki/bootstrapping-explained)
+* [[Bootstrapping]]
 * [How to Add New Syntax To-Factor](wiki/How-to-Add-New-Syntax-To-Factor)
 * [Parsing Gmane with Factor](wiki/Parsing-gmane-with-factor)
 * [Tips & Tricks](wiki/tips-and-tricks)
