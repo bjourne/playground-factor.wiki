@@ -89,3 +89,35 @@ load-help
     Compiling........
 
 The most time intensive part of the bootstrap process is loading and compiling the (optimizing) compiler. See the file `basis/bootstrap/compiler/compiler.factor` to understand how its bootstrap process works. 
+
+#### Common Errors
+
+    ...
+    Loading resource:basis/bootstrap/stage2.factor
+    Loading resource:basis/stack-checker/alien/alien.factor
+    Loading resource:basis/compiler/utilities/utilities.factor
+    Loading vocab:bootstrap/bootstrap-error.factor
+    Loading resource:basis/debugger/debugger.factor
+    Loading resource:basis/source-files/errors/debugger/debugger.factor
+    Loading resource:basis/command-line/debugger/debugger.factor
+    Loading resource:basis/stack-checker/errors/prettyprint/prettyprint.factor
+    (U) Quotation: [ c-to-factor -> ]
+        Word: c-to-factor
+    (U) Quotation: [
+    ...
+    ... 2 billion similar lines ...
+    resource:basis/windows/windows.factor
+
+    3: USING: alien alien.libraries sequences ;
+                               ^
+    resource:basis/alien/libraries/libraries.factor
+    ...
+    resource:basis/stack-checker/alien/alien.factor
+
+    108:     callbacks get [
+    110:         callback-destructor boa &dispose callback>>
+                                ^
+    No word named ÔÇ£callback-destructorÔÇØ found in current vocabulary search path
+    The die word was called by the library. Unless you called it yourself,
+    you have triggered a bug in Factor. Please report.
+    Starting low level debugger...
