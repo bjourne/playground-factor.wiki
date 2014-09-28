@@ -1,5 +1,12 @@
 Sequence processing [[Tips and tricks]]:
 
+### Checking if a string starts with a prefix
+
+```
+IN: scratchpad "-i=mooose" "-i=moo" head? .
+t
+```
+
 ### Zipping lists
 
 It's easy when you only have two lists:
