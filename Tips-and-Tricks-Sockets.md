@@ -26,11 +26,13 @@ IN: socket-examples
     ]
     ! Step 4. Send a GET request
     [
-        "GET / HTTP/1.1\r\n\r\n" dup length [ 0 send ] keep assert=
+        "GET / HTTP/1.1\r\n\r\n" dup length [ 0 send ] keep 
+        assert=
     ]
     ! Step 5. Recv data into a byte buffer.
     [
-        100 dup <byte-array> swap [ 0 recv ] 2keep swapd assert=
+        100 dup <byte-array> swap [ 0 recv ] 2keep swapd 
+        assert=
     ] tri ;
 ```
 
