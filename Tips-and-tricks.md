@@ -254,8 +254,6 @@ operation cancelled
 IN: scratchpad
 ```
 
-
-
 ### Greeter Threads
 This is how you run 10 cooperative threads in parallel:
 
@@ -276,7 +274,12 @@ If you are using Windows, you might try this little experiment. Replace the `del
 ```
 Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
 
+
+
 ## Socket Programming
+
+*See [[Tips and Tricks/Sockets]]*
+
 Factor of course has high-level words for working with the Internet. But it also exposes the operating systems raw socket api, untouched. 
 
 ### A Simple HTTP Client Using the Low-level Socket API
