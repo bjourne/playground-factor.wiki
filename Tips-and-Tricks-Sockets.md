@@ -12,7 +12,8 @@ vocabs.parser ;
 EXCLUDE: io.sockets => send ;
 IN: socket-examples
 
-<< os windows? [ "windows.winsock" ] [ "unix.ffi" ] if use-vocab >>
+<< os windows? [ "windows.winsock" ] [ "unix.ffi" ] if 
+   use-vocab >>
 
 : do-http ( host -- arr )
     ! Step 1. Resolve the host.
