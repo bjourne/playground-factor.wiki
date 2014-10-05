@@ -7,7 +7,8 @@ Factor of course has high-level words for working with the Internet. But it also
 Note the use of the `EXCLUDE:` word. `send` is defined both in `io.sockets` and `windows.winsock` or `unix.ffi`.
 
 ```factor
-USING: byte-arrays io.sockets.private kernel sequences system vocabs.parser ;
+USING: byte-arrays io.sockets.private kernel sequences system 
+vocabs.parser ;
 EXCLUDE: io.sockets => send ;
 IN: socket-examples
 
