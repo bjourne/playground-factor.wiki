@@ -192,6 +192,10 @@ IN: scratchpad 0b11111111 { 0 3 5 } unpack-bitfield .
 { 7 3 7 }
 ```
 
+## Graphics programming
+*See [[Tips and Tricks/Graphics]]*
+
+
 ## Network programming
 *See [[Tips and Tricks/Network]]*
 
