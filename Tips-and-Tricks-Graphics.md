@@ -2,4 +2,33 @@ Graphics programming [[Tips and Tricks]].
 
 ### Drawing an image using Cairo
 
-[Cairo](http://cairographics.org/) is a cross-platform graphics library which supports a lot of drawing operations.
+[Cairo](http://cairographics.org/) is a cross-platform graphics library which supports a lot of drawing operations. 
+
+```
+USING: cairo cairo.ffi combinators images.loader io.files.temp ;
+IN: examples.images
+
+: draw-stuff ( cr -- )
+    {
+        [ 5 cairo_set_line_width ]
+        [ 1.0 0.0 0.0 cairo_set_source_rgb ]
+        [ 10 10 220 100 cairo_rectangle ]
+        [ cairo_stroke ]
+        [
+            "serif"
+            CAIRO_FONT_SLANT_NORMAL
+            CAIRO_FONT_WEIGHT_NORMAL
+            cairo_select_font_face
+        ]
+        [ 32.0 cairo_set_font_size ]
+        [ 0.0 0.0 1.0 cairo_set_source_rgb ]
+        [ 20.0 50.0 cairo_move_to ]
+        [ "Hello, Cairo!" cairo_show_text ]
+    } cleave ;
+
+: save-cairo-image ( -- )
+    { 240 120 } [ draw-stuff ] make-bitmap-image
+    "cairo-image.png" temp-file save-graphic-image ;
+```
+
+The `save-cairo-image` word creates a 240x120 png with a red rectangle and the blue text "Hello, Cairo!" on it.
