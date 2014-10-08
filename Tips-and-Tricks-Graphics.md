@@ -4,7 +4,7 @@ Graphics programming [[Tips and Tricks]].
 
 [Cairo](http://cairographics.org/) is a cross-platform graphics library which supports a lot of drawing operations. 
 
-```
+```factor
 USING: cairo cairo.ffi combinators images.loader io.files.temp ;
 IN: examples.images
 
