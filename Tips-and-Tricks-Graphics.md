@@ -66,4 +66,6 @@ IN: examples.images.resizing
     2dup [ dim>> ] dip scale-size
     [ (resize-image) ] make-bitmap-image ;
 
+IN: scratchpad "your/image.png" load-image { 0.5 0.5 } resize-image "out.png" save-graphic-image
+
 ```
