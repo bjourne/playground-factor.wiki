@@ -38,12 +38,14 @@ The `save-cairo-image` word creates a 240x120 png with a red rectangle and the b
 Note the `(resize-image)` word and how similar in structure it is to `draw-stuff`:
 
 ```factor
-USING: accessors cairo cairo.ffi combinators images kernel math math.functions
-math.vectors sequences ;
+USING: accessors cairo cairo.ffi combinators images kernel math
+math.functions math.vectors sequences ;
 IN: examples.images.resizing
 
 : image>cairo-surface ( image -- surface )
-    [ bitmap>> CAIRO_FORMAT_ARGB32 ] [ dim>> first2 ] [ rowstride ] tri
+    [ bitmap>> CAIRO_FORMAT_ARGB32 ]
+    [ dim>> first2 ]
+    [ rowstride ] tri
     cairo_image_surface_create_for_data ;
 
 : scale-size ( size scale -- size' )
@@ -53,10 +55,15 @@ IN: examples.images.resizing
     {
         [ swap first2 cairo_scale ]
         [ swap image>cairo-surface 0 0 cairo_set_source_surface ]
-        [ cairo_get_source CAIRO_FILTER_BEST cairo_pattern_set_filter ]
+        [
+            cairo_get_source CAIRO_FILTER_BEST
+            cairo_pattern_set_filter
+        ]
         [ cairo_paint ]
     } cleave ;
 
 : resize-image ( image scale -- image' )
-    2dup [ dim>> ] dip scale-size [ (resize-image) ] make-bitmap-image ;
+    2dup [ dim>> ] dip scale-size
+    [ (resize-image) ] make-bitmap-image ;
+
 ```
