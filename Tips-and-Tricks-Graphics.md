@@ -32,3 +32,5 @@ IN: examples.images
 ```
 
 The `save-cairo-image` word creates a 240x120 png with a red rectangle and the blue text "Hello, Cairo!" on it.
+
+### Scaling an image using Cairo
