@@ -44,3 +44,5 @@ If you are using Windows, you might try this little experiment. Replace the `del
 Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
 
 ### Repeat something until a timeout
+
+This recipe is similar to [[Tips and Tricks/Threads#using-timeouts]], but the quotation doesn't have to cooperate by calling `yield` periodically.
