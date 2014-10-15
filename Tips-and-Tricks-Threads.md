@@ -46,3 +46,16 @@ Note how the program now behaves differently. The reason is cooperative multitas
 ### Repeat something until a timeout
 
 This recipe is similar to [[Tips and Tricks/Threads#using-timeouts]], but the quotation doesn't have to cooperate by calling `yield` periodically.
+
+```factor
+USING: calendar fry kernel math.order threads ;
+IN: examples.threads
+
+: make-timeout-check ( duration -- quot )
+    now time+ '[ now _ <=> +lt+ = ] ; inline
+
+: repeat-for ( duration quot -- )
+    [ make-timeout-check ] dip while ; inline
+
+IN: scratchpad 3 seconds [ "Three seconds of \"Hi!\"" print ] repeat-for
+```
