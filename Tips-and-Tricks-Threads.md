@@ -13,7 +13,8 @@ M: timed-obj cancel-operation
     "doing stuff" print flush yield
     dup cancelled>> [ drop ] [ do-action ] if ;
 
-IN: scratchpad "a" "b" f timed-obj boa 1 seconds [ do-action ] with-timeout*
+IN: scratchpad "a" "b" f timed-obj boa 1 seconds 
+[ do-action ] with-timeout*
 doing stuff
 ...
 doing stuff
