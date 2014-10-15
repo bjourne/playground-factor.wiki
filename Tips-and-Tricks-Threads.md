@@ -42,3 +42,5 @@ If you are using Windows, you might try this little experiment. Replace the `del
     1000 0 SleepEx drop ;
 ```
 Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
+
+### Repeat a quotation in a thread for a duration of time
