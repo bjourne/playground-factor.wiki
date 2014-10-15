@@ -33,7 +33,8 @@ This is how you run 10 cooperative threads in parallel:
 : greeter ( -- )
     10 iota [ greeting delay ] each ;
 
-IN: 10 [ [ greeter ] "printer" spawn drop ] times 20 seconds sleep 
+IN: 10 [ [ greeter ] "printer" spawn drop ] times 
+20 seconds sleep 
 ```
 If you are using Windows, you might try this little experiment. Replace the `delay` word with:
 ```factor
