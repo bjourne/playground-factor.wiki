@@ -57,5 +57,6 @@ IN: examples.threads
 : repeat-for ( duration quot -- )
     [ make-timeout-check ] dip while ; inline
 
-IN: scratchpad 3 seconds [ "Three seconds of \"Hi!\"" print ] repeat-for
+IN: scratchpad 3 seconds [ "Three seconds of \"Hi!\"" print ] 
+repeat-for
 ```
