@@ -1,0 +1,42 @@
+Threading and concurrency [[Tips and Tricks]].
+
+### Using Timeouts
+
+You may wish to do something for a certain amount of time or limit the amount of time you're waiting for something. The `with-timeout*` combinator in `io.timeouts` let you express that in a very decoupled way:
+```factor
+TUPLE: timed-obj a b cancelled ;
+
+M: timed-obj cancel-operation
+    t >>cancelled drop "operation cancelled" print flush ;
+
+: do-action ( obj -- )
+    "doing stuff" print flush yield
+    dup cancelled>> [ drop ] [ do-action ] if ;
+
+IN: scratchpad "a" "b" f timed-obj boa 1 seconds [ do-action ] with-timeout*
+doing stuff
+...
+doing stuff
+operation cancelled
+IN: scratchpad
+```
+
+### Greeter Threads
+This is how you run 10 cooperative threads in parallel:
+
+```factor
+: greeting ( n -- )
+    self id>> "greeting %d from %d...\n" printf flush ;
+: delay ( -- )
+    1 seconds sleep ;
+: greeter ( -- )
+    10 iota [ greeting delay ] each ;
+
+IN: 10 [ [ greeter ] "printer" spawn drop ] times 20 seconds sleep 
+```
+If you are using Windows, you might try this little experiment. Replace the `delay` word with:
+```factor
+: delay ( -- )
+    1000 0 SleepEx drop ;
+```
+Note how the program now behaves differently. The reason is cooperative multitasking which is much more limited than preemptive one.
