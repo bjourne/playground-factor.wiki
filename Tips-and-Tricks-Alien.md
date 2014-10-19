@@ -50,8 +50,8 @@ This example is based on the previous callback example. Instead of writing the e
 ```factor
 USING: alien alien.c-types alien.data alien.syntax
 compiler.codegen.labels compiler.codegen.relocation
-cpu.x86.64 cpu.x86.assembler cpu.x86.assembler.operands kernel
-namespaces random sequences specialized-arrays ;
+cpu.x86.64 cpu.x86.assembler cpu.x86.assembler.operands
+kernel namespaces random sequences specialized-arrays ;
 IN: examples.alien.callbacks
 
 LIBRARY: libc
