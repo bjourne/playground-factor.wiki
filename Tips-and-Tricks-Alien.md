@@ -48,10 +48,10 @@ Obviously, using Factor's native sorting features are much better.
 This example is based on the previous callback example. Instead of writing the element comparer function in Factor, we can use the built-in assembler to generate assembler code instead. Just for fun. Obviously it won't make any big performance difference in this scenario.
 
 ```factor
-USING: alien alien.c-types alien.data alien.syntax compiler.codegen.labels
-compiler.codegen.relocation cpu.x86.64 cpu.x86.assembler
-cpu.x86.assembler.operands kernel namespaces random sequences
-specialized-arrays ;
+USING: alien alien.c-types alien.data alien.syntax
+compiler.codegen.labels compiler.codegen.relocation cpu.x86.64
+cpu.x86.assembler cpu.x86.assembler.operands kernel namespaces
+random sequences specialized-arrays ;
 IN: examples.alien.callbacks
 
 LIBRARY: libc
