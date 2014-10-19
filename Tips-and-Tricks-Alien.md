@@ -41,3 +41,8 @@ uint-array{ 6 22 24 46 63 65 74 76 83 90 }
 ```
 
 Obviously, using Factor's native sorting features are much better.
+
+
+### Writing assembler code
+
+This example is based on the previous callback example. Instead of writing the element comparer function in Factor, we can use the built-in assembler to generate assembler code instead. Just for fun. Obviously it won't make any big performance difference in this scenario.
