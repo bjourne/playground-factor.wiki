@@ -1,5 +1,9 @@
 Threading and concurrency [[Tips and Tricks]].
 
+### Inspecting a Threads Dynamic Variables
+
+Each thread has its own dynamic variables. You can trivially verify it by running the following code:
+
 ### Using Timeouts
 
 You may wish to do something for a certain amount of time or limit the amount of time you're waiting for something. The `with-timeout*` combinator in `io.timeouts` let you express that in a very decoupled way:
