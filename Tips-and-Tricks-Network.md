@@ -10,7 +10,8 @@ http.server.redirection namespaces ;
 IN: examples.web.redirect
 
 : do-redirect ( -- responder )
-    "http://www.google.com" <permanent-redirect> <trivial-responder> ;
+    "http://www.google.com" <permanent-redirect> 
+    <trivial-responder> ;
 
 : run-redirect ( -- )
     dispatcher new-dispatcher
