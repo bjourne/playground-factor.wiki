@@ -5,8 +5,8 @@ Network programming [[Tips and Tricks]]. This page is for Factor's high-level ne
 ### A HTTP server that serves a 301 redirect
 
 ```factor
-USING: http.server http.server.dispatchers 
-http.server.redirection namespaces ;
+USING: http.server http.server.dispatchers http.server.redirection 
+namespaces ;
 IN: examples.web.redirect
 
 : do-redirect ( -- responder )
