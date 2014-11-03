@@ -17,4 +17,6 @@ IN: examples.web.redirect
     main-responder set-global ;
 ```
 
-### Rendering a Chloe template
+### Rendering a Chloe template to a string
+
+### Responding with a Chloe template
