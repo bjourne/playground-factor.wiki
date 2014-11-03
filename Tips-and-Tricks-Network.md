@@ -44,6 +44,16 @@ To run this code, you need to have a template in the same directory as the `chlo
   </dl>
 </t:chloe>
 ```
+then:
+```factor
+IN: scratchpad "tostring" template-abs-path { { "name" "Björn" } { "age" 31 } } chloe>string print
+<?xml version="1.0" encoding="UTF-8"?>
 
+  <h1>Batch rendered Chloe-template</h1>
+  <dl>
+    <dt>Name</dt><dd>Björn</dd>
+    <dt>Age</dt><dd>31</dd>
+  </dl>
+```
 
 ### Responding with a Chloe template
