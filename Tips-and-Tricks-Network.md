@@ -21,7 +21,7 @@ IN: examples.web.redirect
 
 ```factor
 USING: arrays assocs html.forms html.templates html.templates.chloe
-io.streams.string kernel literals furnace.utilities ;
+io.streams.string kernel furnace.utilities ;
 IN: examples.web.chloe-tostring
 
 : template-abs-path ( namebase -- path )
