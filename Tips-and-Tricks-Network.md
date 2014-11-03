@@ -19,4 +19,31 @@ IN: examples.web.redirect
 
 ### Rendering a Chloe template to a string
 
+```factor
+USING: arrays assocs html.forms html.templates html.templates.chloe
+io.streams.string kernel literals furnace.utilities ;
+IN: examples.web.chloe-tostring
+
+: template-abs-path ( namebase -- path )
+    \ template-abs-path swap 2array resolve-template-path ;
+
+: chloe>string ( template vars -- str )
+    begin-form [ swap set-value ] assoc-each <chloe>
+    [ call-template ] with-string-writer ;
+```
+
+To run this code, you need to have a template in the same directory as the `chloe-tostring.factor` file. It could look like this, `tostring.xml`:
+
+```xml
+<?xml version='1.0' ?>
+<t:chloe xmlns:t="http://factorcode.org/chloe/1.0">
+  <h1>Batch rendered Chloe-template</h1>
+  <dl>
+    <dt>Name</dt><dd><t:label t:name="name"/></dd>
+    <dt>Age</dt><dd><t:label t:name="age"/></dd>
+  </dl>
+</t:chloe>
+```
+
+
 ### Responding with a Chloe template
