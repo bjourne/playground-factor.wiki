@@ -196,8 +196,8 @@ IN: scratchpad 0b11111111 { 0 3 5 } unpack-bitfield .
 *See [[Tips and Tricks/Graphics]]*
 
 
-## Network programming
-*See [[Tips and Tricks/Network]]*
+## Web programming
+*See [[Tips and Tricks/Web]]*
 
 
 ## Process management
