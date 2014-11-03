@@ -46,7 +46,8 @@ To run this code, you need to have a template in the same directory as the `chlo
 ```
 then:
 ```factor
-IN: scratchpad "tostring" template-abs-path { { "name" "Björn" } { "age" 31 } } chloe>string print
+IN: scratchpad "tostring" template-abs-path 
+{ { "name" "Björn" } { "age" 31 } } chloe>string print
 <?xml version="1.0" encoding="UTF-8"?>
 
   <h1>Batch rendered Chloe-template</h1>
