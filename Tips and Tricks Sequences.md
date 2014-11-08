@@ -1,10 +1,12 @@
 Sequence processing [[Tips and tricks]]:
 
 ### Checking if all elements of a sequence are the same
+```factor
+IN: scratchpad { 1 2 3 } [ t ] [ unclip swap [ = ] with all? ] if-empty
+```
 
 ### Checking if a string starts with a prefix
-
-```
+```factor
 IN: scratchpad "-i=mooose" "-i=moo" head? .
 t
 ```
