@@ -1,5 +1,7 @@
 Sequence processing [[Tips and tricks]]:
 
+### Checking if all elements of a sequence are the same
+
 ### Checking if a string starts with a prefix
 
 ```
