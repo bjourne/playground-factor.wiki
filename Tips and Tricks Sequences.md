@@ -5,6 +5,12 @@ Sequence processing [[Tips and tricks]]:
 IN: scratchpad { 1 2 3 } members length 1 <=
 f
 ```
+Better:
+```factor
+IN: scratchpad { 1 2 3 } all-equal?
+f
+```
+
 
 ### Checking if a string starts with a prefix
 ```factor
