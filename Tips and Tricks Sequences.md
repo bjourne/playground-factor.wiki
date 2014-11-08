@@ -2,7 +2,8 @@ Sequence processing [[Tips and tricks]]:
 
 ### Checking if all elements of a sequence are the same
 ```factor
-IN: scratchpad { 1 2 3 } [ t ] [ unclip swap [ = ] with all? ] if-empty
+IN: scratchpad { 1 2 3 } members length 1 <=
+f
 ```
 
 ### Checking if a string starts with a prefix
