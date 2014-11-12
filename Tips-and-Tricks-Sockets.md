@@ -4,16 +4,25 @@ Factor of course has high-level words for working with the Internet. But it also
 
 ### A Simple HTTP Client Using the Low-level Socket API
 
-Note the use of the `EXCLUDE:` word. `send` is defined both in `io.sockets` and `windows.winsock` or `unix.ffi`.
+Note that we need to dynamically lookup either `windows.winsock:send` or `unix.ffi:sendto` to send bytes on the socket, depending on platform.
 
 ```factor
-USING: byte-arrays io.sockets.private kernel sequences 
-system vocabs.parser ;
-EXCLUDE: io.sockets => send ;
-IN: socket-examples
+USING: alien.strings byte-arrays combinators io.sockets io.sockets.private
+kernel sequences system vocabs.parser words ;
+IN: examples.sockets.rawhttp
 
-<< os windows? [ "windows.winsock" ] [ "unix.ffi" ] if 
-   use-vocab >>
+<< os windows? [ "windows.winsock" ] [ "unix.ffi" ] if use-vocab >>
+
+: do-send ( s buf len flags -- n )
+    os {
+        { windows [
+            "send" "windows.winsock" lookup-word execute( a b c d -- n )
+        ] }
+        [
+            drop [ native-string>alien ] 2dip f 0
+            "sendto" "unix.ffi" lookup-word execute( a b c d e f -- n )
+        ]
+    } case ;
 
 : do-http ( host -- arr )
     ! Step 1. Resolve the host.
@@ -26,12 +35,12 @@ IN: socket-examples
     ]
     ! Step 4. Send a GET request
     [
-        "GET / HTTP/1.1\r\n\r\n" dup length [ 0 send ] keep 
+        "GET / HTTP/1.1\r\n\r\n" dup length [ 0 do-send ] keep
         assert=
     ]
     ! Step 5. Recv data into a byte buffer.
     [
-        100 dup <byte-array> swap [ 0 recv ] 2keep swapd 
+        100 dup <byte-array> swap [ 0 recv ] 2keep swapd
         assert=
     ] tri ;
 ```
