@@ -7,8 +7,8 @@ Factor of course has high-level words for working with the Internet. But it also
 Note that we need to dynamically lookup either `windows.winsock:send` or `unix.ffi:sendto` to send bytes on the socket, depending on platform.
 
 ```factor
-USING: alien.strings byte-arrays combinators io.sockets io.sockets.private
-kernel sequences system vocabs.parser words ;
+USING: alien.strings byte-arrays combinators io.sockets
+io.sockets.private kernel sequences system vocabs.parser words ;
 IN: examples.sockets.rawhttp
 
 << os windows? [ "windows.winsock" ] [ "unix.ffi" ] if use-vocab >>
@@ -16,11 +16,13 @@ IN: examples.sockets.rawhttp
 : do-send ( s buf len flags -- n )
     os {
         { windows [
-            "send" "windows.winsock" lookup-word execute( a b c d -- n )
+            "send" "windows.winsock" lookup-word
+            execute( a b c d -- n )
         ] }
         [
             drop [ native-string>alien ] 2dip f 0
-            "sendto" "unix.ffi" lookup-word execute( a b c d e f -- n )
+            "sendto" "unix.ffi" lookup-word
+            execute( a b c d e f -- n )
         ]
     } case ;
 
