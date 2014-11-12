@@ -4,47 +4,65 @@ Factor of course has high-level words for working with the Internet. But it also
 
 ### A Simple HTTP Client Using the Low-level Socket API
 
-Note that we need to dynamically lookup either `windows.winsock:send` or `unix.ffi:sendto` to send bytes on the socket, depending on platform.
+Note that we need to dynamically lookup either `windows.winsock:send` or `unix.ffi:sendto` to send bytes on the socket. This is because the socket API doesn't work identically on both platforms. Also note that much of the rest of the code is error handling and cleanup. We could omit those bits and get shorter code, but that's cheating so we don't.
 
 ```factor
-USING: alien.strings byte-arrays combinators io.sockets
+USING: alien.strings byte-arrays continuations fry io.sockets
 io.sockets.private kernel sequences system vocabs.parser words ;
 IN: examples.sockets.rawhttp
 
-<< os windows? [ "windows.winsock" ] [ "unix.ffi" ] if use-vocab >>
+<< os windows? "windows.winsock" "unix.ffi" ? use-vocab >>
 
-: do-send ( s buf len flags -- n )
-    os {
-        { windows [
-            "send" "windows.winsock" lookup-word
-            execute( a b c d -- n )
-        ] }
-        [
-            drop [ native-string>alien ] 2dip f 0
-            "sendto" "unix.ffi" lookup-word
-            execute( a b c d e f -- n )
-        ]
-    } case ;
+: win-send ( s buf len flags -- n )
+    "send" "windows.winsock" lookup-word execute( a b c d -- n ) ;
 
-: do-http ( host -- arr )
+: unix-send ( s buf len flags -- n )
+    [ native-string>alien ] 2dip f 0 "sendto" "unix.ffi" lookup-word
+    execute( a b c d e f -- n ) ;
+
+: send ( s buf len flags -- n )
+    os windows? [ win-send ] [ unix-send ] if ;
+
+: win-close ( socket -- )
+    "closesocket" "winsock" lookup-word execute( socket -- n ) drop ;
+
+: unix-close ( socket -- )
+    "close-file" "unix" lookup-word execute( fd -- ) ;
+
+: close ( socket -- )
+    os windows? [ win-close ] [ unix-close ] if ;
+
+: http ( host -- arr )
     ! Step 1. Resolve the host.
     80 <inet> resolve-host first
     ! Step 2. Create a socket.
     AF_INET SOCK_STREAM IPPROTO_TCP socket
-    ! Step 3. Connect to the host.
+    ! Step 3. Create a ( -- ) cleanup quotation.
     [
-        swap make-sockaddr/size connect 0 assert=
+        '[ _ close ]
     ]
-    ! Step 4. Send a GET request
     [
-        "GET / HTTP/1.1\r\n\r\n" dup length [ 0 do-send ] keep
-        assert=
-    ]
-    ! Step 5. Recv data into a byte buffer.
-    [
-        100 dup <byte-array> swap [ 0 recv ] 2keep swapd
-        assert=
-    ] tri ;
+        ! Step 3. Crete a ( x -- y ) quotation to do the job.
+        '[
+            _
+            ! Step 4. Connect to the host.
+            [
+                swap make-sockaddr/size connect 0 assert=
+            ]
+            ! Step 5. Send a GET request
+            [
+                "GET / HTTP/1.1\r\n\r\n" dup length [ 0 send ] keep
+                assert=
+            ]
+            ! Step 6. Recv data into a byte buffer.
+            [
+                100 dup <byte-array> swap [ 0 recv ] 2keep swapd
+                assert=
+            ] tri
+        ]
+    ] bi
+    ! Step 7. Wrap it all in a cleanup-protected context and run.
+    swap [ ] cleanup ;
 ```
 
 ### Resolving Host Names
