@@ -22,6 +22,8 @@ Conceptually, a deck should be a stack of cards. There are about 768 decks.
 
 ### What is an inline cache miss?
 
+When a generic method is called with a dispatch parameter it is not used to.
+
 ### What is a write barrier?
 
 It's some kind of system for recording pointers from older generations, such as aging, to younger ones, such as nursery.
