@@ -36,6 +36,8 @@ An object whose main task is to visit entities in Factor. An example of an entit
 
 Objects which Factor's gc follows to find all live objects.
 
+### Why do string objects have an `aux` slot?
+
 #### What are data roots?
 `data_roots` is a vector in `factor_vm` which contains pointers to "saved" objects. Suppose a c++ method pops an object from the data stack. Then there might not be any references to it and it may be eligible for garbage collection which may be triggered when the `allot` function is called. That would be really bad so c++ code needs to ensure that free pointers are referenced from `data_roots` which saves them from collection.
 
