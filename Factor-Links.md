@@ -39,6 +39,7 @@ Not directly about Factor, but good to read if you want to understand how Factor
  * [Garbage Collection and JIT](http://penberg.blogspot.se/2009/07/garbage-collection-and-jit.html)
 * Papers
  * [Compiler Support for Garbage Collection in a Statically Typed Language](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.56.1641)
+* Hacker News
  * [The Bartlett mostly copying collector is just a really neat design](https://news.ycombinator.com/item?id=7741167) (precise gc is probably better)
 
 ### Inline Caches
