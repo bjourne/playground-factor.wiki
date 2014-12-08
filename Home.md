@@ -7,5 +7,6 @@
 * [Factor Links](wiki/factor-links)
 * [GC Notes](wiki/gc-notes)
 * [Code Generation](wiki/code-generation)
+* [[Factor Gotchas]]
 
 
