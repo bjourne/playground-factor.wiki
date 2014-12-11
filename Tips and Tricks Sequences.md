@@ -1,5 +1,17 @@
 Sequence processing [[Tips and tricks]]:
 
+### Getting the Last N Elements of a Sequence Safely
+Use `tail*` to get the last elements of a list:
+```factor
+IN: scratchpad 10 iota 3 tail* .
+{ 7 8 9 }
+```
+If the sequence could be smaller than the number of elements to extract, use the `short` word:
+```factor
+IN: scratchpad 10 iota 50 short tail* .
+{ 0 1 2 3 4 5 6 7 8 9 }
+```
+
 ### Checking if all elements of a sequence are the same
 ```factor
 IN: scratchpad { 1 2 3 } members length 1 <=
