@@ -23,6 +23,19 @@ IN: scratchpad { 1 2 3 } all-equal?
 f
 ```
 
+### Pairing a sequence with itself shifted
+
+Suppose you have a sequence and you want to pair each element in it with its predecessor. 
+
+```factor
+{ 4 9 8 -3 77 8 }
+```
+Should become
+```factor
+{ { 4 f } { 9 4 } { 8 9 } { -3 8 } { 77 -3 } { 8 77 } }
+```
+The first element is paired with `f` because it has no predecessor.
+
 
 ### Checking if a string starts with a prefix
 ```factor
