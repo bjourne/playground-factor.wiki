@@ -34,8 +34,11 @@ Should become
 ```factor
 { { 4 f } { 9 4 } { 8 9 } { -3 8 } { 77 -3 } { 8 77 } }
 ```
-The first element is paired with `f` because it has no predecessor.
-
+The first element is paired with `f` because it has no predecessor. [`sequences.shifted`](http://docs.factorcode.org/content/vocab-sequences.shifted.html) comes to the rescue!
+```factor
+IN: scratchpad { 4 9 8 -3 77 8 } dup 1 f <shifted> zip .
+{ { 4 f } { 9 4 } { 8 9 } { -3 8 } { 77 -3 } { 8 77 } }
+```
 
 ### Checking if a string starts with a prefix
 ```factor
