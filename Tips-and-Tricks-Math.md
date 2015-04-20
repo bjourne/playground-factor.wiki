@@ -18,7 +18,7 @@ IN: scratchpad { 3 4 5 6 } { 10 0 0 20 } v. .
 150
 ```
 
-You can also use the [www.google.se|double-4] vector type for performance intensive calculations:
+You can also use the (double-4)[http://docs.factorcode.org/content/word-double-4,math.vectors.simd.cords.html] vector type for performance intensive calculations:
 
 ### Unpacking a Bitfield
 
