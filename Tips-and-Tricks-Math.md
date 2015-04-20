@@ -8,6 +8,18 @@ IN: scratchpad 138 bits>bytes .
 ```
 I don't know why `bits>bytes` are in private. It's very useful! 
 
+### Fast dot product calculation
+
+Here is the usual way to calculate the dot product between two vectors:
+
+```
+USING: math.vectors ;
+IN: scratchpad { 3 4 5 6 } { 10 0 0 20 } v. .
+150
+```
+
+You can also use the [www.google.se|double-4] vector type for performance intensive calculations:
+
 ### Unpacking a Bitfield
 
 ```factor
