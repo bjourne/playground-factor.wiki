@@ -1,5 +1,7 @@
 Sequence processing [[Tips and tricks]]:
 
+### Testing If a Subsequence is Contained in a Sequence
+
 ### Getting the Last N Elements of a Sequence Safely
 Use `tail*` to get the last elements of a list:
 ```factor
