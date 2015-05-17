@@ -31,6 +31,19 @@ USING: io.directories.hierarchy io.files.info ;
     [ second neg ] sort-with simple-table. ;
 ```
 
+Another variant, finding all .factor files which are not tests nor docs and whose base name does not match the directory they are placed in:
+
+```factor
+! all files
+"." directory-tree-files 
+! only factor files
+[ ".factor" tail? ] filter 
+! except tests and docs
+[ file-stem [ "-tests" tail? ] [ "-docs" tail? ] bi or ] reject 
+! and only if the directory's base name mismatches the files
+[ [ parent-directory file-stem ] [ file-stem ] bi = ] reject
+```
+
 ### Tailing a file
 Running `tail -f /var/log/logfile.1` is common for system administration tasks. Here is how you create a tail utility in Factor:
 
