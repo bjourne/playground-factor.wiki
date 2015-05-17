@@ -1,3 +1,5 @@
+Filesystem [[Tips and Tricks]].
+
 ### Show the File Size(s) of a File
 This code shows two values, the file size in bytes and how many bytes it occupies on disk:
 ```factor
