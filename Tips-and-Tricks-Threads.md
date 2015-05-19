@@ -33,6 +33,9 @@ IN: scratchpad
 This is how you run 10 cooperative threads in parallel:
 
 ```factor
+USING: accessors calendar formatting io kernel math sequences threads ;
+IN: examples.threads.greeters
+
 : greeting ( n -- )
     self id>> "greeting %d from %d...\n" printf flush ;
 : delay ( -- )
@@ -40,8 +43,11 @@ This is how you run 10 cooperative threads in parallel:
 : greeter ( -- )
     10 iota [ greeting delay ] each ;
 
-IN: 10 [ [ greeter ] "printer" spawn drop ] times 
-20 seconds sleep 
+: main ( -- )
+    10 [ [ greeter ] "printer" spawn drop ] times
+    20 seconds sleep ;
+
+MAIN: main
 ```
 If you are using Windows, you might try this little experiment. Replace the `delay` word with:
 ```factor
