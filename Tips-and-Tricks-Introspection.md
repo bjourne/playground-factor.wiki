@@ -118,4 +118,18 @@ IN: scratchpad 10 20 30
 IN: scratchpad 
 ```
 
+You can access the three integers on the stack indirectly using:
+
+```factor
+IN: scratchpad QUALIFIED: vm
+IN: scratchpad context vm:context memory>struct datastack>> <alien> 0 alien-cell
+
+--- Data stack:
+10
+20
+30
+ALIEN: 1e0
+IN: scratchpad 
+```
+
 
