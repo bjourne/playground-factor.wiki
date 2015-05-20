@@ -103,3 +103,19 @@ IN: scratchpad \ foo hack-word
 IN: scratchpad foo
 Goodbye, world!
 ```
+
+### Having fun with the context object
+
+All data structures in the Factor VM can be fiddled with using raw alien memory operations. For example, try this: 
+
+```factor
+IN: scratchpad 10 20 30
+
+--- Data stack:
+10
+20
+30
+IN: scratchpad 
+```
+
+
