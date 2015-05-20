@@ -122,7 +122,8 @@ You can access the three integers on the stack indirectly using:
 
 ```factor
 IN: scratchpad QUALIFIED: vm
-IN: scratchpad context vm:context memory>struct datastack>> <alien> 0 alien-cell
+IN: scratchpad context vm:context memory>struct datastack>> 
+<alien> 0 alien-cell
 
 --- Data stack:
 10
