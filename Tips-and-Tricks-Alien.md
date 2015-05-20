@@ -1,5 +1,7 @@
 Alien FFI [[Tips and Tricks]]:
 
+### Reading a cell from an arbitrary memory address
+
 ### Using alien callbacks
 
 The alien FFI is very intuitive, but figuring out how callbacks are supposed to work can be tricky. The below code demonstrates how one can call the libc function `qsort` which expects a callback comparator parameter:
