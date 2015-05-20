@@ -132,5 +132,9 @@ IN: scratchpad context vm:context memory>struct datastack>>
 ALIEN: 1e0
 IN: scratchpad 
 ```
-
+`1e0` is hexadecimal ofcourse and if we shift it down its four tag bits we attain the number that previously was the top stack item.
+```factor
+IN: 0x1e0 -4 shift .
+30
+```
 
