@@ -1,5 +1,7 @@
 ## Tricks and Non-obvious Patterns
 
+### Getting the vocabs own path
+
 ### Check the type of a tuple
 Very simple:
 ```factor
