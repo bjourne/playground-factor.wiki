@@ -41,6 +41,11 @@ The first element is paired with `f` because it has no predecessor. [`sequences.
 IN: scratchpad { 4 9 8 -3 77 8 } dup 1 f <shifted> zip .
 { { 4 f } { 9 4 } { 8 9 } { -3 8 } { 77 -3 } { 8 77 } }
 ```
+You can also pair the elements with their successors:
+```factor
+IN: scratchpad { 4 9 8 -3 77 8 } dup 1 f <shifted> zip .
+{ { 4 9 } { 9 8 } { 8 -3 } { -3 77 } { 77 8 } { 8 f } }
+```
 
 ### Checking if a string starts with a prefix
 ```factor
