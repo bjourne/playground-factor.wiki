@@ -1,5 +1,23 @@
 Filesystem [[Tips and Tricks]].
 
+### Reading from a file into a struct ###
+For example, you might want to read a GIF files header into a struct. Your struct might look like this:
+```factor
+STRUCT: gif-header
+    { id char[6] }
+    { width ushort }
+    { height ushort } ;
+```
+Then just open the file and use `read-struct`:
+```factor
+"/path/to/file.gif" binary [ gif-header read-struct ] with-file-reader .
+S{ gif-header
+    { id char-array{ 71 73 70 56 57 97 } }
+    { width 230 }
+    { height 334 }
+}
+```
+
 ### Show the File Size(s) of a File
 This code shows two values, the file size in bytes and how many bytes it occupies on disk:
 ```factor
