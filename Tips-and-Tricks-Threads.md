@@ -1,5 +1,9 @@
 Threading and concurrency [[Tips and Tricks]].
 
+### Killing a Thread
+
+When you just want to shot it down in cold blood.
+
 ### Inspecting a Threads Dynamic Variables
 
 Each thread has its own dynamic variables. You can trivially verify it by running the following code:
