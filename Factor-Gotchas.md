@@ -14,3 +14,11 @@ Then:
 1 2 foo boa dup 3 >>bar
 ```
 Will result in the datastack containing two tuple references both pointing to the same tuple. In many languages, tuples are immutable but that is not the case in Factor. Personally, I think it's one of the big design mistakes of the language but that is just how it is. And it is undeniably so that mutability is much better for performance (both memory and speed) than immutable data structures.
+
+### Hashmaps are not ordered
+
+If you do this:
+```factor
+H{ .... } values
+```
+You can't expect that the sequence you get out is in the same order every time.
