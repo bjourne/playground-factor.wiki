@@ -12,4 +12,14 @@ Type :help for debugging help.
 IN: scratchpad 
 ```
 
+Under the hood, this just calls the `special-object` `ERROR-HANDLER-QUOT`:
+```factor
+IN: scratchpad "hello" ERROR-HANDLER-QUOT special-object call
+hello
+
+Type :help for debugging help.
+IN: scratchpad 
+```
+
+
 
