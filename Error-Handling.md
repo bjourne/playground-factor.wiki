@@ -1,0 +1,1 @@
+This page describes **error handling** in Factor.
