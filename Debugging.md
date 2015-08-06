@@ -1,1 +1,1 @@
-Strategies for debugging crashes in Factor.
+Strategies for debugging crashes in Factor. See also [[Bootstrapping]]
