@@ -138,3 +138,18 @@ IN: 0x1e0 -4 shift .
 30
 ```
 
+### Creating a fake callstack overflow
+This recipe uses the same techniques as demonstrated in the previous one.
+
+```factor
+IN: scratchpad
+    ! Load the context
+    context vm:context memory>struct 
+    ! Get the address to the start of the callstack segment
+    callstack-region>> start>> 
+    ! Attempt to write to a location two cells
+    2 cells - <alien> 0 alien-unsigned-1
+Call stack overflow
+
+Type :help for debugging help.
+```
