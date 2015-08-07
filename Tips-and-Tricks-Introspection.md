@@ -153,3 +153,5 @@ Call stack overflow
 
 Type :help for debugging help.
 ```
+### Loading the VM struct
+Getting hold of the address to the vm instance is a little harder than the context. But still not that hard.
