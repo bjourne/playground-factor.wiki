@@ -1,4 +1,4 @@
-Introspection [[Tips and tricks]]
+Introspection [[Tips and tricks]]. Factor allows you not only to introspect mundane stuff, like the names of the slots of a tuple which is about the amount of introspection you can do in Java. It allows you to introspect every part of the running system, like the code heap, garbage collector and so on.
 
 ### See the Generated Assembler Code
 Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
