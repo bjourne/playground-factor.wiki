@@ -154,4 +154,16 @@ Call stack overflow
 Type :help for debugging help.
 ```
 ### Loading the VM struct
-Getting hold of the address to the vm instance is a little harder than the context. But still not that hard.
+Getting hold of the address to the vm instance is a little harder than the context. But still not that hard. First write a word to fetch the address. This one only works on `x86.64`, I have to look it up to see how you do it on `x86.32`:
+```factor
+: vm-addr ( -- addr ) 
+    void* { } cdecl [ RAX vm-reg MOV ] alien-assembly ;
+```
+Then
+```factor
+IN: scratchpad QUALIFIED: vm
+IN: scratchpad vm-addr vm:vm memory>struct
+
+--- Data stack:
+S{ vm f ~context~ ~context~ ~zone~ 139836174926864...
+```
