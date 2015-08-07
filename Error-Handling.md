@@ -1,7 +1,6 @@
 This page describes **error handling** in Factor. The errors can be divided into three groups, soft, hard and unrecoverable. 
 
 # Soft Errors
-
 A soft error is one that originates with a call to the [`throw`](http://docs.factorcode.org/content/word-throw,kernel.html) word. You can trigger a soft error easily:
 
 ```factor
@@ -21,5 +20,11 @@ Type :help for debugging help.
 IN: scratchpad 
 ```
 
+# Hard Errors
+Hard errors, in contrast to soft errors, are not produced by the VM but by the operating system. They can be created like this:
+```factor
+IN: scratchpad 0 <alien> 0 alien-unsigned-1
+Memory protection fault at address 0
 
-
+Type :help for debugging help.
+```
