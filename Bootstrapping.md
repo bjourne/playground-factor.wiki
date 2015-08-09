@@ -44,7 +44,7 @@ The method does some preparatory work and then starts executing the `OBJ_STARTUP
     ] %
 ```
 
-Almost all it does is to figure out where the `basis/bootstrap/stage2.factor` file is and run it.
+Almost all it does is to figure out where the [`basis/bootstrap/stage2.factor`](https://github.com/slavapestov/factor/blob/master/basis/bootstrap/stage2.factor) file is and run it.
 
 ### Second Bootstrap Stage
 
