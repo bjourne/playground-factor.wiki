@@ -132,3 +132,5 @@ The solution is to generate a new boot image while making sure that, whatever co
 ### Creating the Bootstrap Image
 
 When you have a running Factor VM you can create a bootstrap image using `make-my-image`. It runs the file `resource:/core/bootstrap/stage1.factor` which sets the startup quotation (`OBJ-STARTUP-QUOT`) and a bunch of other special objects for the generated image.
+
+The file `vocab:bootstrap/primitives.factor` is also run as a script to create primitives and other basic runtime structures. From there, a file in `basis/bootstrap/assembler/*` is run to compile assembler code for special objects for the requested architecture.
