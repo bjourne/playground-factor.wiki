@@ -127,3 +127,8 @@ The most time intensive part of the bootstrap process is loading and compiling t
     Starting low level debugger...
 
 The solution is to generate a new boot image while making sure that, whatever code that was changed to add `callback-destructor`, is loaded.
+
+
+### Creating the Bootstrap Image
+
+When you have a running Factor VM you can create a bootstrap image using `make-my-image`. It runs the file `resource:/core/bootstrap/stage1.factor` which sets the startup quotation (`OBJ-STARTUP-QUOT`) and a bunch of other special objects for the generated image.
