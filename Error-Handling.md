@@ -44,6 +44,8 @@ IN: scratchpad catchstack* length .
 ```
 But if you nest three `recover` blocks in each other, you add three more:
 ```factor
-IN: scratchpad [ [ [ catchstack* length ] [ ] recover ] [ ] recover ] [ ] recover .
+IN: scratchpad [ 
+    [ [ catchstack* length ] [ ] recover ] [ ] recover 
+] [ ] recover .
 6
 ```
