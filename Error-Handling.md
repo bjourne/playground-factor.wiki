@@ -19,6 +19,13 @@ hello
 Type :help for debugging help.
 IN: scratchpad 
 ```
+And under that quotations hood, it just sets three global dynamic variables and calls `rethrow` with the error:
+```factor
+IN: scratchpad "hello" rethrow
+hello
+
+Type :help for debugging help.
+```
 
 # Hard Errors
 Hard errors, in contrast to soft errors, are not produced by the VM but by the operating system. They can be created like this:
