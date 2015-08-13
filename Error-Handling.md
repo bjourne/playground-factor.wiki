@@ -35,3 +35,15 @@ Memory protection fault at address 0
 
 Type :help for debugging help.
 ```
+
+# The Catchstack
+The catchstack can be seen as a stack of recover frames. Each `recover` block add another frames to the stack. Normally in the listener, there are three sets of frames:
+```factor
+IN: scratchpad catchstack* length .
+3
+```
+But if you nest three `recover` blocks in each other, you add three more:
+```factor
+IN: scratchpad [ [ [ catchstack* length ] [ ] recover ] [ ] recover ] [ ] recover .
+6
+```
