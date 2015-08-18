@@ -1,5 +1,24 @@
 Introspection [[Tips and tricks]]. Factor allows you not only to introspect mundane stuff, like the names of the slots of a tuple which is about the amount of introspection you can do in Java. It allows you to introspect every part of the running system, like the code heap, garbage collector and so on.
 
+### Inspecting a Word Relcations
+```factor
+! Get the address to the relocation slot in the code block
+\ slot<< word-code drop 1 cells - 
+! Read the cell at that address and untag the pointer to the byte array
+<alien> 0 alien-cell alien-address 15 unmask
+! The byte arrays payload is two cells in
+[ 2 cells + <alien> ]
+! Size of the byte array is a fixnum one cell in
+[ 1 cells + <alien> 0 alien-cell alien-address -4 shift ] bi 
+! Make an array object
+<direct-uchar-array>
+```
+
+
+
+<alien> 0 alien-cell alien-address 15 unmask <alien> [ alien-address 2 cells + <alien> ] [ 1 cells alien-cell alien-address -4 shift ] bi <direct-uchar-array>
+
+
 ### See the Generated Assembler Code
 Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
 
