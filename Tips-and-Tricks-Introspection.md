@@ -1,6 +1,6 @@
 Introspection [[Tips and tricks]]. Factor allows you not only to introspect mundane stuff, like the names of the slots of a tuple which is about the amount of introspection you can do in Java. It allows you to introspect every part of the running system, like the code heap, garbage collector and so on.
 
-### Inspecting a Word Relcations
+### Inspecting a Word Relocations
 ```factor
 ! Get the address to the relocation slot in the code block
 \ slot<< word-code drop 1 cells - 
