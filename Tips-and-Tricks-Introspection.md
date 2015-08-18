@@ -12,7 +12,7 @@ Here is how you get at the relocations:
 ! Size of the byte array is a fixnum one cell in
 [ 1 cells + <alien> 0 alien-cell alien-address -4 shift ] bi 
 ! Make an array object
-<direct-uchar-array>
+memory>byte-array
 ```
 
 
