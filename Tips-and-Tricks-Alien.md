@@ -1,6 +1,13 @@
 Alien FFI [[Tips and Tricks]]:
 
 ### Reading a cell from an arbitrary memory address
+```factor
+IN: scratchpad 0x1234 <alien> 0 alien-cell
+Memory protection fault at address 1234
+
+Type :help for debugging help.
+``` 
+Of course, the address 0x1234 is not readable so you get a memory protection fault in this case.
 
 ### Using alien callbacks
 
