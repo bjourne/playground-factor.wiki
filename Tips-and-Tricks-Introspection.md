@@ -15,10 +15,14 @@ Here is how you get at the relocations:
 memory>byte-array
 ```
 
-
-
-<alien> 0 alien-cell alien-address 15 unmask <alien> [ alien-address 2 cells + <alien> ] [ 1 cells alien-cell alien-address -4 shift ] bi <direct-uchar-array>
-
+Using a very similar method, you can find a words parameters:
+```factor
+\ callstack>array word-code drop 2 cells - 
+<alien> 0 alien-cell alien-address 15 unmask 
+[ 2 cells + <alien> ] 
+[ 1 cells + <alien> 0 alien-cell alien-address -4 shift ] bi 
+<direct-uint-array>
+```
 
 ### See the Generated Assembler Code
 Suppose you create a function, `hyp`, and want to see what assembler code Factor generates for it: 
