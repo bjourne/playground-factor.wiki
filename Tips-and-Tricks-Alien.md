@@ -36,10 +36,11 @@ SPECIALIZED-ARRAY: uint
 
 CALLBACK: int comparer ( void* arg1, void* arg2 ) ;
 
+: (comparer) ( x y -- z )
+    [ 0 alien-unsigned-4 ] bi@ key-side ;
+
 : <comparer> ( -- alien )
-    [
-        [ 0 alien-unsigned-4 ] bi@ key-side
-    ] comparer ;
+    [ (comparer) ] comparer ;
 
 : random-array ( length -- seq )
     [ 100 random ] replicate ;
@@ -57,6 +58,12 @@ uint-array{ 6 22 24 46 63 65 74 76 83 90 }
 
 Obviously, using Factor's native sorting features are much better.
 
+Note that the given code is not completely safe. A fun experiment might be to replace the implementation of `(comparer)` with:
+```factor
+: (comparer) ( x y -- z )
+    minor-gc [ 0 alien-unsigned-4 ] bi@ key-side ;
+```
+What happens and why?
 
 ### Writing assembler code
 
