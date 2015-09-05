@@ -1,5 +1,11 @@
 Alien FFI [[Tips and Tricks]]:
 
+### Size of a struct in bytes
+```factor
+IN: scratchpad 0 0 50 50 <GpRect> class-of heap-size .
+16
+```
+
 ### Reading a cell from an arbitrary memory address
 ```factor
 IN: scratchpad 0x1234 <alien> 0 alien-cell
