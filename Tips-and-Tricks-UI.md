@@ -1,5 +1,7 @@
 UI [[Tips and Tricks]].
 
+### Modal Dialog
+
 ### Text File Viewer
 ```factor
 USING: accessors fry io.encodings.utf8 io.files kernel ui ui.gadgets.editors
