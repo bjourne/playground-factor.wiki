@@ -144,14 +144,13 @@ IN: "foo    \u0000a0bar\u00205Fmeh" "\\s" pcre:split .
 
 *See [[Tips and Tricks/Threads]]*
 
-
-
-
 ## Socket Programming
 
 *See [[Tips and Tricks/Sockets]]*
 
 ## UI
+
+*See [[Tips and Tricks/UI]]*
 
 ### Text File Viewer
 ```factor
