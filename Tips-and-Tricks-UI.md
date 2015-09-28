@@ -74,3 +74,35 @@ IN: examples.ui.tail-editor
 
 IN: scratchpad "/path/to/log.1" tail-file-in-window
 ```
+
+## Writing GTK Applications
+Sometimes you might not want to use Factors cross-platform toolkit and instead write native GTK applications. 
+
+### "Hello, World" in GTK
+```factor
+USING: alien.c-types alien.data alien.strings
+gobject-introspection.standard-types gtk.ffi io.encodings.utf8 kernel
+ui.backend.gtk ;
+IN: examples.ui.gtk
+
+: start-gtk ( -- )
+    0 gint <ref> f void* <ref> gtk_init ;
+
+: connect-signals ( win -- )
+    "delete-event" [ 3drop gtk_main_quit t ]
+    GtkWidget:delete-event connect-signal ;
+
+: setup-gtk ( -- )
+    GTK_WINDOW_TOPLEVEL gtk_window_new
+    [
+        "Hello, World!" utf8 string>alien gtk_button_new_with_label
+        gtk_container_add
+    ]
+    [ connect-signals ]
+    [ gtk_widget_show_all ] tri ;
+
+: main ( -- )
+    start-gtk setup-gtk gtk_main ;
+
+MAIN: main
+```
