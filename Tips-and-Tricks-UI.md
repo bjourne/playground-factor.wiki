@@ -106,3 +106,67 @@ IN: examples.ui.gtk
 
 MAIN: main
 ```
+
+### Signal Handling with User Data
+A little more complex example. 
+```factor
+! Demonstrates how to write a GTK application in Factor.
+USING: alien.c-types alien.data alien.strings arrays formatting
+gobject-introspection.standard-types gtk.ffi io.encodings.utf8 kernel
+locals sequences ui.backend.gtk ;
+IN: examples.ui.gtk.input
+
+: string>gtk ( str -- alien )
+    utf8 string>alien ;
+
+: gtk>string ( alien -- str )
+    utf8 alien>string ;
+
+: start-gtk ( -- )
+    0 gint <ref> f void* <ref> gtk_init ;
+
+: connect-signals ( win -- )
+    "delete-event" [ 3drop gtk_main_quit t ]
+    GtkWidget:delete-event connect-signal ;
+
+: show-info-dialog ( text -- )
+    f GTK_DIALOG_MODAL GTK_MESSAGE_INFO GTK_BUTTONS_OK f f
+    gtk_message_dialog_new
+    [ swap string>gtk gtk_message_dialog_set_markup ]
+    [ gtk_dialog_run drop ]
+    [ gtk_widget_destroy ] tri ;
+
+: button-press ( button user_data -- )
+    nip gtk_entry_get_text gtk>string
+    "Hello, %s! How are you doing?" sprintf show-info-dialog ;
+
+: <button> ( str -- button )
+    string>gtk gtk_button_new_with_label ;
+
+:: setup-click-signal ( data button quot -- )
+    button "clicked" quot GtkButton:clicked data
+    connect-signal-with-data ; inline
+
+: setup-button ( entry -- button )
+    "Press me!" <button> [ [ button-press ] setup-click-signal ] keep ;
+
+: make-hbox ( widgets -- hbox )
+    f 0 gtk_hbox_new dup rot [ t t 0 gtk_box_pack_start ] with each ;
+
+: setup-widgets ( -- layout )
+    "Enter your name:" string>gtk gtk_label_new
+    gtk_entry_new
+    dup setup-button
+    3array make-hbox ;
+
+: setup-gtk ( -- )
+    GTK_WINDOW_TOPLEVEL gtk_window_new
+    [ setup-widgets gtk_container_add ]
+    [ connect-signals ]
+    [ gtk_widget_show_all ] tri ;
+
+: main ( -- )
+    start-gtk setup-gtk gtk_main ;
+
+MAIN: main
+```
