@@ -8,7 +8,13 @@ IN: scratchpad 100 iota 50 cut
 { 0 1 2 3 4 5 6 7 8 9 10 11 12 13 ~36 more~ }
 { 50 51 52 53 54 55 56 57 58 59 60 61 62 63 ~36 more~ }
 ```
-But if the sequence length is less than 50, then `cut` will throw an error.
+But if the sequence length is less than 50, then `cut` will throw an error. So then you use the `short` word:
+```factor
+IN: scratchpad 20 iota 50 short cut
+{ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 ~6 more~ }
+{ }
+```
+You can also use the `short` word in combination with `cut*`.
 
 ### Testing If a Subsequence is Contained in a Sequence
 
