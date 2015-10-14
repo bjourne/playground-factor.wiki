@@ -1,5 +1,15 @@
 Sequence processing [[Tips and tricks]]:
 
+### Splitting a sequence that might be to short
+Say you want to split an arbitrary sequence so that new list is created with the 50 first elements and the remainder in the second list. Then you can write
+```factor
+IN: scratchpad 100 iota 50 cut
+--- Data stack:
+{ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 ~36 more~ }
+{ 50 51 52 53 54 55 56 57 58 59 60 61 62 63 ~36 more~ }
+```
+But if the sequence length is less than 50, then `cut` will throw an error.
+
 ### Testing If a Subsequence is Contained in a Sequence
 
 ### Getting the Last N Elements of a Sequence Safely
