@@ -1,5 +1,9 @@
 Alien FFI [[Tips and Tricks]]:
 
+
+### Iterating a byte array as a 32-bit array
+Suppose you have a `byte-array` and you want to iterate it not byte for byte, but instead each 32 bit integer in it.
+
 ### Size of a struct in bytes
 ```factor
 IN: scratchpad 0 0 50 50 <GpRect> class-of heap-size .
