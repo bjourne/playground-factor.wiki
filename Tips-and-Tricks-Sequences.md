@@ -18,6 +18,14 @@ You can also use the `short` word in combination with `cut*`.
 
 ### Testing If a Subsequence is Contained in a Sequence
 
+Use the `subseq?` word for testing and `start` to get the start-index of the first subsequence in the sequence.
+```factor
+IN: scratchpad "birth" "it's your birthday" subseq? .
+t
+IN: scratchpad "birth" "it's your birthday" start
+10
+```
+
 ### Getting the Last N Elements of a Sequence Safely
 Use `tail*` to get the last elements of a list:
 ```factor
