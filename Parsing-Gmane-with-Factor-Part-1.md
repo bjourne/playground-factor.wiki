@@ -4,16 +4,16 @@ _Much of the information for this section comes from the [Factor/DB](http://conc
 
 In this part, we'll write a _vocabulary_ (that's Factor lingo for module) to interact with a simple [SQLite](http://www.sqlite.org/) database. We'll also define a mapping between the database table and Factor's [tuple](http://docs.factorcode.org/content/article-tuples.html) objects.
 
-Here I'd like to mention that, while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not at all how it was developed. :) I tried various approaches, changed the schema several times, had to go back and forth and ran into many dead ends while figuring out how to best structure the code. All that is omitted from this text which otherwise would have been far too long. But it is worth keeping in mind when you develop your own code that it doesn't have to be perfect the first time. 
+Here I'd like to mention that, while this tutorial presents the construction of this program as a discrete series of steps that neatly takes you from nothing to complete program, that is not at all how it was developed. :) I tried various approaches, changed the schema several times, had to go back and forth and ran into many dead ends while figuring out how to best structure the code. All that is omitted from this text which otherwise would have been far too long. But it is worth keeping in mind when you develop your own code that it doesn't have to be perfect the first time.
 
-I also recommend that you actually _type the code_. Computers these days all come with handy copy-paste functionality which you could use to write the code -- or just clone this repository and be done with it, then you don't have to write anything! But it is my firm belief that the act of typing code is extremely important to learning programming languages. It has something to do with committing the idioms of the language to the muscle memory of the hands, and being able to appreciate succinctly expressed algorithms because they requires less effort to type.  
+I also recommend that you actually _type the code_. Computers these days all come with handy copy-paste functionality which you could use to write the code -- or just clone this repository and be done with it, then you don't have to write anything! But it is my firm belief that the act of typing code is extremely important to learning programming languages. It has something to do with committing the idioms of the language to the muscle memory of the hands, and being able to appreciate succinctly expressed algorithms because they require less effort to type.
 
 Enough with the chatting, let's get started!
 
 ## Making sure SQLite works
 
 Create a new vocabulary with the path `gmane/db/db.factor` with the following contents:
-    
+
 ```factor
 USING:
     db db.sqlite
@@ -31,7 +31,7 @@ After you've ensured that it compiles switch to the listener by pressing `C-c C-
 ```factor
 IN: scratchpad USE: gmane.db
 IN: scratchpad [ ] with-mydb
-IN: scratchpad    
+IN: scratchpad
 ```
 
 ### Missing `sqlite3_open`
@@ -46,7 +46,7 @@ Next, we want to define the columns for the table in the SQLite database that wi
 
 ```factor
 USING:
-    db db.sqlite db.tuples db.types 
+    db db.sqlite db.tuples db.types
     kernel ;
 IN: gmane.db
 
@@ -66,12 +66,12 @@ mail "mail" {
     "gmane.db" <sqlite-db> swap with-db ; inline
 ```
 
-A tuple is like a record or struct in other programming languages. I think most of the columns are self-explanatory, except for `mid` which is the **m**essage **id** of the mail set by gmane and `group` which is the name of the newsgroup the email was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020. According to gmane the newsgroup is "gmane.comp.lang.factor.general," but since all newsgroup gmane knows about starts with the "gmane." prefix it is redundant and can be omitted.
+A tuple is like a record or struct in other programming languages. I think most of the columns are self-explanatory, except for `mid` which is the **m**essage **id** of the mail set by gmane and `group` which is the name of the newsgroup the email was sent to. [This message](http://article.gmane.org/gmane.comp.lang.factor.general/3020) for example, has group "comp.lang.factor.general" and mid 3020. According to gmane the newsgroup is "gmane.comp.lang.factor.general," but since all newsgroups gmane knows about start with the "gmane." prefix it is redundant and can be omitted.
 
 [`define-persistent`](http://docs.factorcode.org/content/word-define-persistent,db.tuples.html) call is what associates the tuple with a table in the SQLite database. It is a form of the [active record pattern](http://en.wikipedia.org/wiki/Active_record_pattern) and serves the same purpose as, say, SQLAlchemy's [declarative extension](http://docs.sqlalchemy.org/en/latest/orm/extensions/declarative.html) does in Python.
 
 ## Generating Garbage Mails
-Now that we have the database table in place, lets write some functions to create random data to store in the database -- just so that we have something to play with before continuing on with building the scraper. Add all three functions below to the bottom of `db.factor`:
+Now that we have the database table in place, let's write some functions to create random data to store in the database -- just so that we have something to play with before continuing on with building the scraper. Add all three functions below to the bottom of `db.factor`:
 
 ```factor
 : ascii-lower ( -- seq )
@@ -84,7 +84,7 @@ Now that we have the database table in place, lets write some functions to creat
     f
     5000 random
     10 random-ascii
-    now 1000 random 500 - days time+ 
+    now 1000 random 500 - days time+
     { 15 30 80 } [ random-ascii ] map first3
     mail boa ;
 ```
@@ -97,12 +97,12 @@ Let's try this code out in the listener and insert some mails:
 IN: scratchpad USE: gmane.db
 IN: scratchpad USE: db.tuples
 IN: scratchpad [ mail create-table ] with-mydb
-! Each time you run the line below, a new mail gets inserted 
+! Each time you run the line below, a new mail gets inserted
 IN: scratchpad [ random-mail insert-tuple ] with-mydb
 ! List contents of the table
 IN: scratchpad [ T{ mail } select-tuples ] with-mydb .
 ```
-If you have forget any of the required USE statements, Factor will tell you which word it can not find and helpfully suggest vocabularies to import. In fact, Factor's missing vocabulary hints are so good that I won't bother with explicitly listing which imports you need. It's really easy to figure out by compiling the code.
+If you forgot any of the required USE statements, Factor will tell you which word it cannot find and helpfully suggest vocabularies to import. In fact, Factor's missing vocabulary hints are so good that I won't bother with explicitly listing which imports you need. It's really easy to figure out by compiling the code.
 
 As a last step, let's add a function to insert mails so that we don't have to call `insert-tuple` and `with-mydb` directly:
 
@@ -110,7 +110,7 @@ As a last step, let's add a function to insert mails so that we don't have to ca
 : insert-mail ( mail -- id )
     '[ _ insert-tuple last-insert-id ] with-mydb ;
 ```
-To compile it, you need to add the `fry` module to enable [fried quotations](http://docs.factorcode.org/content/article-fry.html). 
+To compile it, you need to add the `fry` module to enable [fried quotations](http://docs.factorcode.org/content/article-fry.html).
 
 What happens in the word is that the fried quotation binds the mail instance on the stack and emits a new quotation that inserts the mail tuple and then returns the database generated id of the inserted row. Right now, we have no use of the database id but it will become useful to us later on. That whole quotation is then shipped to `with-mydb` which can be seen as a context manager in which code that operates on a database is run.
 
@@ -122,7 +122,7 @@ IN: scratchpad random-mail insert-mail
 27
 ```
 
-Finally, we add a simple utility function to check if a given mail exists in the database 
+Finally, we add a simple utility function to check if a given mail exists in the database
 
 ```factor
 : mail-exists? ( mid group -- mail/f )
