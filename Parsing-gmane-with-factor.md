@@ -3,7 +3,7 @@ This is an introductory tutorial to the [Factor](http://factorcode.org/) program
 ## Why Factor?
 Because learning a new language that is foreign to most mainstream languages is heaps of fun! Factor's syntax is not similar to Java, C#, Python, Haskell, Erlang, Lisp or any popular language. Perhaps one could describe it as "lisp-like without thousands of parentheses." It's semantics are strongly dynamically typed meaning that it is easy to write generic code, but the runtime system prevents you from doing stupid things like adding a string to a number. 
 
-Factor is stack-based like Forth, but that's is where the similarities ends. Factor is functional (although not purely functional) and high-level, Forth is low-level and imperative. It's most important feature is being concatenative like [J](http://www.jsoftware.com/) and APL. 
+Factor is stack-based like Forth, but that's where the similarities end. Factor is functional (although not purely functional) and high-level, Forth is low-level and imperative. Its most important feature is being concatenative like [J](http://www.jsoftware.com/) and APL. 
 
 Thanks to its concatenative and postfix nature, it requires amazingly little code to express algorithms that would be much more verbose in other languages. 
 
@@ -19,7 +19,7 @@ Factor forces you to write code in point-free style. That is, without named vari
 Stable version of Factor is at 0.96 so there is not even a 1.0 release yet. Therefore it is pretty likely that code you write today will not work in the future because breaking changes may be introduced in Factor itself or its standard library.
 
 ## Typographical Conventions and Factor Specific Terms
-Factor makes it easy to interactively experiment using its _listener_ which is what its interactive interpreter is called. In other languages it is known as the [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). Snippets you are supposed to type into the listener looks like this:
+Factor makes it easy to interactively experiment using its _listener_ which is what its interactive interpreter is called. In other languages it is known as the [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). Snippets you are supposed to type into the listener look like this:
 ```factor
 >> 10 iota [ sq ] map 
 
@@ -27,14 +27,14 @@ Factor makes it easy to interactively experiment using its _listener_ which is w
 { 0 1 4 9 16 25 36 49 64 81 }
 IN: scratchpad 
 ```
-`>>` represents Factors listener prompt. Usually it is the string `IN: scratchpad`. The `10 iota [ sq ] map` is the string to be entered and the text after is what the listener replies with. All other code examples are meant to be placed inside a _vocabulary_. A vocabulary is the same thing as a Factor module which just is a source file with the .factor extension. I consider the terms vocabulary and module synonyms and will use them interchangeably, though "module" may be more familiar to programmers coming from other languages. 
+`>>` represents Factors listener prompt. Usually it is the string `IN: scratchpad`. The `10 iota [ sq ] map` is the string to be entered and the text after is what the listener replies with. All other code examples are meant to be placed inside a _vocabulary_. A vocabulary is the same thing as a Factor module which is just a source file with the .factor extension. I consider the terms vocabulary and module synonyms and will use them interchangeably, though "module" may be more familiar to programmers coming from other languages. 
 
 It is the same with _word_ and function.  
 
 ## About the Program
 The program we will build is a simple scraper that scrapes the [Gmane mailing list archive](http://gmane.org/) and stores the mails in a [SQLite](http://www.sqlite.org/) database. A presumptive user can then read the scraped emails from within Factor's listener.
 
-Gmane already has a great web interface, so the program isn't very practical, but it demonstrates some important concepts with which one could writer a scraper for any other site:
+Gmane already has a great web interface, so the program isn't very practical, but it demonstrates some important concepts with which one could write a scraper for any other site:
 
 * How to scrape html pages
 * How to query a database
