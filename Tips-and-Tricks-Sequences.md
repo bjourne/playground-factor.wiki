@@ -91,6 +91,14 @@ IN: scratchpad { { 1 2 3 4 } { "a" "b" "c" "d" } { 8 8 8 8 } } flip .
 { { 1 "a" 8 } { 2 "b" 8 } { 3 "c" 8 } { 4 "d" 8 } }
 ```
 
+If the sequences lengths are unequal, the output is truncated to the shortest:
+```factor
+IN: scratchpad { 1 2 3 } { 4 } zip .
+{ { 1 4 } }
+```
+Is there a zip with padding behavious?
+
+
 ### Uniquifying a list
 
 ```factor
