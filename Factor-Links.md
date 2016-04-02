@@ -48,5 +48,5 @@ Not directly about Factor, but good to read if you want to understand how Factor
  * [High Performance JavaScript Engine](https://www.youtube.com/watch?v=FrufJFBSoQY) (~19:40-28:00)
 
 ### Register Allocation
-* LLVM Project
+* Jakob Stoklund Olesen 
  * [Greedy Register Allocation in LLVM 3.0](http://blog.llvm.org/2011/09/greedy-register-allocation-in-llvm-30.html)
