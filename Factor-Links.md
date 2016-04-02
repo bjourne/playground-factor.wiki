@@ -1,6 +1,5 @@
 Read and watch these to learn more about Factor.
 
-* http://micsymposium.org/mics_2009_proceedings/mics2009_submission_72.pdf
 * [Factor: an extensible interactive language](https://www.youtube.com/watch?v=f_0QlhYlS8g)
 * [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.se/2012/02/why-concatenative-programming-matters.html)
 * [The Theory of Concatenative Combinators](http://tunes.org/~iepos/joy.html)
@@ -14,6 +13,11 @@ Read and watch these to learn more about Factor.
  * [New low-level optimizer and code generator](http://factor-language.blogspot.se/2008/11/new-low-level-optimizer-and-code.html)
  * [Factor: Instruction scheduling for register pressure](http://www.reddit.com/r/programming/comments/b0tl0/factor_instruction_scheduling_for_register/)
  * [Global float unboxing and some other optimizations](http://factor-language.blogspot.se/2009/08/global-float-unboxing-and-some-other.html)
+
+### General
+* Daniel Ehrenberg
+ * [Pattern matching in concatenative programming
+languages](http://micsymposium.org/mics_2009_proceedings/mics2009_submission_72.pdf)
 
 ### Syntax
 
