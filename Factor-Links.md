@@ -50,3 +50,5 @@ Not directly about Factor, but good to read if you want to understand how Factor
 ### Register Allocation
 * Jakob Stoklund Olesen 
  * [Greedy Register Allocation in LLVM 3.0](http://blog.llvm.org/2011/09/greedy-register-allocation-in-llvm-30.html)
+* Massimiliano Poletto , Vivek Sarkar
+ * [Linear Scan Register Allocation (1999)](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.27.2462)
