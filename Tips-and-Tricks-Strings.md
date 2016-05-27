@@ -1,3 +1,5 @@
+Sequence handling [[Tips and tricks]]:
+
 ### Split a String on Whitespace
 This is an incredibly common task that might not be obvious how to do in Factor. Python has a handy `split()` method on strings that you can use:
 
