@@ -1,6 +1,6 @@
 Sequence processing [[Tips and tricks]]:
 
-### Splitting a sequence that might be to short
+### Splitting a sequence that might be too short
 Say you want to split an arbitrary sequence so that new list is created with the 50 first elements and the remainder in the second list. Then you can write
 ```factor
 IN: scratchpad 100 iota 50 cut
