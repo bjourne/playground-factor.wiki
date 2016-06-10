@@ -2,7 +2,7 @@ Threading and concurrency [[Tips and Tricks]].
 
 ### Killing a Thread
 
-When you just want to shot it down in cold blood.
+When you just want to shoot it down in cold blood.
 
 ### Inspecting a Threads Dynamic Variables
 
