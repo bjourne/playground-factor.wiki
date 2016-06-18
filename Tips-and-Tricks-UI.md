@@ -9,6 +9,8 @@ Suppose you have a gadget and you want to quickly view it in a window:
 IN: scratchpad "Hello, world!" <label> demo-gadget
 IN: scratchpad "Hello, world!" <editor> 
     [ set-editor-string ] keep demo-gadget
+IN: scratchpad "/etc/passwd" utf8 file-contents <multiline-editor> 
+    [ set-editor-string ] keep demo-gadget
 ```
 
 ### Modal Dialog
