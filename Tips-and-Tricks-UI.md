@@ -1,5 +1,14 @@
 UI [[Tips and Tricks]].
 
+### Testing a gadget
+Suppose you have a gadget and you want to quickly view it in a window:
+```factor
+: demo-gadget ( gadget -- )
+    '[ _ "test" open-window ] with-ui
+
+IN: scratchpad "Hello, world!" <label> demo-gadget
+```
+
 ### Modal Dialog
 ```factor
 USING: accessors fry ui ui.gadgets.editors ui.gadgets.labels
