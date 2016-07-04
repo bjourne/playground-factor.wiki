@@ -1,5 +1,10 @@
 Web programming [[Tips and Tricks]]. This page is for Factor's high-level http and html facilities, for low-level stuff see [[Tips and Tricks/Sockets]].
 
+### Stopping a running server
+
+### Serving a static directory
+
+
 ### Serving a 301 redirect
 
 ```factor
