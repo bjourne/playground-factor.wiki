@@ -1,6 +1,9 @@
 Web programming [[Tips and Tricks]]. This page is for Factor's high-level http and html facilities, for low-level stuff see [[Tips and Tricks/Sockets]].
 
-### Stopping a running server
+### Stopping all running servers
+```factor
+all-servers [ stop-server ] each
+```
 
 ### Serving a static directory
 
