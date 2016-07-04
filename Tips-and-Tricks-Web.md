@@ -6,6 +6,9 @@ all-servers [ stop-server ] each
 ```
 
 ### Serving a static directory
+```factor
+"/tmp/" <static> t >>allow-listings main-responder set 8080 httpd
+```
 
 
 ### Serving a 301 redirect
