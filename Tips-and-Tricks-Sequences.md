@@ -67,7 +67,7 @@ IN: scratchpad { 4 9 8 -3 77 8 } dup 1 f <shifted> zip .
 ```
 You can also pair the elements with their successors:
 ```factor
-IN: scratchpad { 4 9 8 -3 77 8 } dup 1 f <shifted> zip .
+IN: scratchpad { 4 9 8 -3 77 8 } dup -1 f <shifted> zip .
 { { 4 9 } { 9 8 } { 8 -3 } { -3 77 } { 77 8 } { 8 f } }
 ```
 
