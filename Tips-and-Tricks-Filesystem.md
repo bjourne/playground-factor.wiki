@@ -31,6 +31,7 @@ Say you want to find all .factor-files in a tree:
 IN: USE: io.directories.hierarchy
 IN: "." directory-tree-files [ ".factor" tail? ] filter
 ```
+#### Finding Files and Filtering by Size
 Here is a little more involved example; listing all .factor-files in a directory tree, filter out those larger than 30kb in size and showing the result in a nice table:
 
 ```factor
@@ -48,7 +49,7 @@ USING: io.directories.hierarchy io.files.info ;
     [ first2 [ ".factor" tail? ] [ 30000 > ] bi* and ] filter 
     [ second neg ] sort-with simple-table. ;
 ```
-
+#### More Finding and Filtering
 Another variant, finding all .factor files which are not tests nor docs and whose base name does not match the directory they are placed in:
 
 ```factor
@@ -61,6 +62,16 @@ Another variant, finding all .factor files which are not tests nor docs and whos
 ! and only if the directory's base name mismatches the files
 [ [ parent-directory file-stem ] [ file-stem ] bi = ] reject
 ```
+
+#### Filtering Based on File Contents
+```factor
+"resource:" [ 
+    "." directory-tree-files 
+    [ "summary.txt" tail? ] filter 
+    [ utf8 file-lines length 1 > ] filter 
+] with-directory
+```
+This lists all `summary.txt` files which contain more than one line of content.
 
 ### Tailing a file
 Running `tail -f /var/log/logfile.1` is common for system administration tasks. Here is how you create a tail utility in Factor:
