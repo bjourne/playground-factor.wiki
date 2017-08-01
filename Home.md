@@ -1,5 +1,3 @@
-### `syntax/text`
-
 * [[Error Handling]]
 * [[Bootstrapping]]
 * [How to Add New Syntax To-Factor](wiki/How-to-Add-New-Syntax-To-Factor)
